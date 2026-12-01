@@ -1,0 +1,285 @@
+{
+  "schema_version": "2",
+  "profile_id": "lenet-dense-tanh-avg-n4-float64-v1",
+  "source_type": "model_derived",
+  "description": "LeNet-5-style dense C3, Tanh, fixed average pooling, linear logits/CE; 61706 parameters. Not exact 1998 LeNet-5 or prior-work implementation.",
+  "input_shape": [
+    4,
+    32,
+    32,
+    1
+  ],
+  "dtype": "float64",
+  "flop_convention": "Dense conv/linear MAC=2 FLOP; BP=2x MAC FP for dX+dW. Excludes bias, Tanh, pooling, loss, reconstruction and kernel/transfer overhead; SGD=2 FLOP/parameter. Shape-derived only, not measured device latency. NHWC metadata, NCHW implementation. Conservative memory reservation, not allocator peak.",
+  "prefix_fp_flops": 940800.0,
+  "prefix_bp_flops": 1881600.0,
+  "suffix_fp_bp_flops": 1414080.0,
+  "local_update_flops": 118580.0,
+  "middle_update_flops": 4832.0,
+  "middle_parameters_bytes": 19328,
+  "client_state_bytes": 1910944,
+  "partitions": [
+    {
+      "split_count": 1,
+      "paths": [
+        {
+          "output_rows": [
+            0,
+            5
+          ],
+          "input_rows": [
+            0,
+            14
+          ],
+          "fp_flops": 1920000.0,
+          "bp_flops": 3840000.0,
+          "cut_bytes": 37632,
+          "fusion_bytes": 12800,
+          "activation_bytes": 611328
+        }
+      ]
+    },
+    {
+      "split_count": 2,
+      "paths": [
+        {
+          "output_rows": [
+            0,
+            2
+          ],
+          "input_rows": [
+            0,
+            8
+          ],
+          "fp_flops": 768000.0,
+          "bp_flops": 1536000.0,
+          "cut_bytes": 21504,
+          "fusion_bytes": 5120,
+          "activation_bytes": 270336
+        },
+        {
+          "output_rows": [
+            2,
+            5
+          ],
+          "input_rows": [
+            4,
+            14
+          ],
+          "fp_flops": 1152000.0,
+          "bp_flops": 2304000.0,
+          "cut_bytes": 26880,
+          "fusion_bytes": 7680,
+          "activation_bytes": 384000
+        }
+      ]
+    },
+    {
+      "split_count": 3,
+      "paths": [
+        {
+          "output_rows": [
+            0,
+            1
+          ],
+          "input_rows": [
+            0,
+            6
+          ],
+          "fp_flops": 384000.0,
+          "bp_flops": 768000.0,
+          "cut_bytes": 16128,
+          "fusion_bytes": 2560,
+          "activation_bytes": 156672
+        },
+        {
+          "output_rows": [
+            1,
+            3
+          ],
+          "input_rows": [
+            2,
+            10
+          ],
+          "fp_flops": 768000.0,
+          "bp_flops": 1536000.0,
+          "cut_bytes": 21504,
+          "fusion_bytes": 5120,
+          "activation_bytes": 270336
+        },
+        {
+          "output_rows": [
+            3,
+            5
+          ],
+          "input_rows": [
+            6,
+            14
+          ],
+          "fp_flops": 768000.0,
+          "bp_flops": 1536000.0,
+          "cut_bytes": 21504,
+          "fusion_bytes": 5120,
+          "activation_bytes": 270336
+        }
+      ]
+    },
+    {
+      "split_count": 4,
+      "paths": [
+        {
+          "output_rows": [
+            0,
+            1
+          ],
+          "input_rows": [
+            0,
+            6
+          ],
+          "fp_flops": 384000.0,
+          "bp_flops": 768000.0,
+          "cut_bytes": 16128,
+          "fusion_bytes": 2560,
+          "activation_bytes": 156672
+        },
+        {
+          "output_rows": [
+            1,
+            2
+          ],
+          "input_rows": [
+            2,
+            8
+          ],
+          "fp_flops": 384000.0,
+          "bp_flops": 768000.0,
+          "cut_bytes": 16128,
+          "fusion_bytes": 2560,
+          "activation_bytes": 156672
+        },
+        {
+          "output_rows": [
+            2,
+            3
+          ],
+          "input_rows": [
+            4,
+            10
+          ],
+          "fp_flops": 384000.0,
+          "bp_flops": 768000.0,
+          "cut_bytes": 16128,
+          "fusion_bytes": 2560,
+          "activation_bytes": 156672
+        },
+        {
+          "output_rows": [
+            3,
+            5
+          ],
+          "input_rows": [
+            6,
+            14
+          ],
+          "fp_flops": 768000.0,
+          "bp_flops": 1536000.0,
+          "cut_bytes": 21504,
+          "fusion_bytes": 5120,
+          "activation_bytes": 270336
+        }
+      ]
+    },
+    {
+      "split_count": 5,
+      "paths": [
+        {
+          "output_rows": [
+            0,
+            1
+          ],
+          "input_rows": [
+            0,
+            6
+          ],
+          "fp_flops": 384000.0,
+          "bp_flops": 768000.0,
+          "cut_bytes": 16128,
+          "fusion_bytes": 2560,
+          "activation_bytes": 156672
+        },
+        {
+          "output_rows": [
+            1,
+            2
+          ],
+          "input_rows": [
+            2,
+            8
+          ],
+          "fp_flops": 384000.0,
+          "bp_flops": 768000.0,
+          "cut_bytes": 16128,
+          "fusion_bytes": 2560,
+          "activation_bytes": 156672
+        },
+        {
+          "output_rows": [
+            2,
+            3
+          ],
+          "input_rows": [
+            4,
+            10
+          ],
+          "fp_flops": 384000.0,
+          "bp_flops": 768000.0,
+          "cut_bytes": 16128,
+          "fusion_bytes": 2560,
+          "activation_bytes": 156672
+        },
+        {
+          "output_rows": [
+            3,
+            4
+          ],
+          "input_rows": [
+            6,
+            12
+          ],
+          "fp_flops": 384000.0,
+          "bp_flops": 768000.0,
+          "cut_bytes": 16128,
+          "fusion_bytes": 2560,
+          "activation_bytes": 156672
+        },
+        {
+          "output_rows": [
+            4,
+            5
+          ],
+          "input_rows": [
+            8,
+            14
+          ],
+          "fp_flops": 384000.0,
+          "bp_flops": 768000.0,
+          "cut_bytes": 16128,
+          "fusion_bytes": 2560,
+          "activation_bytes": 156672
+        }
+      ]
+    }
+  ],
+  "cut_shape": [
+    4,
+    14,
+    14,
+    6
+  ],
+  "fusion_shape": [
+    4,
+    5,
+    5,
+    16
+  ]
+}

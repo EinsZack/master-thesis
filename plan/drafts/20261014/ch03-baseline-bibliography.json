@@ -1,0 +1,51 @@
+{
+  "retrieved": "2026-10-14",
+  "source": "Crossref public title search API",
+  "records": [
+    {
+      "title": "MergeSFL: Split Federated Learning with Feature Merging and Batch Size Regulation",
+      "authors": [
+        "Yunming Liao",
+        "Yang Xu",
+        "Hongli Xu",
+        "Lun Wang",
+        "Zhiwei Yao",
+        "Chunming Qiao"
+      ],
+      "year": 2024,
+      "venue": "2024 IEEE 40th International Conference on Data Engineering (ICDE)",
+      "pages": "2054-2067",
+      "doi": "10.1109/ICDE60146.2024.00164",
+      "in_fedflas_reference": 32
+    },
+    {
+      "title": "GAS: Generative Activation-Aided Asynchronous Split Federated Learning",
+      "authors": [
+        "Jiarong Yang",
+        "Yuan Liu"
+      ],
+      "year": 2025,
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "volume": "39",
+      "issue": "20",
+      "pages": "21956-21964",
+      "doi": "10.1609/aaai.v39i20.35503",
+      "in_fedflas_reference": 35
+    },
+    {
+      "title": "DeepThings: Distributed Adaptive Deep Learning Inference on Resource-Constrained IoT Edge Clusters",
+      "authors": [
+        "Zhuoran Zhao",
+        "Kamyar Mirzazad Barijough",
+        "Andreas Gerstlauer"
+      ],
+      "year": 2018,
+      "venue": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+      "volume": "37",
+      "issue": "11",
+      "pages": "2348-2359",
+      "doi": "10.1109/TCAD.2018.2858384",
+      "in_fedflas_reference": null
+    }
+  ]
+}

@@ -1,0 +1,518 @@
+{
+  "core": [
+    {
+      "id": "lenet-n4-b2",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 2.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "ablations": false
+    },
+    {
+      "id": "lenet-n4-b4",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 4.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "ablations": true
+    },
+    {
+      "id": "lenet-n4-b8",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 8.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "ablations": false
+    },
+    {
+      "id": "lenet-n4-b16",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 16.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "ablations": false
+    },
+    {
+      "id": "lenet-n16-b2",
+      "model": "lenet",
+      "batch": 16,
+      "budget": 2.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "ablations": false
+    },
+    {
+      "id": "lenet-n16-b4",
+      "model": "lenet",
+      "batch": 16,
+      "budget": 4.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "ablations": false
+    },
+    {
+      "id": "lenet-n16-b8",
+      "model": "lenet",
+      "batch": 16,
+      "budget": 8.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "ablations": false
+    },
+    {
+      "id": "lenet-n16-b16",
+      "model": "lenet",
+      "batch": 16,
+      "budget": 16.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "ablations": false
+    }
+  ],
+  "proxy": [
+    {
+      "id": "proxy-lenet-b0.05",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 0.05,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "capacities": [
+        3873069211.2618303,
+        2252685868.565717,
+        6743507800.765202
+      ]
+    },
+    {
+      "id": "proxy-lenet-b0.2",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 0.2,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "capacities": [
+        3873069211.2618303,
+        2252685868.565717,
+        6743507800.765202
+      ]
+    },
+    {
+      "id": "proxy-lenet-b2.0",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 2.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "capacities": [
+        3873069211.2618303,
+        2252685868.565717,
+        6743507800.765202
+      ]
+    },
+    {
+      "id": "proxy-alexnet-b0.25",
+      "model": "alexnet",
+      "batch": 1,
+      "budget": 0.25,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "capacities": [
+        18927509025.343327,
+        734205050198.2211,
+        50029989727.66654
+      ]
+    },
+    {
+      "id": "proxy-alexnet-b0.5",
+      "model": "alexnet",
+      "batch": 1,
+      "budget": 0.5,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "capacities": [
+        18927509025.343327,
+        734205050198.2211,
+        50029989727.66654
+      ]
+    },
+    {
+      "id": "proxy-alexnet-b1.0",
+      "model": "alexnet",
+      "batch": 1,
+      "budget": 1.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "capacities": [
+        18927509025.343327,
+        734205050198.2211,
+        50029989727.66654
+      ]
+    },
+    {
+      "id": "proxy-alexnet-b2.0",
+      "model": "alexnet",
+      "batch": 1,
+      "budget": 2.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "capacities": [
+        18927509025.343327,
+        734205050198.2211,
+        50029989727.66654
+      ]
+    },
+    {
+      "id": "slowclient-alexnet-b2",
+      "model": "alexnet",
+      "batch": 1,
+      "budget": 2.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "capacities": [
+        946375451.2671664,
+        734205050198.2211,
+        50029989727.66654
+      ]
+    },
+    {
+      "id": "slowclient-alexnet-b8",
+      "model": "alexnet",
+      "batch": 1,
+      "budget": 8.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "capacities": [
+        946375451.2671664,
+        734205050198.2211,
+        50029989727.66654
+      ]
+    },
+    {
+      "id": "slowclient-alexnet-b16",
+      "model": "alexnet",
+      "batch": 1,
+      "budget": 16.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "capacities": [
+        946375451.2671664,
+        734205050198.2211,
+        50029989727.66654
+      ]
+    }
+  ],
+  "sensitivity": [
+    {
+      "id": "scan-cell_m-100",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 4.0,
+      "cell_m": 100,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128
+    },
+    {
+      "id": "scan-cell_m-500",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 4.0,
+      "cell_m": 500,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128
+    },
+    {
+      "id": "scan-compute_scale-0.5",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 4.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 0.5,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128
+    },
+    {
+      "id": "scan-compute_scale-2.0",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 4.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 2.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128
+    },
+    {
+      "id": "scan-radio_scale-0.5",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 4.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 0.5,
+      "handover": 0.3,
+      "candidate_limit": 128
+    },
+    {
+      "id": "scan-radio_scale-2.0",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 4.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 2.0,
+      "handover": 0.3,
+      "candidate_limit": 128
+    },
+    {
+      "id": "scan-handover-0.0",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 4.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.0,
+      "candidate_limit": 128
+    },
+    {
+      "id": "scan-handover-0.1",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 4.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.1,
+      "candidate_limit": 128
+    },
+    {
+      "id": "scan-handover-1.0",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 4.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 1.0,
+      "candidate_limit": 128
+    },
+    {
+      "id": "scan-noise_m-5.0",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 4.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "noise_m": 5.0
+    },
+    {
+      "id": "scan-noise_m-15.0",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 4.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "noise_m": 15.0
+    },
+    {
+      "id": "scan-observation_interval_s-2.0",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 4.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "observation_interval_s": 2.0
+    },
+    {
+      "id": "scan-observation_interval_s-5.0",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 4.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "observation_interval_s": 5.0
+    },
+    {
+      "id": "scan-scenario_k-1",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 4.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "scenario_k": 1
+    },
+    {
+      "id": "scan-scenario_k-3",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 4.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "scenario_k": 3
+    },
+    {
+      "id": "scan-scenario_k-5",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 4.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "scenario_k": 5
+    },
+    {
+      "id": "scan-candidate_limit-15",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 4.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 15
+    },
+    {
+      "id": "scan-candidate_limit-30",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 4.0,
+      "cell_m": 250,
+      "warm": true,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 30
+    },
+    {
+      "id": "scan-cold",
+      "model": "lenet",
+      "batch": 4,
+      "budget": 4.0,
+      "cell_m": 250,
+      "warm": false,
+      "compute_scale": 1.0,
+      "radio_scale": 1.0,
+      "handover": 0.3,
+      "candidate_limit": 128,
+      "ablations": true
+    }
+  ]
+}

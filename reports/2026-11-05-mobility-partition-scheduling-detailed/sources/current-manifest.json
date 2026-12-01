@@ -1,0 +1,47 @@
+[
+  {
+    "source": "/root/projects/mfed/code/src/mfedflas/simulation/tasks.py",
+    "snapshot": "sources/01_tasks.py",
+    "sha256": "c9d85b4ff9259986dc7965f229589845bdf1255afd409d4d29fd7f7c161b90e1"
+  },
+  {
+    "source": "/root/projects/mfed/code/src/mfedflas/simulation/engine.py",
+    "snapshot": "sources/02_engine.py",
+    "sha256": "a62e4ee427b0098bda5c2b15776cb93615fef11f60372799995fb4a6356225ac"
+  },
+  {
+    "source": "/root/projects/mfed/code/src/mfedflas/simulation/scoring.py",
+    "snapshot": "sources/03_scoring.py",
+    "sha256": "caf430aa117b5fe9d6c87afea9dba61141e867739982d04c5fa34e00cb62bef4"
+  },
+  {
+    "source": "/root/projects/mfed/code/src/mfedflas/policies/window.py",
+    "snapshot": "sources/04_window.py",
+    "sha256": "08ec7df59285f65053f95bdd65e4c86f296b9df39c3d9b0acb10d447e50991c1"
+  },
+  {
+    "source": "/root/projects/mfed/code/src/mfedflas/policies/candidates.py",
+    "snapshot": "sources/05_candidates.py",
+    "sha256": "e8c2d2ae564c4578dc57846e3dc5e9137df81e6c276c2f2a23c70e9b020564d9"
+  },
+  {
+    "source": "/root/projects/mfed/code/src/mfedflas/prediction/kinematic.py",
+    "snapshot": "sources/06_kinematic.py",
+    "sha256": "784f09334f98a76997b7537b8fe3c1f4ab4dfd3018e01e236c185d514bd4600f"
+  },
+  {
+    "source": "/root/projects/mfed/code/src/mfedflas/profiling/lenet.py",
+    "snapshot": "sources/07_lenet.py",
+    "sha256": "d85571a75f77e65f1d0491c087ff55caa70afdaedfc58e7de590e07f77ff0a61"
+  },
+  {
+    "source": "/root/projects/mfed/code/src/mfedflas/mobility/access.py",
+    "snapshot": "sources/08_access.py",
+    "sha256": "cd4f67a2285130e2f639685f4b53b750a1f077fb89e28a871d149ead4d21604f"
+  },
+  {
+    "source": "/root/projects/master-thesis/latex/content/thesis/graduate/chapters.tex",
+    "snapshot": "sources/09_chapters.tex",
+    "sha256": "8dd40258a5847a1b37e25f287d96dee26af7e2c3fe0e690933865d4edbccbce1"
+  }
+]

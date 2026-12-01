@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-14",
+  "items": [
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/native_evidence.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/native-evidence.json",
+      "bytes": 272,
+      "sha256": "2375988cabc0a2f95c667a3c340ca31972a1b22e55b075dd44c54fcab6ca79a0"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T083449-938035b7/manifest.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/native-manifest.json",
+      "bytes": 11966,
+      "sha256": "10b9e3ee5957fd369fba8b24e2272e86783db7b48f86424b0fd3369e0617ab29"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T083449-938035b7/protocol.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/native-protocol.json",
+      "bytes": 616,
+      "sha256": "411aeb3b1762bd53524031ada9abfd0ec5fa3ba215c3778a9b9003452baf0934"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T083449-938035b7/completion.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/native-completion.json",
+      "bytes": 101,
+      "sha256": "6fab09d0742ff61a2ea087e4378b9876caeb6ea2a2672f09c9e32eaf85127fb7"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/environment/20261013T083057-cb601e5a/build.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/native-build.json",
+      "bytes": 697,
+      "sha256": "ca320e4e1234e29c75e1ad50070e51e66a18fc1dbeacc85834439c2d1be0065f"
+    }
+  ]
+}

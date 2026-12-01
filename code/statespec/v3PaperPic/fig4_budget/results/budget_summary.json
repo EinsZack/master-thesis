@@ -1,0 +1,90 @@
+{
+  "experiment": "fig4_budget_sensitivity",
+  "ci": "95% normal confidence interval across paired seeds",
+  "rows": [
+    {
+      "budget": 16,
+      "repeats": 3,
+      "goodput_accepted": 31.084024710833415,
+      "goodput_accepted_ci95": 0.9465171190303782,
+      "avg_round_latency": 0.20926140139784824,
+      "avg_round_latency_ci95": 0.002329050035841091,
+      "acceptance_rate": 0.765683602308891,
+      "acceptance_rate_ci95": 0.009506814453701985,
+      "budget_utilization": 0.5364917384399243,
+      "budget_utilization_ci95": 0.012331682798470384
+    },
+    {
+      "budget": 24,
+      "repeats": 3,
+      "goodput_accepted": 32.7740134131357,
+      "goodput_accepted_ci95": 0.1519788266258415,
+      "avg_round_latency": 0.22364882180703508,
+      "avg_round_latency_ci95": 0.0010395464948067844,
+      "acceptance_rate": 0.7305720380346511,
+      "acceptance_rate_ci95": 0.0003986572897890068,
+      "budget_utilization": 0.4227245862884161,
+      "budget_utilization_ci95": 0.0002895981087470408
+    },
+    {
+      "budget": 32,
+      "repeats": 3,
+      "goodput_accepted": 32.66802198168205,
+      "goodput_accepted_ci95": 0.15703664133263498,
+      "avg_round_latency": 0.22415807077130534,
+      "avg_round_latency_ci95": 0.0012934605748517955,
+      "acceptance_rate": 0.7281962844261686,
+      "acceptance_rate_ci95": 0.0002523799374822463,
+      "budget_utilization": 0.31792996453900707,
+      "budget_utilization_ci95": 0.0002171985815602806
+    },
+    {
+      "budget": 40,
+      "repeats": 3,
+      "goodput_accepted": 31.231738516759354,
+      "goodput_accepted_ci95": 1.0365322464377542,
+      "avg_round_latency": 0.22172878948659294,
+      "avg_round_latency_ci95": 0.007041545224729038,
+      "acceptance_rate": 0.7308120260786146,
+      "acceptance_rate_ci95": 0.007954144027332489,
+      "budget_utilization": 0.24063361768938718,
+      "budget_utilization_ci95": 0.013036035049808496
+    },
+    {
+      "budget": 48,
+      "repeats": 3,
+      "goodput_accepted": 32.74099670682933,
+      "goodput_accepted_ci95": 0.32446689500707626,
+      "avg_round_latency": 0.2285637389251917,
+      "avg_round_latency_ci95": 0.004268387071851731,
+      "acceptance_rate": 0.7416801213106083,
+      "acceptance_rate_ci95": 0.005603739609670595,
+      "budget_utilization": 0.2121987722107832,
+      "budget_utilization_ci95": 0.00392926614374285
+    },
+    {
+      "budget": 64,
+      "repeats": 3,
+      "goodput_accepted": 29.248344644486533,
+      "goodput_accepted_ci95": 1.213259044123817,
+      "avg_round_latency": 0.24437624952741852,
+      "avg_round_latency_ci95": 0.007590263309186966,
+      "acceptance_rate": 0.7207246074263499,
+      "acceptance_rate_ci95": 0.01736480563758323,
+      "budget_utilization": 0.15738897259291149,
+      "budget_utilization_ci95": 0.007543270231328446
+    },
+    {
+      "budget": 80,
+      "repeats": 3,
+      "goodput_accepted": 30.016856484742828,
+      "goodput_accepted_ci95": 0.41096510952251475,
+      "avg_round_latency": 0.25619265895866666,
+      "avg_round_latency_ci95": 0.0017259775310139093,
+      "acceptance_rate": 0.7285079993818281,
+      "acceptance_rate_ci95": 0.008190892025453542,
+      "budget_utilization": 0.13366156303568646,
+      "budget_utilization_ci95": 0.0007480690501232172
+    }
+  ]
+}

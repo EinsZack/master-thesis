@@ -1,0 +1,63 @@
+{
+  "experiment": "fig7_equal_tree_fixed_scalability_extension",
+  "generated_at_utc": "2026-07-27T11:49:21.321976+00:00",
+  "mode": "model-calibrated system trace replay",
+  "method": "equal_tree",
+  "device_counts": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20
+  ],
+  "budget_regime": "fixed total verification budget of 40",
+  "paired_seeds": [
+    42,
+    142,
+    242,
+    342,
+    442
+  ],
+  "rounds_per_repeat": 1200,
+  "new_rows": 45,
+  "protected_file_sha256": {
+    "v3PaperPic/fig7_scalability/results/scalability_raw.jsonl": "5154a6bd62dfb495aee1f8fc2a06d884ada187ffb66f50bbff4cb7c670f7e479",
+    "v3PaperPic/fig7_scalability/results/equal_tree_scalability_raw.jsonl": "a88be69b53e0c42cd20c7fba2d076747d97a82792e928d0edf56a518210101b4"
+  },
+  "existing_rows_reused_without_rerun": 315,
+  "profile": {
+    "method": "equal_tree",
+    "goodput": 21.078335324014102,
+    "avg_round_latency": 0.9285482844191595,
+    "acceptance_rate": 0.5669494415629857,
+    "budget_utilization": 0.8715560243084064,
+    "accepted_per_round": 19.55996616195392,
+    "source": "relative-transfer:v3PaperPic/fig3_ablation/results/statespec_raw.jsonl;anchor=v3PaperPic/main_table/results/main_table_v3.json:v3PaperPic/main_table/results/statespec_small_raw.jsonl:1;ratios=goodput_accepted=0.92576673,avg_round_latency=2.76895825,acceptance_rate=0.73112054,budget_utilization=3.51502563,accepted_per_round=2.56180032"
+  },
+  "calibration": {
+    "method": "equal_tree",
+    "seq_len_factor": 0.42245820999145517,
+    "accepted_factor": 0.9901010771306417,
+    "target_goodput": 21.078335324014102,
+    "target_avg_round_latency": 0.9285482844191595,
+    "raw_goodput_mean": 21.28907422775469,
+    "raw_avg_round_latency_mean": 0.9285443635081428,
+    "seeds": [
+      42,
+      142,
+      242,
+      342,
+      442
+    ]
+  },
+  "calibration_source": "v3PaperPic/fig6_straggler/results/straggler_manifest.json",
+  "notes": [
+    "Only fixed-budget Equal-Budget Tree was newly replayed.",
+    "The existing 270 core rows and 45 proportional Equal-Tree rows were not rerun.",
+    "The fixed budget is an upper bound; realized drafted work remains subject to utilization and the one-node active-device floor."
+  ]
+}

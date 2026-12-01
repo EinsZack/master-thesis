@@ -1,0 +1,133 @@
+{
+  "reviewed_at": "2026-11-05T16:43:48.271340+08:00",
+  "title": "考虑节点移动性的任务分割与并行调度",
+  "status": "pass",
+  "slide_count": 23,
+  "pdf_page_count": 19,
+  "visual_review": {
+    "all_author_slides_individually_reviewed": true,
+    "all_pdf_pages_individually_reviewed": true,
+    "final_pptx_reimported_and_rendered": true,
+    "all_changed_final_renders_individually_reviewed": true,
+    "identical_final_slides": [
+      1,
+      17,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "changed_final_slides": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18
+    ],
+    "issues_remaining": [],
+    "layout_warnings_reviewed": [
+      {
+        "slide": 19,
+        "object_ids": [
+          51,
+          87
+        ],
+        "assessment": "Rightmost time-axis tick-label text boxes extend 28575 EMU (3 px at the authored scale) beyond the right edge; all visible text is fully inside the slide. Full-size final rendering reviewed; no clipping or overlap."
+      }
+    ]
+  },
+  "content": {
+    "only_native_table_owner_slide": 21,
+    "formula_image_count": 28,
+    "numbered_document_equations": 34,
+    "main_algorithms": 3,
+    "editable_pptx_elements": "Text, algorithm steps, workflow/DAG diagrams, timeline bars, and numeric results table are native objects. Formulas are embedded high-resolution PNGs; equation source is retained in TeX/JSON.",
+    "evidence_boundary": "Finite candidate scenario rollout, fixed Cut/Fusion and step-level placement; no claim of PPO, step migration, or stable net gain over strong static.",
+    "actual_timeline": "Derived from retained execution logs; AP handover overlaps ED PrefixBP after radio tasks, not an extra 0.3-second critical-path penalty."
+  },
+  "verification": {
+    "presentation_receipt": "qa/presentation-validation-final.json",
+    "arithmetic_check": "qa/arithmetic-check.json",
+    "render_comparison": "qa/final-render-comparison.json",
+    "pdf_log": "build/report-pass4.log",
+    "pdf_overfull_underfull_warnings": 0,
+    "native_powerpoint_execution_verified": false
+  },
+  "scope": {
+    "server_authoring_and_compilation": true,
+    "experiments_rerun": false,
+    "experiment_code_modified": false,
+    "thesis_main_document_modified": false,
+    "source_checks": [
+      {
+        "path": "/root/projects/mfed/code/src/mfedflas/simulation/tasks.py",
+        "sha256": "c9d85b4ff9259986dc7965f229589845bdf1255afd409d4d29fd7f7c161b90e1",
+        "unchanged": true
+      },
+      {
+        "path": "/root/projects/mfed/code/src/mfedflas/simulation/engine.py",
+        "sha256": "a62e4ee427b0098bda5c2b15776cb93615fef11f60372799995fb4a6356225ac",
+        "unchanged": true
+      },
+      {
+        "path": "/root/projects/mfed/code/src/mfedflas/simulation/scoring.py",
+        "sha256": "caf430aa117b5fe9d6c87afea9dba61141e867739982d04c5fa34e00cb62bef4",
+        "unchanged": true
+      },
+      {
+        "path": "/root/projects/mfed/code/src/mfedflas/policies/window.py",
+        "sha256": "08ec7df59285f65053f95bdd65e4c86f296b9df39c3d9b0acb10d447e50991c1",
+        "unchanged": true
+      },
+      {
+        "path": "/root/projects/mfed/code/src/mfedflas/policies/candidates.py",
+        "sha256": "e8c2d2ae564c4578dc57846e3dc5e9137df81e6c276c2f2a23c70e9b020564d9",
+        "unchanged": true
+      },
+      {
+        "path": "/root/projects/mfed/code/src/mfedflas/prediction/kinematic.py",
+        "sha256": "784f09334f98a76997b7537b8fe3c1f4ab4dfd3018e01e236c185d514bd4600f",
+        "unchanged": true
+      },
+      {
+        "path": "/root/projects/mfed/code/src/mfedflas/profiling/lenet.py",
+        "sha256": "d85571a75f77e65f1d0491c087ff55caa70afdaedfc58e7de590e07f77ff0a61",
+        "unchanged": true
+      },
+      {
+        "path": "/root/projects/mfed/code/src/mfedflas/mobility/access.py",
+        "sha256": "cd4f67a2285130e2f639685f4b53b750a1f077fb89e28a871d149ead4d21604f",
+        "unchanged": true
+      },
+      {
+        "path": "/root/projects/master-thesis/latex/content/thesis/graduate/chapters.tex",
+        "sha256": "8dd40258a5847a1b37e25f287d96dee26af7e2c3fe0e690933865d4edbccbce1",
+        "unchanged": true
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "/root/projects/master-thesis/reports/2026-11-05-mobility-partition-scheduling-detailed/exports/考虑节点移动性的任务分割与并行调度_建模与算法详解版.pptx",
+      "sha256": "972eee3a9e1a749d5969d585d7aaf2962b793ef526b9c08b1b9d04b74dcc5af8",
+      "bytes": 1060258
+    },
+    {
+      "path": "/root/projects/master-thesis/reports/2026-11-05-mobility-partition-scheduling-detailed/exports/考虑节点移动性的任务分割与并行调度_技术说明详解版.pdf",
+      "sha256": "6a2bc5a4af7f1ed8e2473cfbac989f6817536a9a7404a7835639227b74ee8a38",
+      "bytes": 410240
+    }
+  ]
+}

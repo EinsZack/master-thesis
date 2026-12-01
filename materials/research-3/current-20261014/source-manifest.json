@@ -1,0 +1,205 @@
+{
+  "record_date": "2026-10-14",
+  "scope": "read-only evidence snapshots and 5 existing publication figures; no dataset/models/outcomes imports; no experiments rerun",
+  "authority_report": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d",
+  "sources": [
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/研究点实验报告.md",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/研究点实验报告.md",
+      "bytes": 7526,
+      "sha256": "aec3d143b60823765f20f75f6a1346c5e91785c5ece9f90059790f5c02517eff"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/metrics.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/metrics.json",
+      "bytes": 755970,
+      "sha256": "da7a857d079a45d1f0568dd39df52eba85ffdacf877671a14281802a2b4ee258"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/paired_effects.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/paired_effects.json",
+      "bytes": 72098,
+      "sha256": "9e1dbf8e06a2c8bad3068d00ed3c981bef0b4c3f9456eae291829a18d5b17788"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/native_metrics.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/native_metrics.json",
+      "bytes": 184837,
+      "sha256": "15ce9fb587f6f258cd86ecc038695dd3edcf878129284626724c2e591f44b0fe"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/prediction_metrics.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/prediction_metrics.json",
+      "bytes": 2372,
+      "sha256": "7bb64f4be698296831f045de1a12821b7488dee59b833bdcf144358fbccdf6e4"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/input_hashes.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/input_hashes.json",
+      "bytes": 8124,
+      "sha256": "4efe332015d79bcab29f58cf05a3819bb489d0b5a142fc7a6994c833b392f654"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/run_links.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/run_links.json",
+      "bytes": 497,
+      "sha256": "8171b8f46b849f133a22652f6f2fd84c93f82d9a1b82839f551d52a17f88dcaa"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/illustrative_case.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/illustrative_case.json",
+      "bytes": 59376,
+      "sha256": "51db0e66e3f8156e021c15efea1dd9fcaceec9dec632dbb03e3acf088c78d299"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/plot_environment.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/plot_environment.json",
+      "bytes": 164,
+      "sha256": "e9f62ddc136d9cd2f99100810979085ca6e483f30005c035102b51682f626a1e"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/manifest.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/manifest.json",
+      "bytes": 12257,
+      "sha256": "1542dfb0c50a94c318e9234b7de6b8481686c25ae389b57809cdd96c6edf99db"
+    },
+    {
+      "source": "/root/projects/mfed/docs/方法与数学建模.md",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/方法与数学建模.md",
+      "bytes": 8334,
+      "sha256": "eca64574010f04c92b14b5a7b90845e4d66496dc1732ee12dee22271c2893a59"
+    },
+    {
+      "source": "/root/projects/mfed/code/docs/研究点补充实验协议.md",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/研究点补充实验协议.md",
+      "bytes": 4574,
+      "sha256": "f6663d149c781628945d0519cdaeca85c96d62b4697cf41ec37b1fa8370c724b"
+    },
+    {
+      "source": "/root/projects/mfed/code/docs/研究点实验复现说明.md",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/研究点实验复现说明.md",
+      "bytes": 4083,
+      "sha256": "745e8d2ccc7f4bd7371baccdc34c9994ee0d934f31feeafc8d4ac4e7f897ae6f"
+    },
+    {
+      "source": "/root/projects/mfed/code/docs/论文基线对应与引用.md",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/论文基线对应与引用.md",
+      "bytes": 2938,
+      "sha256": "369a884db929f38767d0cc353fbfd10d245ec95671f9dcc11c6e1a2869ee3403"
+    },
+    {
+      "source": "/root/projects/mfed/code/docs/AlexNet模型与验收.md",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/AlexNet模型与验收.md",
+      "bytes": 2572,
+      "sha256": "fb46a8ea8fcde027380855632cbc9a97f7cca9f13b11507bff1e9cbd8d8ef6ce"
+    },
+    {
+      "source": "/root/projects/mfed/code/docs/LeNet模型与验收.md",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/LeNet模型与验收.md",
+      "bytes": 4438,
+      "sha256": "04b16929ea920770285c1753f666f27860206e2008fa39cbc7b9d2e363a788aa"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T084437-7bc38a8a/acceptance.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/verified-acceptance.json",
+      "bytes": 3487,
+      "sha256": "4cb130ae6d945792d0da802a21204b7e82a897480f9acd58375890c10bbe20ee"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T084437-7bc38a8a/tick_refinement.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/verified-tick_refinement.json",
+      "bytes": 5017,
+      "sha256": "aa4988547eac1225657b3d653a11a4f156ea44280e864962977de4355cc880e8"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T084437-7bc38a8a/native_acceptance.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/verified-native_acceptance.json",
+      "bytes": 153,
+      "sha256": "7161d28f4bad7d22340279f1874f662ae011bb8ede2606a6c59f98764cee5b58"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/dataset/20261013T073122-79865a79/protocol.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/dataset-protocol.json",
+      "bytes": 1542,
+      "sha256": "d269e4f73ab4176dfe9430bcc997d889b371411fdcef4fa8e60d5a53492f6aa6"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/dataset/20261013T073122-79865a79/summary.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/dataset-summary.json",
+      "bytes": 1859,
+      "sha256": "9a1f09fe5d8b3cc692f1c924d981883d8ccbeaf9b580f2bc999e833377ebf215"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/dataset/20261013T073122-79865a79/quality_audit.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/dataset-quality_audit.json",
+      "bytes": 2759,
+      "sha256": "5e2dfd4eed6c2b9c980661b11000a55b2b4962fe9bcaa92c18d72068c5959445"
+    },
+    {
+      "source": "/root/projects/mfed/code/configs/experiments/thesis_matrix_v1.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/thesis_matrix_v1.json",
+      "bytes": 11106,
+      "sha256": "4b9cee05d2e82f11addb1fc9482a55ae81c1bcf6979029ac7c9a8d4b8dfca83a"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/training/20261013T081001-9b1ec620/equivalence.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/alexnet-equivalence.json",
+      "bytes": 3784,
+      "sha256": "ef64277e7222475804a54b4c3805cfc0ed6a1af659073f35b808165467ec2573"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/training/20261013T081001-9b1ec620/profile.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/alexnet-profile.json",
+      "bytes": 6205,
+      "sha256": "3968ccc45f5f806bb5865c3c4d4d8c99a51938a3895c2bf478b391a397d7f3e3"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/training/20261013T081001-9b1ec620/data_provenance.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/alexnet-data_provenance.json",
+      "bytes": 666,
+      "sha256": "9a632d312ff141963aa6778c39de72d154ab8c117a58648be09585548a3706d9"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/training/20261013T080225-7cfe3f04/equivalence.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/lenet-cpu-equivalence.json",
+      "bytes": 85484,
+      "sha256": "9c47197ad8e800e074c5ec1ff2ccdabd60293d7c886f661471d27b093bd4a5d3"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/training/20261013T080225-7cfe3f04/profile.json",
+      "destination": "/root/projects/master-thesis/materials/research-3/current-20261014/lenet-cpu-profile.json",
+      "bytes": 6170,
+      "sha256": "cfe557b4c59aa5cd7ef36bead30b4fa206d7ecaf99e1ec265404e7bcdeb8d964"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/01_core_completion.png",
+      "destination": "/root/projects/master-thesis/latex/content/figures/draft-ch04/01_core_completion.png",
+      "bytes": 164357,
+      "sha256": "e891773898aff4c694388c88df3bc7e934d30fa22d54ec5e1f27049cdc1f5f05"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/03_paired_effects.png",
+      "destination": "/root/projects/master-thesis/latex/content/figures/draft-ch04/03_paired_effects.png",
+      "bytes": 91167,
+      "sha256": "531f968123aa1b97f5897c55e6320a90d9dce3dab75fed465d84ce32cd913749"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/11_trajectory_timeline.png",
+      "destination": "/root/projects/master-thesis/latex/content/figures/draft-ch04/11_trajectory_timeline.png",
+      "bytes": 112606,
+      "sha256": "59fcabb7b38590a89925e500f1e7bff6fd3273808a21c752b564558e177ff1b8"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/12_failure_cost.png",
+      "destination": "/root/projects/master-thesis/latex/content/figures/draft-ch04/12_failure_cost.png",
+      "bytes": 86820,
+      "sha256": "1f7e2618c15f8be87e9abcf4ce67cc6b02ac760d8aca83e8dfd90763a2595871"
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/13_native_acceleration.png",
+      "destination": "/root/projects/master-thesis/latex/content/figures/draft-ch04/13_native_acceleration.png",
+      "bytes": 119703,
+      "sha256": "38e8c4389ddfbc0861f56c6e8b049c69712e40d6c37da1c21873b7292c982058"
+    }
+  ]
+}

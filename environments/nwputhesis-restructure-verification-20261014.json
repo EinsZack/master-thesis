@@ -1,0 +1,73 @@
+{
+  "verified_at_utc": "2026-10-14T06:24:30.681662+00:00",
+  "status": "success",
+  "entry": "latex/graduate.tex",
+  "body": "latex/content/thesis/graduate/chapters.tex",
+  "chapter_count": 6,
+  "old_chapter_contents_preserved_exactly": true,
+  "active_old_structure_removed": true,
+  "original_repository_clean": true,
+  "class_infra_fonts_match_fixed_upstream": true,
+  "class_options": {
+    "degree": "master",
+    "academic": false,
+    "fontset": "local",
+    "bibstyle": 2025
+  },
+  "build": {
+    "run_id": "20261014T062022Z-2590404-main",
+    "shell_escape": false,
+    "xelatex_runs": 3,
+    "biber_runs": 1,
+    "undefined_references_or_citations": false,
+    "missing_glyphs": false,
+    "overfull_or_underfull_boxes": false,
+    "expected_warnings": [
+      "Empty bibliography",
+      "Biber: no citations in currently empty bibliography"
+    ],
+    "bibliography_note": "No fabricated or demonstration references inserted; reference pages will appear after real citations are added."
+  },
+  "mac_workflow": {
+    "command": "bash \"/Users/eins/研三上/硕士毕业论文/scripts/build.sh\"",
+    "executed_successfully": true,
+    "command_unchanged": true,
+    "download_sha256_matches_server": true
+  },
+  "pdf": {
+    "pages": 34,
+    "sha256": "2243db49cc498618e77ef8ec12e4c65de4ccbbfd65f9ef80b922918ea77042fa",
+    "all_fonts_embedded": true,
+    "server_path": "/root/projects/master-thesis/output/current/thesis.pdf",
+    "local_path": "/Users/eins/研三上/硕士毕业论文/preview/thesis.pdf"
+  },
+  "visual_review": {
+    "renderer": "PDFium",
+    "overview_pages": 34,
+    "final_detail_pages": [
+      1,
+      3,
+      5,
+      14,
+      27,
+      31
+    ],
+    "previous_pass_unchanged_pages": [
+      13,
+      21
+    ],
+    "result": "Readable Chinese and English; cover lines split by meaning; contents, long headings, running heads, appendices and back matter show no clipping or overlap."
+  },
+  "source_manifest": "template/restructure-manifest-20261014T061805Z.json",
+  "source_sha256": {
+    "latex/content/thesis/graduate/abstract.tex": "d8e9fa25a563af4cc1bc7d6cf87ec870542e87ed63c51c74922034283418edf2",
+    "latex/content/thesis/graduate/accomplishments.tex": "6324842d58392e1655efb58cc3de6e98e0bccf4b1070519e7bb0a466b303ce3e",
+    "latex/content/thesis/graduate/acknowledgements.tex": "f712d1bf5f35ed67b83803150f1ec1dc893d8b91ebaae0e93087599ae9764969",
+    "latex/content/thesis/graduate/appendix.tex": "8daeb7b3e51f593e8da4e544b5b41c40dd2a598e079254282ca3e5d27c393f14",
+    "latex/content/thesis/graduate/chapters.tex": "2a0e94ce8c286121d5a1d87e1e40b9b20f20acc1ce925b91be1357790f7541eb",
+    "latex/content/thesis/graduate/committee.tex": "4809d44065409c829c496b560357fd67a689453b0bb6707ef9bf2703c7b244b1",
+    "latex/content/thesis/graduate/info.tex": "33b6b674fcbb95e4c825e30191590b0bdffbde316a24bac5a8a537f24c0dc717",
+    "latex/content/thesis/graduate/thesis-body.tex": "c14c5cbb2613f757c16c6a0706cd42bda221b81d08099d5696bbb71c7b1c3a3c",
+    "latex/graduate.tex": "024179730f42810c4277c644049e281e4ed8b8577a8058417b8494151a8fefd0"
+  }
+}

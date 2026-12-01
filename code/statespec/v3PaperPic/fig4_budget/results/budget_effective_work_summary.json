@@ -1,0 +1,109 @@
+{
+  "experiment": "fig4_budget_effective_work_preview",
+  "source": "budget_raw.jsonl",
+  "ci": "95% normal confidence interval across paired seeds",
+  "definitions": {
+    "drafted_nodes_per_round": "total_drafted / total_rounds",
+    "accepted_tokens_per_round": "total_accepted / total_rounds"
+  },
+  "rows": [
+    {
+      "budget": 16,
+      "repeats": 3,
+      "goodput_accepted": 31.084024710833415,
+      "goodput_accepted_ci95": 0.9465171190303782,
+      "avg_round_latency": 0.20926140139784824,
+      "avg_round_latency_ci95": 0.002329050035841091,
+      "acceptance_rate": 0.765683602308891,
+      "acceptance_rate_ci95": 0.009506814453701985,
+      "drafted_nodes_per_round": 8.583867815038788,
+      "drafted_nodes_per_round_ci95": 0.19730692477552614,
+      "accepted_tokens_per_round": 6.504799674528013,
+      "accepted_tokens_per_round_ci95": 0.21858542647117427
+    },
+    {
+      "budget": 24,
+      "repeats": 3,
+      "goodput_accepted": 32.7740134131357,
+      "goodput_accepted_ci95": 0.1519788266258415,
+      "avg_round_latency": 0.22364882180703508,
+      "avg_round_latency_ci95": 0.0010395464948067844,
+      "acceptance_rate": 0.7305720380346511,
+      "acceptance_rate_ci95": 0.0003986572897890068,
+      "drafted_nodes_per_round": 10.145390070921986,
+      "drafted_nodes_per_round_ci95": 0.0069503546099289795,
+      "accepted_tokens_per_round": 7.329787234042553,
+      "accepted_tokens_per_round_ci95": 0.0
+    },
+    {
+      "budget": 32,
+      "repeats": 3,
+      "goodput_accepted": 32.66802198168205,
+      "goodput_accepted_ci95": 0.15703664133263498,
+      "avg_round_latency": 0.22415807077130534,
+      "avg_round_latency_ci95": 0.0012934605748517955,
+      "acceptance_rate": 0.7281962844261686,
+      "acceptance_rate_ci95": 0.0002523799374822463,
+      "drafted_nodes_per_round": 10.173758865248226,
+      "drafted_nodes_per_round_ci95": 0.0069503546099289795,
+      "accepted_tokens_per_round": 7.322695035460993,
+      "accepted_tokens_per_round_ci95": 0.0069503546099289795
+    },
+    {
+      "budget": 40,
+      "repeats": 3,
+      "goodput_accepted": 31.231738516759354,
+      "goodput_accepted_ci95": 1.0365322464377542,
+      "avg_round_latency": 0.22172878948659294,
+      "avg_round_latency_ci95": 0.007041545224729038,
+      "acceptance_rate": 0.7308120260786146,
+      "acceptance_rate_ci95": 0.007954144027332489,
+      "drafted_nodes_per_round": 9.625344707575488,
+      "drafted_nodes_per_round_ci95": 0.5214414019923399,
+      "accepted_tokens_per_round": 6.928721120407848,
+      "accepted_tokens_per_round_ci95": 0.4506823961404377
+    },
+    {
+      "budget": 48,
+      "repeats": 3,
+      "goodput_accepted": 32.74099670682933,
+      "goodput_accepted_ci95": 0.32446689500707626,
+      "avg_round_latency": 0.2285637389251917,
+      "avg_round_latency_ci95": 0.004268387071851731,
+      "acceptance_rate": 0.7416801213106083,
+      "acceptance_rate_ci95": 0.005603739609670595,
+      "drafted_nodes_per_round": 10.185541066117594,
+      "drafted_nodes_per_round_ci95": 0.1886047748996569,
+      "accepted_tokens_per_round": 7.482720241463874,
+      "accepted_tokens_per_round_ci95": 0.07388497551757726
+    },
+    {
+      "budget": 64,
+      "repeats": 3,
+      "goodput_accepted": 29.248344644486533,
+      "goodput_accepted_ci95": 1.213259044123817,
+      "avg_round_latency": 0.24437624952741852,
+      "avg_round_latency_ci95": 0.007590263309186966,
+      "acceptance_rate": 0.7207246074263499,
+      "acceptance_rate_ci95": 0.01736480563758323,
+      "drafted_nodes_per_round": 10.072894245946335,
+      "drafted_nodes_per_round_ci95": 0.48276929480502057,
+      "accepted_tokens_per_round": 7.1523532788061415,
+      "accepted_tokens_per_round_ci95": 0.5220513259899028
+    },
+    {
+      "budget": 80,
+      "repeats": 3,
+      "goodput_accepted": 30.016856484742828,
+      "goodput_accepted_ci95": 0.41096510952251475,
+      "avg_round_latency": 0.25619265895866666,
+      "avg_round_latency_ci95": 0.0017259775310139093,
+      "acceptance_rate": 0.7285079993818281,
+      "acceptance_rate_ci95": 0.008190892025453542,
+      "drafted_nodes_per_round": 10.692925042854917,
+      "drafted_nodes_per_round_ci95": 0.05984552400985731,
+      "accepted_tokens_per_round": 7.689730403615397,
+      "accepted_tokens_per_round_ci95": 0.05421536543556163
+    }
+  ]
+}

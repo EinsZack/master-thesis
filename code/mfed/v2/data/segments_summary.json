@@ -1,0 +1,74 @@
+{
+ "test/bike": {
+  "segments": 502,
+  "hours": 73.86,
+  "users": 9,
+  "median_speed_mps": 2.88
+ },
+ "test/bus": {
+  "segments": 1653,
+  "hours": 164.9,
+  "users": 10,
+  "median_speed_mps": 5.51
+ },
+ "test/car": {
+  "segments": 2038,
+  "hours": 275.26,
+  "users": 9,
+  "median_speed_mps": 9.03
+ },
+ "test/walk": {
+  "segments": 1914,
+  "hours": 220.04,
+  "users": 12,
+  "median_speed_mps": 1.22
+ },
+ "train/bike": {
+  "segments": 1659,
+  "hours": 294.82,
+  "users": 10,
+  "median_speed_mps": 3.1
+ },
+ "train/bus": {
+  "segments": 2541,
+  "hours": 501.85,
+  "users": 16,
+  "median_speed_mps": 4.0
+ },
+ "train/car": {
+  "segments": 773,
+  "hours": 155.4,
+  "users": 15,
+  "median_speed_mps": 7.77
+ },
+ "train/walk": {
+  "segments": 4220,
+  "hours": 486.72,
+  "users": 18,
+  "median_speed_mps": 1.14
+ },
+ "val/bike": {
+  "segments": 32,
+  "hours": 4.88,
+  "users": 1,
+  "median_speed_mps": 3.25
+ },
+ "val/bus": {
+  "segments": 22,
+  "hours": 3.55,
+  "users": 2,
+  "median_speed_mps": 5.92
+ },
+ "val/car": {
+  "segments": 391,
+  "hours": 83.86,
+  "users": 3,
+  "median_speed_mps": 7.96
+ },
+ "val/walk": {
+  "segments": 259,
+  "hours": 26.78,
+  "users": 3,
+  "median_speed_mps": 1.13
+ }
+}

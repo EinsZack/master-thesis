@@ -1,0 +1,13 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/3q80a7","index":22,"layout":{"id":"ly/50nqdo7a","name":"Blank"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/6547il8n","kind":"textbox","position":{"left":55,"top":32,"width":1170,"height":62},"text":"本次扩展已具体落到哪些建模与方法环节","style":{"fontSize":40,"typeface":"Noto Sans CJK SC","color":"#17364A","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/tsv6d0re","kind":"shape","position":{"left":55,"top":110,"width":1170,"height":1.5},"geometry":"rect","fillColor":"#C9D7DF","lineWidth":0},
+{"id":"sh/8rmpkvqt","kind":"textbox","position":{"left":55,"top":673,"width":1110,"height":24},"text":"初稿第4章；当前代码与冻结实验结果","style":{"fontSize":15,"typeface":"Noto Sans CJK SC","color":"#657784","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/z2do769w","kind":"textbox","position":{"left":1180,"top":673,"width":50,"height":24},"text":"23","style":{"fontSize":16,"typeface":"Noto Sans CJK SC","color":"#657784","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/y1k7el8r","kind":"textbox","position":{"left":60,"top":147,"width":1140,"height":40},"text":"建模：把分割和分配映射成可执行的工作量与依赖","style":{"fontSize":28,"typeface":"Noto Sans CJK SC","color":"#167D8D","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/l4v69gr2","kind":"textbox","position":{"left":60,"top":199,"width":1160,"height":84},"text":"每条路径的感受野、FLOP、四类消息、参数共享与内存均可计算；\n轨迹进一步决定AP、传输速率、切换暂停和共同截止。","style":{"fontSize":27,"typeface":"Noto Sans CJK SC","color":"#25394A","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/k3mpgbqh","kind":"textbox","position":{"left":60,"top":329,"width":1140,"height":40},"text":"方法：在同一移动情景中比较完整的并行执行过程","style":{"fontSize":28,"typeface":"Noto Sans CJK SC","color":"#167D8D","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/3yxoja9g","kind":"textbox","position":{"left":60,"top":381,"width":1160,"height":84},"text":"候选生成 → 逐方案建图 → 共享资源回放 → 成功优先选择；\n输出明确的路径数与节点分配，并计入搜索耗时。","style":{"fontSize":27,"typeface":"Noto Sans CJK SC","color":"#25394A","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/ixo7q58v","kind":"shape","position":{"left":60,"top":495,"width":1160,"height":1.5},"geometry":"rect","fillColor":"#C9D7DF","lineWidth":0},
+{"id":"sh/obytoryd","kind":"textbox","position":{"left":60,"top":531,"width":1160,"height":109},"text":"讨论重点：哪些预先定义的移动/资源条件会改变最优分割与分配？\n这些条件下，移动信息带来的配置收益能否覆盖求解成本？","style":{"fontSize":28,"typeface":"Noto Sans CJK SC","color":"#167D8D","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

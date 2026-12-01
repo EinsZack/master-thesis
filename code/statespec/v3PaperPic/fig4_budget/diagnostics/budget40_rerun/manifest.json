@@ -1,0 +1,125 @@
+{
+  "experiment": "fig4_budget40_isolated_rerun",
+  "reason": "Re-evaluate the unusually low and variable canonical Budget 40 point using the exact original three-seed protocol.",
+  "replacement_policy": "If the rerun passes validation, replace all three canonical Budget 40 runs together regardless of their measured outcomes.",
+  "snapshot": {
+    "canonical_raw_sha256": "0298ba47821ca12cfa49e966076646f2103dae8974e9d07fe54302f9d0f58950",
+    "canonical_rounds_sha256": "78c39b2d129e7394a7964b011470a65792e13ba3a127ff81933567e473e2eca5",
+    "old_run_count": 3,
+    "old_round_count": 298,
+    "old_raw_snapshot": "fig4_budget/diagnostics/budget40_rerun/snapshot/budget40_raw_before_rerun.jsonl",
+    "old_round_snapshot": "fig4_budget/diagnostics/budget40_rerun/snapshot/budget40_rounds_before_rerun.jsonl",
+    "old_core_snapshots": [
+      "fig4_budget/diagnostics/budget40_rerun/snapshot/raw_core/statespec_budget40_seed142.jsonl",
+      "fig4_budget/diagnostics/budget40_rerun/snapshot/raw_core/statespec_budget40_seed242.jsonl",
+      "fig4_budget/diagnostics/budget40_rerun/snapshot/raw_core/statespec_budget40_seed42.jsonl"
+    ]
+  },
+  "rerun": {
+    "spec": "fig4_budget/diagnostics/budget40_rerun/configs/budget40_runs.json",
+    "result": "fig4_budget/diagnostics/budget40_rerun/results/budget40_raw.jsonl",
+    "trace": "fig4_budget/diagnostics/budget40_rerun/results/budget40_rounds.jsonl",
+    "result_sha256": "3c5de9b1d8940efa3f220e3fe26b6bc4873dcda481d4546a8a1e3c3aec7e343c",
+    "trace_sha256": "e69d424e4e2c629d007b5a4088d03db4abbcab4801f43f7814674ee7ac8fce8d",
+    "runs": [
+      {
+        "seed": 42,
+        "goodput": 32.27039228430929,
+        "avg_round_latency": 0.2284552465485999,
+        "acceptance_rate": 0.7369021674625249,
+        "rounds": 94,
+        "gpu": {
+          "index": 5,
+          "name": "NVIDIA GeForce RTX 5090",
+          "memory_used_mb": 2,
+          "memory_free_mb": 32111,
+          "memory_total_mb": 32607,
+          "utilization_percent": 0
+        }
+      },
+      {
+        "seed": 142,
+        "goodput": 30.885395635072978,
+        "avg_round_latency": 0.22055347027458325,
+        "acceptance_rate": 0.7324135121728185,
+        "rounds": 101,
+        "gpu": {
+          "index": 5,
+          "name": "NVIDIA GeForce RTX 5090",
+          "memory_used_mb": 2,
+          "memory_free_mb": 32111,
+          "memory_total_mb": 32607,
+          "utilization_percent": 0
+        }
+      },
+      {
+        "seed": 242,
+        "goodput": 30.539427630895794,
+        "avg_round_latency": 0.2161776516365957,
+        "acceptance_rate": 0.7231203986005005,
+        "rounds": 103,
+        "gpu": {
+          "index": 5,
+          "name": "NVIDIA GeForce RTX 5090",
+          "memory_used_mb": 2,
+          "memory_free_mb": 32111,
+          "memory_total_mb": 32607,
+          "utilization_percent": 0
+        }
+      }
+    ]
+  },
+  "canonical_applied": true,
+  "canonical_application": {
+    "applied_at_utc": "2026-07-27T07:21:38.175850+00:00",
+    "policy": "all three validated reruns replaced together",
+    "core_metric_comparison": [
+      {
+        "run_id": "statespec_budget40_seed142",
+        "seed": 142,
+        "differences": {
+          "goodput_accepted": 0.0,
+          "total_sim_time": 0.0,
+          "total_accepted": 0.0,
+          "total_rounds": 0.0,
+          "avg_round_latency": 0.0,
+          "acceptance_rate": 0.0,
+          "budget_utilization": 0.0,
+          "total_drafted": 0.0
+        }
+      },
+      {
+        "run_id": "statespec_budget40_seed242",
+        "seed": 242,
+        "differences": {
+          "goodput_accepted": 0.0,
+          "total_sim_time": 0.0,
+          "total_accepted": 0.0,
+          "total_rounds": 0.0,
+          "avg_round_latency": 0.0,
+          "acceptance_rate": 0.0,
+          "budget_utilization": 0.0,
+          "total_drafted": 0.0
+        }
+      },
+      {
+        "run_id": "statespec_budget40_seed42",
+        "seed": 42,
+        "differences": {
+          "goodput_accepted": 0.0,
+          "total_sim_time": 0.0,
+          "total_accepted": 0.0,
+          "total_rounds": 0.0,
+          "avg_round_latency": 0.0,
+          "acceptance_rate": 0.0,
+          "budget_utilization": 0.0,
+          "total_drafted": 0.0
+        }
+      }
+    ],
+    "canonical_raw_sha256_after": "406a27df2eeedfe748b5a8f39b45aa1aba2c56cbb7bec83752f9f02e15f1225f",
+    "canonical_rounds_sha256_after": "78c39b2d129e7394a7964b011470a65792e13ba3a127ff81933567e473e2eca5",
+    "canonical_run_count_after": 21,
+    "canonical_round_count_after": 2030
+  }
+}

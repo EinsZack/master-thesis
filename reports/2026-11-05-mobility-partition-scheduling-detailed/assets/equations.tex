@@ -1,0 +1,62 @@
+\documentclass[20pt]{extarticle}
+\usepackage{amsmath,amssymb,bm,xcolor,geometry}
+\geometry{paperwidth=2400pt,paperheight=300pt,margin=15pt}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\definecolor{ink}{HTML}{17364A}
+\begin{document}\color{ink}
+\noindent$\displaystyle a=(\boldsymbol{s},\boldsymbol{X}),\quad s_c\in\{1,\ldots,5\},\quad x_{ci}\in\mathbb Z_{\ge0},\quad\sum_{i=0}^{E}x_{ci}=s_c$
+\newpage
+\noindent$\displaystyle b_p=\lfloor pH/s\rfloor,\quad O_p=[b_p,b_{p+1}),\quad\bigcup_p O_p=[0,H),\quad O_p\cap O_q=\varnothing\ (p\ne q)$
+\newpage
+\noindent$\displaystyle Y=\operatorname{Concat}_p Y_p,\qquad g_{W,c}=\sum_p g_{W,cp},\qquad g_{A,c}=\sum_p R_p^{\mathsf T}g_{A,cp}$
+\newpage
+\noindent$\displaystyle O_0=[0,2),\ O_1=[2,5),\qquad U_p=[2b_p,\,2b_{p+1}+4)$
+\newpage
+\noindent$\displaystyle D_p^{\rm cut}=bNC_{\rm cut}H_p^{\rm cut}W_{\rm cut},\quad D_p^{\rm fusion}=bNC_{\rm out}H_p^{\rm out}W_{\rm out}$
+\newpage
+\noindent$\displaystyle F_p^{\rm FP}=2N\,C_{\rm out}H_p^{\rm conv}W^{\rm conv}C_{\rm in}k^2,\qquad F_p^{\rm BP}=2F_p^{\rm FP}$
+\newpage
+\noindent$\displaystyle M_i(a)=\mathbf{1}_{i\in\mathcal C}M_i^{\rm client}+\sum_{c,p:\,\pi_c(p)=i}A_{cp}+2P\mathbf{1}_{i\in\mathcal H(a)}+\mathbf{1}_{i=e_0}(Q(a)+1)P\le\overline M_i$
+\newpage
+\noindent$\displaystyle \mathcal H(a)=\{\pi_c(p):c,p\},\qquad Q(a)=\sum_c\left|\{\pi_c(p):p=0,\ldots,s_c-1\}\right|$
+\newpage
+\noindent$\displaystyle \delta_a(\boldsymbol z)=\min\!\left(1,\max\!\left\{\frac{|x-m_x|}{h_x},\frac{|y-m_y|}{h_y}\right\}\right)$
+\newpage
+\noindent$\displaystyle R_c(t)=R^{\rm peak}_{a_c(t)}\big[1-(1-\eta_{a_c(t)})\delta_{a_c(t)}(\boldsymbol z_c(t))\big]$
+\newpage
+\noindent$\displaystyle \mu_c^{\rm radio}(t)=\begin{cases}0,&t\in[t_h,t_h+0.3)\ \text{or outside},\\R_c(t)/8,&\text{otherwise}.\end{cases}$
+\newpage
+\noindent$\displaystyle r_j=\max\!\left(t_0+d,\max_{k\in\operatorname{pred}(j)}f_k\right),\qquad u_j(t)=0\quad(t<r_j)$
+\newpage
+\noindent$\displaystyle u_j(t)\in\{0,1\},\qquad\sum_{j:\,\rho_j(t)=r}u_j(t)\le1\quad\forall r,t$
+\newpage
+\noindent$\displaystyle w_j(t)=W_j-\int_{t_0+d}^{t}u_j(v)\mu_j(v)\,\mathrm dv,\qquad f_j=\inf\{t:w_j(t)\le0\}$
+\newpage
+\noindent$\displaystyle g_{c,i}=\sum_{p:\pi_c(p)=i}g_{W,cp},\qquad\bar g_W=\frac1{|\mathcal C|}\sum_c\sum_i g_{c,i},\qquad W^+=W-\alpha\bar g_W$
+\newpage
+\noindent$\displaystyle D(Z)=\min\{t_0+B,\min_c\tau_c(Z)\},\qquad Y(a,Z,d)=\mathbf{1}\{f_{\rm step}(a,Z,d)\le D(Z)\}$
+\newpage
+\noindent$\displaystyle L_B(a,Z,d)=\begin{cases}f_{\rm step}(a,Z,d)-t_0,&Y=1,\\ B,&Y=0.\end{cases}$
+\newpage
+\noindent$\displaystyle \widehat P(a)=\sum_{\omega=1}^{S}q_\omega Y(a,\widehat Z^\omega,d),\qquad\widehat L(a)=\sum_{\omega=1}^{S}q_\omega L_B(a,\widehat Z^\omega,d)$
+\newpage
+\noindent$\displaystyle a^\star=\underset{a\in\mathcal A}{\operatorname{arg\,min}}\ \big(-\widehat P(a),\ \widehat L(a),\ \operatorname{index}(a)\big)\quad\text{(lexicographic)}$
+\newpage
+\noindent$\displaystyle \boldsymbol f=(v_{10}^x,v_{10}^y,v_{30}^x,v_{30}^y,\|\boldsymbol v_{10}\|-\|\boldsymbol v_{30}\|)$
+\newpage
+\noindent$\displaystyle \widehat{\boldsymbol v}_{h}=\frac{\sum_{n\in I_h}(t_n-\bar t)(\boldsymbol z_n-\bar{\boldsymbol z})}{\sum_{n\in I_h}(t_n-\bar t)^2},\quad h\in\{10,30\}\ \mathrm{s}$
+\newpage
+\noindent$\displaystyle d_j=\frac15\sum_{\ell=1}^5\left(\frac{f_\ell-f_{j\ell}}{\sigma_\ell}\right)^2,\quad\sigma_\ell=\max(\operatorname{std}_{\rm train}(f_\ell),0.5),\quad q_j=\frac{(1+d_j)^{-1}}{\sum_{m\in N_k}(1+d_m)^{-1}}$
+\newpage
+\noindent$\displaystyle \widehat{\boldsymbol z}_j(u)=\underbrace{\boldsymbol z_{\rm last}+\boldsymbol v_{10}(\mathrm{age}+u)}_{\text{current velocity}}+\lambda\underbrace{[\Delta\boldsymbol z_j(u)-\boldsymbol v_{j,10}u]}_{\text{historical residual}}$
+\newpage
+\noindent$\displaystyle v_{c\omega}=\frac{\sigma_c(\omega)+0.5}{9},\quad j_{c\omega}=\min\!\left\{j:\sum_{m\le j}q_{cm}\ge v_{c\omega}\right\},\quad q_\omega=1/9$
+\newpage
+\noindent$\displaystyle |\mathcal O|=\sum_{s=1}^{5}\binom{s+E}{E}=55\quad(E=2),\qquad|\mathcal A_{\rm full}|=55^{|\mathcal C|}$
+\newpage
+\noindent$\displaystyle t^+=\min\!\left\{D,\ t_{\rm boundary},\ t_{\rm tick},\ \min_{j\in\mathcal J_{\rm active}}\left(t+\frac{w_j(t)}{\mu_j(t)}\right)\right\}$
+\newpage
+\noindent$\displaystyle w_j(t^+)=\max\{0,w_j(t)-\mu_j(t)(t^+-t)\}\quad(j\in\mathcal J_{\rm active})$
+\newpage
+\noindent$\displaystyle d_{\rm main}=10\,\mathrm{ms},\qquad d_{\rm charged}=\max(10\,\mathrm{ms},d_{\rm wall})$
+\end{document}

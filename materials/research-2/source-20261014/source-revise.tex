@@ -1,0 +1,926 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document} 
+\bstctlcite{IEEEtran:BSTcontrol}
+
+\title{StateSpec: State-Aware Speculative Decoding for Edge-Assisted LLM Inference}
+
+\maketitle
+
+\begin{abstract}
+% Previous abstract before clarifying that the reported multiplicative factor is relative goodput:
+% Edge-assisted speculative decoding places lightweight draft models on end devices and target-model verification at an edge server. Unlike centralized speculative decoding, this paradigm must simultaneously optimize the system's throughput and the efficiency of speculative decoding. Existing methods pursue this goal from two isolated perspectives, optimizing system resource allocation or improving draft acceptance rates, but lacking a unified optimization objective that connects these two problems. To bridge this gap, we propose \textbf{StateSpec}, a state-aware framework that establishes a unified model for multi-device edge-assisted speculative decoding and formulates a goodput-maximization objective jointly over shared budget allocation and online draft-tree construction. StateSpec realizes this objective through two coordinated online components: the \textbf{System-Aware Budget Scheduler} adapts cross-device budget allocation to dynamic system states, while the \textbf{Semantic-Aware Draft Tree Constructor} learns utility-guided tree expansion from local decoding states. Target-verification feedback continuously updates both decisions across decoding rounds, enabling the two components to adapt to dynamic system and semantic conditions. Experiments on GSM8K and HumanEval with Qwen2.5 draft-target model pairs show that StateSpec improves goodput by 45.2\%--63.3\% over the state-of-the-art baseline, reaches an acceptance rate of 77.55\%--84.93\%, and achieves $1.67\times$--$2.16\times$ speedup over Vanilla SD.
+Edge-assisted speculative decoding places lightweight draft models on end devices and target-model verification at an edge server. Unlike centralized speculative decoding, this paradigm must simultaneously optimize the system's throughput and the efficiency of speculative decoding. Existing methods pursue this goal from two isolated perspectives, optimizing system resource allocation or improving draft acceptance rates, but lacking a unified optimization objective that connects these two problems. To bridge this gap, we propose \textbf{StateSpec}, a state-aware framework that establishes a unified model for multi-device edge-assisted speculative decoding and formulates a goodput-maximization objective jointly over shared budget allocation and online draft-tree construction. StateSpec realizes this objective through two coordinated online components: the \textbf{System-Aware Budget Scheduler} adapts cross-device budget allocation to dynamic system states, while the \textbf{Semantic-Aware Draft Tree Constructor} learns utility-guided tree expansion from local decoding states. Target-verification feedback continuously updates both decisions across decoding rounds, enabling the two components to adapt to dynamic system and semantic conditions. Experiments on GSM8K and HumanEval with Qwen2.5 draft-target model pairs show that StateSpec improves goodput by 45.2\%--63.3\% over the state-of-the-art baseline, reaches an acceptance rate of 77.55\%--84.93\%, and achieves $1.67\times$--$2.16\times$ the goodput of Vanilla SD.
+\end{abstract}
+
+
+\begin{IEEEkeywords}
+Large Language Models, Speculative Decoding, Edge-Assisted Inference, Distributed Inference
+\end{IEEEkeywords}
+
+\section{Introduction}
+% Previous active version before INFOCOM-style polishing:
+Large Language Models (LLMs) are increasingly becoming the intelligence layer of user-facing applications, such as mobile copilots, embodied agents, and personal assistants~\cite{vaswani2017attention,brown2020language,raffel2020exploring,chowdhery2023palm}. This shift raises a practical question for LLM serving: inference cannot rely solely on centralized clouds, because cloud-only serving introduces network dependence, privacy exposure, and growing service cost; meanwhile, deploying a full-scale LLM on end devices is infeasible due to limited computation and memory. \textbf{Device--edge collaborative inference} offers a promising alternative, where end devices contribute lightweight local computation while a nearby edge server provides stronger model capability~\cite{zhou2019edgeintelligence,kang2017neurosurgeon}. This paradigm exploits distributed edge resources while reducing reliance on remote clouds. 
+
+However, autoregressive decoding makes such collaboration inefficient. Each token is generated conditioned on the previously committed prefix, which serializes the decoding process and requires repeated full-model invocations. \textbf{Speculative Decoding} mitigates this bottleneck by using a lightweight draft model to generate a sequence of future tokens and a stronger target model to verify them in one forward pass~\cite{leviathan2023fast,chen2023accelerating}. The accepted tokens can be committed together, while the target model corrects the first rejected token and discards subsequent candidates without compromising output quality. This process naturally maps to device--edge collaboration: multiple end devices run the lightweight draft models to accelerate inference, while the edge server runs the target model verifies their draft tokens in batches. We refer to this paradigm as \textbf{edge-assisted speculative decoding}.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=0.9\columnwidth]{pic/intro/fig1v4.pdf}
+    \caption{Prior work optimizes either system scheduling or draft acceptance in isolation, while StateSpec treats edge-assisted speculative decoding as a joint budget scheduling and draft generation problem.}
+    \label{fig:intro_coupling}
+    \vspace{-2mm}
+\end{figure}
+
+Existing studies pursue speculative-decoding efficiency from two largely isolated directions. As illustrated on the left of Fig.~\ref{fig:intro_coupling}, system-oriented approaches improve distributed draft throughput through resource allocation or multi-device scheduling~\cite{timor2025distributed,park2025specedge,tran2026goodspeed}, while semantic-oriented approaches improve draft acceptance through feature-level prediction or adaptive tree construction~\cite{li2024eagle,li2024eagle2,chen2024sequoia}. However, neither draft throughput nor acceptance alone determines inference efficiency: rejected drafts consume device computation, transmission, and server-side verification budget without advancing inference; conversely, high acceptance cannot compensate for slow draft generation in a multi-device collaborative system. Prior works therefore lack a unified framework that jointly optimizes system efficiency and the utility of draft tokens.
+
+Realizing such joint optimization framework raises two key challenges. First, the server must allocate resources according to device conditions before drafting begins, whereas semantic information about future candidates emerges only during draft generation. This intrinsic temporal misalignment creates cross-stage information asymmetry, precluding one-shot global decision. Second, unlike centralized speculative decoding, edge-assisted inference faces dual dynamics: device and network conditions fluctuate over time, while draft quality changes with the evolving decoding context. Fixed policies thus become rapidly outdated and cannot consistently coordinate resource allocation with draft generation. Together, these challenges demand a staged online framework that observes system and semantic states at their respective stages and continuously adapts resource-allocation and draft-generation policies towards shared objective.
+
+
+To address these challenge, we propose \textbf{StateSpec}, a state-aware framework for edge-assisted speculative decoding. We first model multi-device edge-assisted speculative decoding by jointly characterizing inference latency and draft utility. We then formulate a goodput maximization problem over budget allocation and draft-tree construction. To solve this problem, StateSpec introduces two coordinated modules, as illustrated on the right side of Fig.~\ref{fig:intro_coupling}. The \textbf{System-Aware Budget Scheduler} dynamically assigns speculative budget to draft devices according to real-time system states and historical feedback, reducing inference round latency. The \textbf{Semantic-Aware Draft Tree Constructor} uses semantic utility to prioritize speculative node expansion under the assigned budget, improving the acceptance rate of generated drafts. Verification feedback updates both decisions across rounds, enabling StateSpec to adapt to evolving system and semantic conditions under the shared goodput objective.
+
+% To address these challenges, we propose \textbf{StateSpec}, a state-aware online framework for edge-assisted speculative decoding. StateSpec jointly models multi-device inference latency and draft utility and formulates goodput maximization objective over budget allocation and draft-tree construction. To solve this problem, StateSpec introduces two coordinated modules, as illustrated on the right side of Fig.~\ref{fig:intro_coupling}. The \textbf{System-Aware Budget Scheduler} allocates the shared verification budget using runtime device states and historical accepted-token returns, while the \textbf{Semantic-Aware Draft Tree Constructor} learns utility-guided node expansion from local decoding states under the assigned budgets. Verification feedback updates both decisions across rounds, enabling StateSpec to adapt to evolving system and semantic conditions under the shared goodput objective.
+
+Our contributions are summarized as follows:
+\begin{itemize}
+    \item To the best of our knowledge, we are the first to formulate multi-device edge-assisted speculative decoding as a unified system--semantic optimization problem, aiming to maximize the goodput over budget allocation and draft-tree construction under dynamic system/semantic states.
+
+    
+    % \item We design a \textbf{System-Aware Budget Scheduler} that solves the system-side online allocation subproblem by assigning verification budget across heterogeneous draft devices using runtime inference cost and historical utility feedback.
+    \item We design a System-Aware Budget Scheduler that dynamically allocates verification budget across heterogeneous draft devices based on runtime inference costs and historical utility feedback.
+
+    \item We develop a Semantic-Aware Draft Tree Constructor that solves the semantic-side draft construction subproblem by prioritizing speculative node expansion using local drafting signals and verification-feedback history.
+    
+    % \item Experiments with Qwen2.5 draft-target model pairs show that StateSpec achieves $1.67\times$--$2.16\times$ speedup over Vanilla SD, up to 65.1\% lower total generation time, and an acceptance rate of up to 84.93\%.
+    \item Experiments with Qwen2.5 draft-target model pairs show that StateSpec achieves $1.67\times$--$2.16\times$ the goodput of Vanilla SD, up to 65.1\% lower total generation time, and an acceptance rate of up to 84.93\%.
+\end{itemize}
+
+% Our contributions are summarized as follows:
+% \begin{itemize}
+%     \item To the best of our knowledge, we are the first to formulate multi-device edge-assisted speculative decoding as a unified system--semantic optimization problem, aiming to maximize the goodput by combining round latency and draft-tree utility under dynamic system and semantic states.
+
+%     \item We design a \textbf{System-Aware Budget Scheduler} that dynamically allocates verification budget across heterogeneous devices using runtime system states and historical accepted-token returns, enabling online adaptation to time-varying device and network conditions.
+
+%     \item We develop a \textbf{Semantic-Aware Draft Tree Constructor} that learns utility-guided node-expansion priorities from local semantic states and verification feedback, adapting draft generation to evolving decoding contexts.
+
+%     \item Experiments with Qwen2.5 draft--target model pairs show that StateSpec improves goodput by 43.6\%--67.2\% over the strongest baseline and achieves $1.70\times$--$2.12\times$ speedup over Vanilla SD.
+% \end{itemize}
+
+\section{Related Work}
+\label{sec:related_work}
+
+\subsection{Autoregressive Inference and Speculative Decoding}
+
+% Previous active version before trimming KV-cache discussion:
+% Autoregressive decoding is the dominant generation paradigm used by modern LLMs, including GPT, LLaMA, PaLM, and Qwen~\cite{brown2020language,touvron2023llama,chowdhery2023palm,qwen2024qwen25}. Given an input prompt, inference first processes the prompt to establish its context and then generates one token at a time, with every next-token prediction conditioned on the previously committed prefix. Key--value caching preserves intermediate attention states from earlier tokens, but each decoding step must still invoke the model and wait for the preceding token, leaving limited parallelism across steps and substantial model-execution and memory-access costs~\cite{kwon2023efficient,sheng2023flexgen}. Blockwise parallel decoding first explored predicting multiple future tokens and validating them in parallel~\cite{stern2018blockwise}. Speculative decoding generalizes this idea by using a lightweight draft model to propose a token sequence and a stronger target model to verify the proposals while preserving the target model's output distribution~\cite{leviathan2023fast,chen2023accelerating}. Its efficiency is governed by a basic trade-off: drafting more candidates can advance more tokens per target-model invocation, but rejected candidates consume extra draft computation and all descendants of an early rejection become unusable. Online speculative decoding further adapts the draft model from verification feedback, illustrating that speculative utility changes with the evolving generation context~\cite{liu2024online}.
+Autoregressive decoding is the dominant generation paradigm used by modern LLMs, including GPT, LLaMA, PaLM, and Qwen~\cite{brown2020language,touvron2023llama,chowdhery2023palm,qwen2024qwen25}. It generates one token at a time, with each next-token prediction conditioned on the previously committed prefix, which limits parallelism across decoding steps. Blockwise parallel decoding first explored predicting multiple future tokens and validating them in parallel~\cite{stern2018blockwise}. Speculative decoding generalizes this idea by using a lightweight draft model to propose a token sequence and a stronger target model to verify the proposals while preserving the target model's output distribution~\cite{leviathan2023fast,chen2023accelerating}. Its efficiency is governed by a basic trade-off: drafting more candidates can advance more tokens per target-model invocation, but rejected candidates consume extra draft computation and all descendants of an early rejection become unusable. Online speculative decoding further adapts the draft model from verification feedback, illustrating that speculative utility changes with the evolving generation context~\cite{liu2024online}.
+
+Subsequent work improves either the source or the organization of speculative candidates. Medusa attaches multiple decoding heads to the target model to predict several future positions without maintaining a separate draft model~\cite{cai2024medusa}, whereas EAGLE drafts at the feature level to reduce uncertainty in multi-step prediction~\cite{li2024eagle}. ReST retrieves continuations from previously observed text, avoiding neural draft-model execution when suitable sequences are available~\cite{he2024rest}. Beyond chain drafting, SpecInfer organizes candidates from multiple predictors into a token tree that can be verified in one target-model pass~\cite{miao2024specinfer}. EAGLE-2 constructs draft trees dynamically according to candidate confidence~\cite{li2024eagle2}, while Sequoia searches hardware-aware tree structures to balance acceptance benefit against verification cost~\cite{chen2024sequoia}. These studies establish that speculative performance depends not only on draft-model quality, but also on how a finite candidate budget is spent on candidates with different acceptance utilities and verification costs. StateSpec builds on this observation in a distributed setting where candidate budgets are shared across heterogeneous end devices and must account for both generation utility and device-side cost.
+
+\subsection{Edge-Assisted Speculative Decoding}
+
+% Previous version before adding recent INFOCOM work:
+% Recent speculative decoding systems distribute drafting and verification across end devices, edge servers, or multiple accelerators. DSSD splits speculative decoding between an end device and an edge server and reduces uplink traffic by avoiding repeated transmission of full token distributions~\cite{ning2025dssd}. DSI overlaps drafting and verification across multiple model instances through speculation parallelism~\cite{timor2025distributed}. PipeSD similarly pipelines cloud--edge drafting and verification and adapts its speculative trigger to changing computation and communication conditions~\cite{han2026pipesd}. These approaches primarily improve communication efficiency, execution overlap, or pipeline utilization. Their control variables are typically split points, speculation triggers, pipeline timing, or fixed lookahead policies, so they do not model how a limited verification budget should be allocated across heterogeneous draft devices together with how each device should spend its assigned budget on high-utility candidates.
+Recent speculative decoding systems distribute drafting and verification across end devices, edge servers, or multiple accelerators. DSSD splits speculative decoding between an end device and an edge server and reduces uplink traffic by avoiding repeated transmission of full token distributions~\cite{ning2025dssd}. DSI overlaps drafting and verification across multiple model instances through speculation parallelism~\cite{timor2025distributed}. PipeSD similarly pipelines cloud--edge drafting and verification and adapts its speculative trigger to changing computation and communication conditions~\cite{han2026pipesd}. Jupiter combines collaborative edge execution with pipelined speculative decoding for generative LLMs~\cite{ye2025jupiter}. Complementary distributed-inference work such as HALO uses semantic-aware workload placement and load balancing to tolerate lossy edge links~\cite{zheng2026halo}. Collectively, these approaches improve distributed execution and communication robustness. However, they do not jointly model cross-device verification-budget allocation and device-side construction of high-utility candidates.
+
+% Previous active version before removing repeated citations:
+% Other work considers multi-request edge serving and adaptive speculation~\cite{park2025specedge,li2025sled,tran2026goodspeed,xu2026dipsd}. SpecEdge proactively generates probability-guided token trees at end devices and coordinates pipeline-aware scheduling at the edge server~\cite{park2025specedge}. SLED combines confidence-based dynamic drafting with heterogeneous batching and fair scheduling for requests from multiple devices~\cite{li2025sled}. GoodSpeed allocates speculative chain lengths across heterogeneous draft servers using smoothed acceptance and goodput estimates to optimize fair long-term goodput~\cite{tran2026goodspeed}. DiP-SD further co-optimizes multi-user batching and per-user draft lengths in a distributed pipelined architecture~\cite{xu2026dipsd}. These systems show that edge-assisted speculative decoding must adapt to both runtime resources and acceptance feedback. However, they usually optimize system scheduling, batching, pipeline timing, or speculative length as the main control variable; candidate construction is either fixed, confidence-triggered, or only indirectly constrained by system decisions. StateSpec instead formulates accepted-token goodput as a joint objective over shared budget allocation and semantic-aware draft generation, where the edge server allocates budget according to device cost and observed utility, and each draft device prioritizes speculative node expansion according to its current decoding state. Verification feedback links the two decisions across rounds, allowing system-side allocation and semantic-side draft construction to evolve together.
+% Other work considers multi-request edge serving and adaptive speculation~\cite{park2025specedge,li2025sled,tran2026goodspeed,xu2026dipsd}. SpecEdge proactively generates probability-guided token trees at end devices and coordinates pipeline-aware scheduling at the edge server~\cite{park2025specedge}. SLED combines confidence-based dynamic drafting with heterogeneous batching and fair scheduling for requests from multiple devices~\cite{li2025sled}. GoodSpeed allocates speculative chain lengths across heterogeneous draft servers using smoothed acceptance and goodput estimates to optimize fair long-term goodput~\cite{tran2026goodspeed}. DiP-SD further co-optimizes multi-user batching and per-user draft lengths in a distributed pipelined architecture~\cite{xu2026dipsd}. These systems show that edge-assisted speculative decoding must adapt to both runtime resources and acceptance feedback~\cite{park2025specedge,li2025sled,tran2026goodspeed,xu2026dipsd}. However, their main control variables are usually system scheduling or speculative length; candidate construction is handled by fixed/confidence-triggered rules or indirectly determined by scheduling decisions. StateSpec instead formulates accepted-token goodput as a joint objective over shared budget allocation and semantic-aware draft generation, where the edge server allocates budget according to device cost and observed utility, and each draft device prioritizes speculative node expansion according to its current decoding state. Verification feedback links the two decisions across rounds, allowing system-side allocation and semantic-side draft construction to evolve together.
+% Previous active version before emphasizing one-sided optimization:
+% Other work considers multi-request edge serving and adaptive speculation. SpecEdge proactively generates probability-guided token trees at end devices and coordinates pipeline-aware scheduling at the edge server~\cite{park2025specedge}. SLED combines confidence-based dynamic drafting with heterogeneous batching and fair scheduling for requests from multiple devices~\cite{li2025sled}. GoodSpeed allocates speculative chain lengths across heterogeneous draft servers using smoothed acceptance and goodput estimates to optimize fair long-term goodput~\cite{tran2026goodspeed}. DiP-SD further co-optimizes multi-user batching and per-user draft lengths in a distributed pipelined architecture~\cite{xu2026dipsd}. These systems show that edge-assisted speculative decoding must adapt to both runtime resources and acceptance feedback. However, their main control variables are usually system scheduling or speculative length; candidate construction is handled by fixed/confidence-triggered rules or indirectly determined by scheduling decisions. StateSpec instead formulates accepted-token goodput as a joint objective over shared budget allocation and semantic-aware draft generation, where the edge server allocates budget according to device cost and observed utility, and each draft device prioritizes speculative node expansion according to its current decoding state. Verification feedback links the two decisions across rounds, allowing system-side allocation and semantic-side draft construction to evolve together.
+% Previous active version before condensing the one-sided optimization statement:
+% Other work considers multi-request edge serving and adaptive speculation. SpecEdge proactively generates probability-guided token trees at end devices and coordinates pipeline-aware scheduling at the edge server~\cite{park2025specedge}. SLED combines confidence-based dynamic drafting with heterogeneous batching and fair scheduling for requests from multiple devices~\cite{li2025sled}. GoodSpeed allocates speculative chain lengths across heterogeneous draft servers using smoothed acceptance and goodput estimates to optimize fair long-term goodput~\cite{tran2026goodspeed}. DiP-SD further co-optimizes multi-user batching and per-user draft lengths in a distributed pipelined architecture~\cite{xu2026dipsd}. These systems show that edge-assisted speculative decoding must adapt to both runtime resources and acceptance feedback. However, most of them still optimize only one side of the coupled problem: they primarily tune system scheduling or speculative length, while candidate construction is handled by fixed/confidence-triggered rules or indirectly determined by scheduling decisions. StateSpec instead formulates accepted-token goodput as a joint objective over shared budget allocation and semantic-aware draft generation, where the edge server allocates budget according to device cost and observed utility, and each draft device prioritizes speculative node expansion according to its current decoding state. Verification feedback links the two decisions across rounds, allowing system-side allocation and semantic-side draft construction to evolve together.
+% Previous active version before aligning the critique with the coupled-objective claim:
+% Other work considers multi-request edge serving and adaptive speculation. SpecEdge proactively generates probability-guided token trees at end devices and coordinates pipeline-aware scheduling at the edge server~\cite{park2025specedge}. SLED combines confidence-based dynamic drafting with heterogeneous batching and fair scheduling for requests from multiple devices~\cite{li2025sled}. GoodSpeed allocates speculative chain lengths across heterogeneous draft servers using smoothed acceptance and goodput estimates to optimize fair long-term goodput~\cite{tran2026goodspeed}. DiP-SD further co-optimizes multi-user batching and per-user draft lengths in a distributed pipelined architecture~\cite{xu2026dipsd}. These systems adapt to runtime resources or acceptance feedback, but still optimize the coupled problem from one side. They mainly tune system scheduling or speculative length, leaving candidate construction fixed, confidence-triggered, or indirectly shaped by scheduling. StateSpec instead formulates accepted-token goodput as a joint objective over shared budget allocation and semantic-aware draft generation, where the edge server allocates budget according to device cost and observed utility, and each draft device prioritizes speculative node expansion according to its current decoding state. Verification feedback links the two decisions across rounds, allowing system-side allocation and semantic-side draft construction to evolve together.
+% Previous active version before revising the closing sentence:
+% Other work considers multi-request edge serving and adaptive speculation. SpecEdge proactively generates probability-guided token trees at end devices and coordinates pipeline-aware scheduling at the edge server~\cite{park2025specedge}. SLED combines confidence-based dynamic drafting with heterogeneous batching and fair scheduling for requests from multiple devices~\cite{li2025sled}. GoodSpeed allocates speculative chain lengths across heterogeneous draft servers using smoothed acceptance and goodput estimates to optimize fair long-term goodput~\cite{tran2026goodspeed}. DiP-SD further co-optimizes multi-user batching and per-user draft lengths in a distributed pipelined architecture~\cite{xu2026dipsd}. Although these approaches account for the runtime resources or semantic states, they still optimize the coupled problem from a single perspective. They adjust draft-budget allocation or speculative length, but lack a joint objective to improve system efficiency. StateSpec instead formulates accepted-token goodput as a joint objective over shared budget allocation and semantic-aware draft generation, where the edge server allocates budget according to device cost and observed utility, and each draft device prioritizes speculative node expansion according to its current decoding state. Verification feedback links the two decisions across rounds, allowing system-side allocation and semantic-side draft construction to evolve together.
+% Previous version before adding recent INFOCOM work:
+% Other work considers multi-request edge serving and adaptive speculation. SpecEdge proactively generates probability-guided token trees at end devices and coordinates pipeline-aware scheduling at the edge server~\cite{park2025specedge}. SLED combines confidence-based dynamic drafting with heterogeneous batching and fair scheduling for requests from multiple devices~\cite{li2025sled}. GoodSpeed allocates speculative chain lengths across heterogeneous draft servers using smoothed acceptance and goodput estimates to optimize fair long-term goodput~\cite{tran2026goodspeed}. DiP-SD further co-optimizes multi-user batching and per-user draft lengths in a distributed pipelined architecture~\cite{xu2026dipsd}.
+Other work considers multi-request LLM serving and adaptive speculation. BROS co-schedules real-time and best-effort LLM requests through a dynamic priority policy~\cite{wan2026bros}. SpecEdge proactively generates probability-guided token trees at end devices and coordinates pipeline-aware scheduling at the edge server~\cite{park2025specedge}. SLED combines confidence-based dynamic drafting with heterogeneous batching and fair scheduling for requests from multiple devices~\cite{li2025sled}. GoodSpeed allocates speculative chain lengths across heterogeneous draft servers using smoothed acceptance and goodput estimates to optimize fair long-term goodput~\cite{tran2026goodspeed}. DiP-SD further co-optimizes multi-user batching and per-user draft lengths in a distributed pipelined architecture~\cite{xu2026dipsd}.
+
+% Although prior works account for the runtime resources or semantic states, they still optimize the coupled problem from a single perspective, lacking a joint objective to improve system efficiency. StateSpec instead jointly models cross-device budget allocation and device-side draft-tree construction under a unified accepted-token-goodput objective, and designs two modules to collaboratively improve the efficiency of both perspectives.
+Although prior edge-assisted speculative decoding works consider runtime resources or semantic states, they still optimize this coupled problem from one perspective, lacking a joint objective for system efficiency. StateSpec instead jointly models cross-device budget allocation and device-side draft-tree construction under an accepted-token-goodput objective and designs two modules to improve system efficiency from both perspectives.
+
+\section{System Model and Problem Formulation}
+\label{sec:problem}
+
+
+This section models the edge-assisted speculative decoding system considered in StateSpec. We first describe the system architecture and execution workflow. We then model the latency of each speculative decoding round and the draft tree generation process. Finally, we combine the two models into a round-level goodput maximization problem and discuss why it cannot be solved directly in the considered online setting.
+
+
+% We first specify the system entities, execution sequence, and information available at each decision point. We then derive the latency of one draft--verification round and characterize the semantic return of a budget-constrained token tree. Finally, we combine the two models into a long-term goodput maximization problem and discuss why it cannot be solved directly in the considered online setting.
+
+\subsection{System Architecture}
+
+We consider an edge-assisted speculative decoding system with $K$ heterogeneous draft devices and one target server. Each device $i\in\{1,2,\ldots,K\}$ runs a lightweight draft model for an independent generation task. Its computation capability $F_{i,t}$ and uplink bandwidth $B_{i,t}$ vary across decoding rounds $t$. The target server hosts the target model with computation capability $F_T$ and can verify at most $N^{\max}$ speculative tokens per round due to memory and batch-capacity constraints~\cite{tran2026goodspeed}. We refer to $N^{\max}$ as the shared verification \textbf{budget}, which limits the total number of speculative tokens that can be verified in one round.
+
+Inference proceeds in draft--verification rounds. At the beginning of round $t$, the target server determines the budget allocation $\mathcal{N}_t=\{N_{i,t}\}_{i=1}^{K}$, where the integer $N_{i,t}$ is the budget assigned to device $i$ and $\sum_{i=1}^{K}N_{i,t}\leq N^{\max}$. Given $N_{i,t}$ and its local decoding state, device $i$ constructs a draft tree $\tau_{i,t}$, where each draft-tree node represents one speculative token and $|\tau_{i,t}|\leq N_{i,t}$. The collection $\mathcal{T}_t=\{\tau_{i,t}\}_{i=1}^{K}$ is the tree-construction decision in round $t$. After all devices complete drafting and uploading, the target server packs $\mathcal{T}_t$ into one batch, verifies the trees in parallel, and returns the verification results. Let $A_{i,t}$ denote the number of speculative tokens accepted for device $i$. The verification result advances each generation task along its deepest accepted branch and provides feedback for the subsequent allocation and tree-construction decisions.
+
+% \subsection{System Architecture and Workflow}
+%
+% We consider an edge-assisted speculative decoding system with $K$ heterogeneous draft devices and one target server. Each device $i \in \{1,2,\ldots,K\}$ runs a lightweight draft model for an independent generation task. Its computation capability $F_{i,t}$ and uplink bandwidth $B_{i,t}$ vary across decoding rounds $t$. The target server hosts the target model with computation capability $F_T$ and can verify at most $N^{\max}$ speculative tokens per round due to memory and batch-capacity constraints~\cite{tran2026goodspeed}. We refer to this $N^{\max}$ as the shared verification \textbf{budget}, which is allocated across devices to control the number of speculative candidates each device can generate.
+%
+% Inference proceeds in draft--verification rounds. At the beginning of round $t$, the target server applies a server-side allocation policy $\psi_t$ to assign each device $i$ an integer budget $N_{i,t}$, subject to $\sum_{i=1}^{K}N_{i,t}\leq N^{\max}$. Given this budget, device $i$ applies its local tree-construction policy $\pi_{i,t}$ to construct a draft tree $\mathcal{T}_{i,t}$, where each draft-tree node represents one speculative token and $|\mathcal{T}_{i,t}|\leq N_{i,t}$. After all devices finish drafting and uploading, the target server packs their trees into one batch and performs verification in parallel, and it then returns the verification result to each device. Let $A_{i,t}$ denote the number of speculative tokens accepted for device $i$. The returned verification outcomes advance each device's generation along its deepest accepted branch and serve as feedback for updating the server-side allocation policy $\psi_{t+1}$ and device-side tree-construction policies $\{\pi_{i,t+1}\}_{i=1}^{K}$ for the next round.
+
+
+% This workflow comprises two coupled decision stages: system-level budget allocation at the target server and semantic-aware tree construction at the draft devices. The target server determines how the shared verification budget is divided across devices, whereas each device determines how its assigned budget is converted into speculative candidates. Budget assignments, uploaded draft trees, and returned verification outcomes connect the two stages into an online feedback loop. In particular, the server makes the current allocation using observable device conditions and historical verification feedback, but it does not directly observe the current semantic state used by each draft device for tree construction, such as token uncertainty and candidate confidence. 
+
+% Conversely, each draft device constructs its tree using the current semantic state and assigned budget, but it does not control how the shared verification capacity is allocated across devices. This bidirectional coupling motivates the joint design of StateSpec's System-Aware Budget Scheduler and Semantic-Aware Draft Tree Constructor.
+
+\subsection{Round Latency Model}
+
+% We next model the time required for a draft-verification round. The draft devices generate and transmit candidates concurrently, whereas target verification begins after all participating trees have arrived. Thus, the round latency comprises the slowest device generation time and the server's batched verification time.
+
+We next model the latency of a draft--verification round. Draft devices generate and upload their draft trees concurrently, and target verification begins only after all participating trees arrive. Hence, the round latency consists of the slowest device-side preparation time and the batched verification time.
+
+\textbf{Draft generation.} Let $F_{i,t}$ denote the effective computation capability of device $i$ in round $t$, and let $\alpha$ be the profiled computation required to generate one speculative token with the draft model. Then, the generation time of draft tree $\tau_{i,t}$ is:
+\begin{equation}
+T_{i,t}^{\mathrm{draft}}
+=
+\frac{\alpha|\tau_{i,t}|}{F_{i,t}}.
+\label{eq:draft_generation_time}
+\end{equation}
+
+After local drafting, device $i$ uploads the generated tokens to the target server. Let $s$ denote the average payload per token, $B_{i,t}$ the effective uplink bandwidth, and $\delta_{i,t}$ the fixed propagation latency incurred by one upload. Then, the transmission time can be calculated as:
+\begin{equation}
+T_{i,t}^{\mathrm{tx}}
+=
+\delta_{i,t}
++
+\frac{s|\tau_{i,t}|}{B_{i,t}}.
+\label{eq:tree_transmission_time}
+\end{equation}
+Combining the generation and transmission times, device $i$ makes its candidates ready after:
+\begin{equation}
+\begin{aligned}
+T_{i,t}^{\mathrm{ready}}
+&=T_{i,t}^{\mathrm{draft}}+T_{i,t}^{\mathrm{tx}}
+=\delta_{i,t}+\kappa_{i,t}|\tau_{i,t}|,\\
+\kappa_{i,t}
+&=\frac{\alpha}{F_{i,t}}+\frac{s}{B_{i,t}},
+\end{aligned}
+\label{eq:device_ready_time}
+\end{equation}
+where $\kappa_{i,t}$ is the marginal preparation cost per speculative token, combining draft computation and uplink transmission.
+
+\textbf{Batched verification.} Let $\beta$ denote the target-side computation required to verify one speculative token, and $F_T$ the effective computation capability of the target server. Then, the verification latency is modeled as:
+\begin{equation}
+T_t^{\mathrm{verify}}
+=
+\frac{\beta}{F_T}
+\sum_{i=1}^{K}|\tau_{i,t}|,
+\qquad
+\sum_{i=1}^{K}|\tau_{i,t}|\leq N^{\max}.
+\label{eq:batch_verification_time}
+\end{equation}
+
+% The target server launches this batch after the participating devices have completed drafting and uploading. The end-to-end latency of round $t$ is consequently:
+% \begin{equation}
+% T_t^{\mathrm{round}}
+% =
+% \max_{i\in\{1,\ldots,K\}}
+% T_{i,t}^{\mathrm{ready}}
+% +T_t^{\mathrm{verify}}.
+% \label{eq:round_cost_model}
+% \end{equation}
+The target server starts batch verification after all participating draft trees arrive. Therefore, the round latency is:
+\begin{equation}
+T_t^{\mathrm{round}}
+=
+\max_{i\in\{1,\ldots,K\}}
+T_{i,t}^{\mathrm{ready}}
++T_t^{\mathrm{verify}}.
+\label{eq:round_cost_model}
+\end{equation}
+
+% Thus, one round is determined by the slowest ready device and the target-side verification time. This latency model will be used together with the draft-tree utility model below to define accepted-token goodput.
+
+This latency model captures synchronization on the slowest participating device.
+
+\subsection{Draft Tree Utility Model}
+Even under the same allocated budget, different draft trees may yield different accepted depths after verification. We therefore define the utility of a draft tree as its expected accepted depth, namely the expected number of speculative tokens committed in one round. Let $\mathcal{T}_{i,t}$ denote the set of all feasible draft trees under budget $N_{i,t}$:
+\begin{equation}
+\mathcal{T}_{i,t}
+=
+\left\{
+\tau_{i,t}
+\ \middle|\ 
+\begin{array}{l}
+\tau_{i,t}\text{ is prefix-closed},\\
+|\tau_{i,t}|\leq N_{i,t}
+\end{array}
+\right\}.
+\label{eq:feasible_tree_set}
+\end{equation}
+Here, $|\tau_{i,t}|$ is the number of speculative tokens in the tree. Prefix closure requires every candidate token to be accompanied by all preceding tokens on its branch, since target verification can accept only a continuous prefix from the current context.
+
+\begingroup
+\setlength{\abovedisplayskip}{1ex plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{1ex plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{0pt plus 1pt}
+\setlength{\belowdisplayshortskip}{1ex plus 1pt minus 1pt}
+To compute the utility of a feasible draft tree $\tau_{i,t}$, we first define the acceptance probability for each tree node. As mentioned earlier, each node in a draft tree represents a candidate token in decoding context. For a draft-tree node $v\in\tau_{i,t}$, let $\operatorname{pa}(v)$ be its parent node and $E_v$ denote the event that $v$ is accepted by target verification. Its conditional acceptance probability is:
+\begin{equation}
+p_{i,t}(v)
+=
+\Pr\!\left(E_v\mid E_{\operatorname{pa}(v)}\right).
+\label{eq:node_acceptance_probability}
+\end{equation}
+Then, we can recursively define the acceptance probability of the candidate tokens from the root node to node $v$ as follows:
+\begin{equation}
+P_{i,t}(v)
+=
+P_{i,t}(\operatorname{pa}(v))\cdot p_{i,t}(v),\qquad
+P_{i,t}(\operatorname{root})=1.
+\label{eq:path_acceptance_probability}
+\end{equation}
+
+% At depth $d$, candidate tokens represent mutually exclusive continuations. Hence, the accepted depth is at least $d$ if verification reaches any depth-$d$ token:
+
+All nodes at the same depth $d$ in the draft tree are mutually exclusive because the target model only accept one of them. Hence, the acceptance probability of reaching depth $d$ is the sum of the acceptance probabilities of all nodes at that depth:
+\begin{equation}
+\Pr\!\left(A_{i,t}(\tau_{i,t})\geq d\right)
+=
+\sum_{v\in\tau_{i,t}:\operatorname{depth}(v)=d}
+P_{i,t}(v),
+\label{eq:depth_reach_probability}
+\end{equation}
+where $A_{i,t}(\tau_{i,t})$ is the accepted depth of $\tau_{i,t}$, and $\operatorname{depth}(v)$ is the depth of $v$. Let $D(\tau_{i,t})$ be the maximum depth of $\tau_{i,t}$. Its utility is defined as the expected accepted depth:
+
+% We next quantify how much a tree contributes to accepted depth. For a draft-tree node $v\in\mathcal{T}$, let $\operatorname{pa}(v)$ be its parent and $E_v$ denote the event that $v$ is accepted by target verification. The ideal conditional acceptance probability of $v$ is:
+% \begin{equation}
+% p_{i,t}(v)
+% =
+% \Pr\!\left(E_v\mid E_{\operatorname{pa}(v)}\right).
+% \label{eq:node_acceptance_probability}
+% \end{equation}
+% Thus, a speculative token contributes only when all preceding tokens on its context path are also accepted. Hence, the probability that target verification reaches $v$ is defined recursively as:
+% \begin{equation}
+% P_{i,t}(v)
+% =
+% P_{i,t}(\operatorname{pa}(v))\cdot p_{i,t}(v),\qquad
+% P_{i,t}(\operatorname{root})=1.
+% \label{eq:path_acceptance_probability}
+% \end{equation}
+% Since candidate tokens at the same depth correspond to mutually exclusive continuations of the same decoding context, the accepted depth reaches at least $d$ if any depth-$d$ token is reached. Thus:
+% \begin{equation}
+% \Pr\!\left(A_{i,t}(\mathcal{T})\geq d\right)
+% =
+% \sum_{v\in\mathcal{T}:\operatorname{depth}(v)=d}
+% P_{i,t}(v),
+% \label{eq:depth_reach_probability}
+% \end{equation}
+% where $A_{i,t}(\mathcal{T})$ is the maximum accepted depth, or equivalently the number of accepted speculative tokens, after verifying tree $\mathcal{T}$. The utility of $\mathcal{T}$ is then defined as:
+\begin{equation}
+\begin{aligned}
+U_{i,t}(\tau_{i,t})
+&=
+\mathbb{E}\!\left[A_{i,t}(\tau_{i,t})\right] \\
+&=
+\sum_{d=1}^{D(\tau_{i,t})}
+\Pr\!\left(A_{i,t}(\tau_{i,t})\geq d\right)
+=
+\sum_{v\in\tau_{i,t}}P_{i,t}(v).
+\end{aligned}
+\label{eq:tree_utility}
+\end{equation}
+
+% This utility function captures the depth--width tradeoff in draft-tree construction: generating more branches improves the chance of reaching the next depth, while deeper expansion increases the possible accepted depth that contributes more effective tokens. Accordingly, device $i$ seeks a feasible tree $\tau_{i,t}\in\mathcal{F}_{i,t}$ that maximizes $U_{i,t}(\tau_{i,t})$ under its assigned budget $N_{i,t}$.
+This utility captures the depth--width tradeoff in draft-tree construction: branching improves the chance of reaching the next depth, while deeper expansion increases the attainable accepted depth. Accordingly, device $i$ selects $\tau_{i,t}\in\mathcal{T}_{i,t}$ to maximize $U_{i,t}(\tau_{i,t})$ within budget $N_{i,t}$.
+\endgroup
+
+\subsection{Joint Goodput Optimization}
+
+% In each round, the target server decides the budget allocation $\{N_{i,t}\}_{i=1}^{K}$, while each draft device $i$ construct a draft tree $\mathcal{T}_{i,t}\in\mathcal{F}_{i,t}$. StateSpec formulate this process as a round-level accepted-token-goodput maximization problem:
+
+\begingroup
+\setlength{\abovedisplayskip}{1ex plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{1ex plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{0pt plus 1pt}
+\setlength{\belowdisplayshortskip}{1ex plus 1pt minus 1pt}
+With the round latency $T_t^{\mathrm{round}}$ and tree utilities $U_{i,t}(\tau_{i,t})$, we formulate the joint decisions $(\mathcal{N}_t,\mathcal{T}_t)$ as a round-level accepted-token-goodput maximization problem:
+\begin{equation}
+\begin{aligned}
+\textbf{P1:}\quad
+\max_{\mathcal{N}_t,\mathcal{T}_t}
+\quad&
+\frac{
+\sum_{i=1}^{K}U_{i,t}(\tau_{i,t})
+}{
+T_t^{\mathrm{round}}
+}\\
+\mathrm{s.t.}\quad&
+\sum\nolimits_{i=1}^{K}N_{i,t}\leq N^{\max},\\
+&
+N_{i,t}\in\mathbb{Z}_{\geq0},\quad \forall i,\\
+&
+\tau_{i,t}\in\mathcal{T}_{i,t},\quad \forall i.
+\end{aligned}
+\label{eq:round_goodput_problem}
+\end{equation}
+The numerator is the expected number of accepted tokens across all devices in round $t$, whereas the denominator is the corresponding round latency given by Eq.~\eqref{eq:round_cost_model}. The budget $N_{i,t}$ constrains the feasible set $\mathcal{T}_{i,t}$ and hence restricts the selected tree $\tau_{i,t}$. In turn, $\tau_{i,t}$ determines its expected number of accepted tokens $U_{i,t}(\tau_{i,t})$, while $|\tau_{i,t}|$ contributes to draft generation, transmission, and batched verification latency. \textbf{P1} thus jointly captures server-side budget allocation and device-side tree construction.
+\endgroup
+
+\subsection{Online Optimization Challenges}
+
+Directly solving \textbf{P1} in each decoding round requires jointly selecting the cross-device budget allocation $\mathcal{N}_t$ and the device-side draft trees $\mathcal{T}_t$. This online optimization problem faces two distinct challenges.
+
+\textbf{Combinatorial tree search.} Once $N_{i,t}$ is assigned, device $i$ must select $\tau_{i,t}$ from the feasible set $\mathcal{T}_{i,t}$. Let $k\geq2$ denote the branching factor, each draft expansion returns $k$ ranked candidates. For a draft tree that exhausts the entire node budget $N_{i,t}$, there are $\binom{kN_{i,t}}{N_{i,t}}/((k-1)N_{i,t}+1)$ distinct possible forms~\cite{gessel2016lagrange}. This number grows exponentially with $N_{i,t}$. Brute search would require a resource-constrained end device to generate and evaluate candidates across this space using one decoding round per token, which is computationally prohibitive. StateSpec instead adopts online utility-guided construction: it progressively builds one draft tree and uses estimated semantic utility to guide its growth, avoiding enumeration of complete alternatives.
+
+% \textbf{Information barrier.} The budget allocation $\mathcal{N}_t$ and tree construction $\mathcal{T}_t$ are made at different physical locations and times. When determining $\mathcal{N}_t$, the target server can monitor the runtime system states of all draft devices, including their computation capabilities $F_{i,t}$ and uplink bandwidths $B_{i,t}$, but can not observe the draft tree utility $U_{i,t}(\tau_{i,t})$ on each device because decoding has not yet started. Conversely, after device $i$ starts drafting, they constructs $\tau_{i,t}$ from its local semantic state but cannot determine $N_{i,t}$ that has been assigned. This bidirectional information barrier prevents a centralized one-shot solution to \textbf{P1}, since no single decision point has the information required to jointly select $\mathcal{N}_t$ and $\mathcal{T}_t$. StateSpec therefore adopts a hierarchical, state-aware online design: the target server performs system-aware budget allocation, while each device performs semantic-aware tree construction. Verification outcomes of each round $t$ are fed back to both decision levels, allowing these two separate components to work together to iteratively optimize \textbf{P1} under the information barrier.
+\textbf{Information barrier.} The budget allocation $\mathcal{N}_t$ and tree construction $\mathcal{T}_t$ occur at different locations and times. When determining \(\mathcal{N}_t\), the target server observes all devices' runtime states, including computation capabilities \(F_{i,t}\) and uplink bandwidths \(B_{i,t}\), but cannot observe their current-round draft-tree utilities \(U_{i,t}(\tau_{i,t})\) before drafting begins. Conversely, when constructing \(\tau_{i,t}\), device \(i\) knows its assigned budget \(N_{i,t}\) but not the global device states or the complete cross-device allocation \(\mathcal{N}_t\) available at the server. This bidirectional information barrier precludes a centralized one-shot solution to \textbf{P1}, since no single decision point can jointly select $\mathcal{N}_t$ and $\mathcal{T}_t$ with complete information. StateSpec therefore adopts a hierarchical, state-aware online design: the target server performs system-aware budget allocation, while each device performs semantic-aware tree construction. Each round's verification outcomes update both decision levels, allowing them to iteratively optimize \textbf{P1} despite the information barrier.
+
+Next section presents the design of StateSpec's two online modules, which together implement a distributed optimization approach to \textbf{P1}.
+
+
+% The budget $N_{i,t}$ constrains the feasible tree set $\mathcal{F}_{i,t}$ and therefore determines which trees device $i$ can construct. Each selected tree determines its expected accepted depth, while its size contributes to draft generation, transmission, and batched verification latency. P1 thus jointly captures server-side budget allocation and device-side tree construction.
+
+% \begin{equation}
+% \begin{aligned}
+% \textbf{P1:}\quad
+% \max_{\{N_{i,t}\}_{i=1}^{K},\{\mathcal{T}_{i,t}\}_{i=1}^{K}}
+% \quad&
+% \frac{
+% \sum_{i=1}^{K}U_{i,t}(\mathcal{T}_{i,t})
+% }{
+% T_t^{\mathrm{round}}
+% }\\
+% \mathrm{s.t.}\quad&
+% \sum_{i=1}^{K}N_{i,t}\leq N^{\max},\\
+% &
+% N_{i,t}\in\mathbb{Z}_{\geq0},\quad \forall i,\\
+% &
+% \mathcal{T}_{i,t}\in\mathcal{F}_{i,t},\quad \forall i.
+% \end{aligned}
+% \label{eq:round_goodput_problem}
+% \end{equation}
+% The numerator is the aggregate tree utility, corresponding to the expected number of speculative tokens committed across devices in the round, while the denominator is the round latency defined in Eq.~\eqref{eq:round_cost_model}. P1 directly exposes the coupling between the system and semantic layers. The budget \(N_{i,t}\) determines the feasible tree space \(\mathcal{F}_{i,t}\), so budget allocation changes what each device can construct. The selected tree \(\mathcal{T}_{i,t}\) determines the utility \(U_{i,t}(\mathcal{T}_{i,t})\), and its size \(|\mathcal{T}_{i,t}|\) also enters the draft, transmission, and verification latency. Thus, the same budget variable connects system-side capacity allocation with semantic-side tree utility.
+
+% The numerator of P1 is the total tree utility across all devices and the denominator is the round latency in Eq.~\eqref{eq:round_cost_model}. The assigned budget $N_{i,t}$ affects the feasible tree set $\mathcal{F}_{i,t}$ therefore determines which $\mathcal{T}_{i,t}$ device $i$ can construct, while $|\mathcal{T}_{i,t}|$ determines the draft preparation and batched verification latency. P1 is a coupled optimization problem in which two decisions influence each other.
+
+% In an online system, P1 must be implemented under separated information. 
+
+% StateSpec makes these decisions online with distributed information. The target server determines $\mathcal{N}_t$ from runtime device states and historical verification feedback, while each device constructs $\tau_{i,t}$ from its assigned budget, local decoding state, and past verification feedback.
+
+% To optimize P1 online, StateSpec operates as a distributed decision system in which the target server and draft devices act on different information. Let $\mathcal{H}_t^{S}$ denote the server-side information before round $t$, including runtime device states and historical verification feedback. Let $\mathcal{H}_{i,t}^{D}$ denote the local information at draft device $i$, including its current decoding context, semantic confidence as well as verification feedback. The target server applies the allocation policy $\psi_t$, whereas device $i$ applies the tree-construction policy $\pi_{i,t}$:
+% \begin{equation}
+% \{N_{i,t}\}_{i=1}^{K}
+% =
+% \psi_t(\mathcal{H}_t^{S}),\qquad
+% \mathcal{T}_{i,t}
+% =
+% \pi_{i,t}(N_{i,t},\mathcal{H}_{i,t}^{D}).
+% \label{eq:policy_structure}
+% \end{equation}
+
+
+% \subsection{Complexity and Information Barrier}
+%
+% P1 formalizes the joint objective of online edge-assisted speculative decoding. Obtaining its exact solution in each decoding round is challenging for two reasons: 
+%
+% \textbf{Combinatorial tree search.} Even with a fixed budget allocation, device $i$ must select $\tau_{i,t}$ from the combinatorial set $\mathcal{F}_{i,t}$. If each expandable prefix has at least $k\geq2$ candidate tokens, then the length-$N_{i,t}$ chains alone yield $k^{N_{i,t}}$ feasible draft trees. Enumerating this combinatorial tree space would require a resource-constrained draft device to generate and evaluate candidates for exponentially many trees within one decoding round, which is incompatible with online inference. 
+%
+% \textbf{Information barrier.} At the beginning of round $t$, the target server determines $\mathcal{N}_t$ before draft devices construct $\mathcal{T}_t$. The local semantic information used to construct each $\tau_{i,t}$ is therefore unavailable during budget allocation; conversely, a draft device cannot determine its assigned budget $N_{i,t}$. Hence, the two decisions cannot be optimized together at a single decision point. 
+%
+% To address these challenges, StateSpec uses two online modules to determine $\mathcal{N}_t$ and $\mathcal{T}_t$, respectively. Verification feedback continuously updates both modules as system and semantic states evolve.
+
+
+\section{Design of StateSpec}
+\label{sec:design}
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.9\textwidth]{pic/method/methodv2.pdf}
+    % \vspace{-20pt}
+    \caption{Overview of StateSpec. The target server allocates the shared verification budget, draft devices construct high-utility trees through utility-prioritized node expansion, and batched target verification returns accepted/rejected feedback to update both decision layers.}
+    \label{fig:method}
+    \addvspace{-15pt}
+\end{figure*}
+
+
+StateSpec implements the two decisions $(\mathcal{N}_t,\mathcal{T}_t)$ through complementary online modules, as illustrated in Fig.~\ref{fig:method}. The System-Aware Budget Scheduler determines $\mathcal{N}_t$ from runtime system states and historical feedback, whereas the Semantic-Aware Draft Tree Constructor constructs each $\tau_{i,t}$ from semantic signals during decoding. Each verification round returns accepted and rejected outcomes that inform both modules in subsequent rounds.
+
+
+\subsection{System-Aware Budget Scheduler}
+
+In heterogeneous edge-assisted inference systems, a unit of verification budget does not have equal goodput value across draft devices. Allocating more budget to a slow device prolongs candidate preparation and may make it the straggler, whereas allocating budget to a low-confidence device produces speculative tokens that contribute little accepted output. Guided by \textbf{P1}, StateSpec evaluates each device by the accepted tokens relative to its preparation cost. The System-Aware Budget Scheduler then directs the shared verification budget toward devices expected to produce more accepted output per unit preparation time.
+
+The scheduler estimates this budget value by combining each device's current preparation cost with its historical accepted-token yield. From Eq.~\eqref{eq:device_ready_time}, $\kappa_{i,t}=\alpha/F_{i,t}+s/B_{i,t}$ represents the preparation time of one additional speculative token on device $i$, capturing its current computation capability and uplink bandwidth. Since the semantic utility of the draft tree is unavailable during allocation, the scheduler estimates device $i$'s accepted-token yield from previous verification feedback as follows:
+\begin{equation}
+\rho_{i,t}
+=
+(1-\mu)\rho_{i,t-1}
++
+\mu
+\frac{A_{i,t-1}}{N_{i,t-1}},
+\label{eq:reward_update}
+\end{equation}
+where $A_{i,t-1}$ is the number of accepted tokens in the previous round, $N_{i,t-1}$ is the assigned budget, and $\mu\in(0,1)$ is a smoothing factor. This exponentially smoothed estimate captures the expected accepted-token yield per assigned budget unit. The scheduler then combines the token preparation cost $\kappa_{i,t}$ and the accepted-token yield $\rho_{i,t}$ into a reward-cost score:
+\begin{equation}
+u_{i,t}
+=
+\frac{\rho_{i,t}}{\kappa_{i,t}}.
+\label{eq:reward_score}
+\end{equation}
+A larger $u_{i,t}$ indicates that device $i$ is expected to convert its assigned budget into more accepted tokens per unit preparation time. The score therefore provides an online proxy for the goodput contribution of allocating additional budget to device $i$. Given the $\{u_{i,t}\}$, the scheduler allocates the shared budget $N^{\max}$ by solving a surrogate optimization problem:
+\begin{equation}
+\begin{aligned}
+\max_{\{\tilde{N}_{i,t}>0\}}
+\quad &
+\sum\nolimits_{i=1}^{K}u_{i,t}\log \tilde{N}_{i,t}
+\\
+\mathrm{s.t.}\quad &
+\sum\nolimits_{i=1}^{K}\tilde{N}_{i,t}\leq N^{\max}.
+\end{aligned}
+\label{eq:budget_surrogate}
+\end{equation}
+
+The logarithmic objective provides a tractable online relaxation of \textbf{P1} that favors high-score devices while limiting overly concentrated allocations induced by noisy short-term feedback. Scheduler finally rounds the continuous shares to integer budgets:
+\begin{equation}
+\begin{aligned}
+\tilde{N}_{i,t}=N^{\max}
+\frac{u_{i,t}}{\sum_{j=1}^{K}u_{j,t}},   N_{i,t}=\lfloor\tilde{N}_{i,t}\rfloor,
+\end{aligned}
+\label{eq:statespec_continuous_budget}
+\end{equation}
+
+\begingroup
+\setlength{\textfloatsep}{0.5\baselineskip plus 1pt minus 1pt}
+\begin{algorithm}[t]
+\caption{System-Aware Budget Scheduling}
+\label{alg:budget_scheduling}
+\begin{algorithmic}[1]
+\REQUIRE Shared verification budget $N^{\max}$; device states $\{F_{i,t},B_{i,t}\}_{i=1}^{K}$; historical yield estimates $\{\rho_{i,t}\}_{i=1}^{K}$; constants $\alpha$ and $s$
+\ENSURE Budget allocation $\mathcal{N}_t$
+\IF{no historical yield is available}
+    \STATE Allocate $N^{\max}$ evenly across active draft devices
+    \RETURN $\mathcal{N}_t$
+\ENDIF
+\FOR{each active draft device $i$}
+    \STATE Estimate per-token preparation cost $\kappa_{i,t}\leftarrow \alpha/F_{i,t}+s/B_{i,t}$
+    \STATE Read historical yield estimate $\rho_{i,t}$
+    \STATE Compute reward-cost score $u_{i,t}\leftarrow\rho_{i,t}/\kappa_{i,t}$
+    \STATE Compute continuous budget $\tilde{N}_{i,t}\leftarrow N^{\max}u_{i,t}/\sum_j u_{j,t}$
+    \STATE Initialize integer budget $N_{i,t}\leftarrow\lfloor\tilde{N}_{i,t}\rfloor$
+\ENDFOR
+\STATE $R\leftarrow N^{\max}-\sum_i N_{i,t}$
+\STATE Assign the remaining $R$ budget units to devices with the largest fractional residuals
+\RETURN $\mathcal{N}_t$
+\end{algorithmic}
+\end{algorithm}
+
+Algorithm~\ref{alg:budget_scheduling} details this online allocation procedure. Lines~3--5 handle the cold-start case by evenly distributing the shared budget when no historical yield is available. Lines~7--9 estimate each device's marginal preparation cost and compute its reward-cost score from historical accepted-token yield. Lines~10--11 obtain the continuous allocation and initialize integer budgets by rounding down. Finally, Lines~13--14 distribute the residual budget units according to fractional shares. After each round of verification, the observed accepted-token count updates $\rho_{i,t+1}$ through Eq.~\eqref{eq:reward_update}, enabling adaptation in subsequent rounds.
+\endgroup
+
+\subsection{Semantic-Aware Draft Tree Constructor}
+
+Given an assigned budget $N_{i,t}$, draft device $i$ must spend its limited candidates on a tree that produces as much accepted output as possible. Fixed draft chains are vulnerable to cascading rollback, whereas broader tree branching improves candidate coverage but may waste budget on low-value branches~\cite{leviathan2023fast,chen2023accelerating,li2024eagle2}. StateSpec addresses this trade-off by treating each candidate-node expansion as an online learnable decision, allowing the draft tree to grow toward maximum utility under the assigned budget.
+
+As shown in Module 2 of Fig.~\ref{fig:method}, the Semantic-Aware Draft Tree Constructor follows an iterative score--select--expand process. Because a candidate's contribution to accepted output is unknown before target verification, StateSpec learns a node-priority scorer from post-verification feedback. The scorer estimates how likely each candidate is to contribute to the accepted path and uses this estimate to guide the construction order. For each candidate node $v$, the scorer takes four locally available signals, $\left[p_v,P_v^{D},d_v,n_v/N_{i,t}\right]$, representing node confidence, path confidence, node depth, and budget usage, respectively. Here, $P_v^{D}=\prod_{u\in\operatorname{path}(v)}p_u$ is the accumulated draft probability along the root-to-$v$ path, and $n_v$ is the number of speculative tokens already selected in the tree. A lightweight MLP maps these signals to a priority score:
+\begin{equation}
+s_{i,t}(v)
+=
+f_{\theta_i}\!\left(
+\left[
+p_v,\,
+P_v^{D},\,
+d_v,\,
+\frac{n_v}{N_{i,t}}
+\right]
+\right),
+\label{eq:node_priority_score}
+\end{equation}
+where $f_{\theta_i}$ consists of two hidden layers with ReLU activations and outputs a scalar priority score. A larger \(s_{i,t}(v)\) indicates that candidate \(v\) is more likely to contribute to accepted output and should therefore be considered earlier during tree construction.
+
+% Previous construction description before aligning its termination condition with Algorithm~\ref{alg:tree_construction}:
+% Given these priority scores, the constructor maintains a priority queue $\mathcal{Q}$ as the candidate frontier. It first generates the top-$k$ children of the current decoding prefix, scores them using Eq.~\eqref{eq:node_priority_score}, and inserts them into $\mathcal{Q}$. The highest-score candidate is then removed from the queue and inserted into the draft tree, consuming one unit of the assigned budget. If the selected candidate can be further expanded, its top-$k$ children are generated, scored, and added to the queue. This score--select--expand process continues until the assigned budget is exhausted, or an EOS token is selected. Since a child is generated only after its parent has been inserted, the resulting tree naturally satisfies the prefix-closed constraint.
+Given these priority scores, the constructor maintains a priority queue $\mathcal{Q}$ as the candidate frontier. It first generates the top-$k$ children of the current decoding prefix, scores them using Eq.~\eqref{eq:node_priority_score}, and inserts them into $\mathcal{Q}$. The highest-score candidate is then removed from the queue and inserted into the draft tree, consuming one unit of the assigned budget. If the selected candidate is not an EOS token, its top-$k$ children are generated, scored, and added to $\mathcal{Q}$. This score--select--expand process continues until the assigned budget is exhausted or $\mathcal{Q}$ becomes empty. Since a child is generated only after its parent has been inserted, the resulting tree naturally satisfies the prefix-closed constraint.
+
+\iffalse
+\begin{algorithm}[t]
+\caption{Online Utility-Prioritized Draft Tree Construction}
+\label{alg:tree_construction}
+\begin{algorithmic}[1]
+\REQUIRE Current prefix $h_{i,t}$; budget $N_{i,t}$; draft model $M_D$; scorer $f_{\theta_i}$; branching factor $k$
+\ENSURE Draft tree $\tau_{i,t}$
+\STATE Initialize $\tau_{i,t}\leftarrow\emptyset$ and priority queue $\mathcal{Q}\leftarrow\emptyset$
+\STATE Generate top-$k$ children of $h_{i,t}$ using $M_D$
+\FOR{each candidate child $v$}
+    \STATE Compute $s_{i,t}(v)$ by Eq.~\eqref{eq:node_priority_score}
+    \STATE Push $(v,s_{i,t}(v))$ into $\mathcal{Q}$
+\ENDFOR
+\WHILE{$|\tau_{i,t}|<N_{i,t}$ and $\mathcal{Q}$ is not empty}
+    \STATE $(v,s_{i,t}(v))\leftarrow\operatorname{PopMax}(\mathcal{Q})$
+    \STATE Insert $v$ into $\tau_{i,t}$
+    \IF{$v$ is not an EOS token and $|\tau_{i,t}|<N_{i,t}$}
+        \STATE Generate top-$k$ children of $v$ using $M_D$
+        \FOR{each candidate child $u$}
+            \STATE Compute $s_{i,t}(u)$ by Eq.~\eqref{eq:node_priority_score}
+            \STATE Push $(u,s_{i,t}(u))$ into $\mathcal{Q}$
+        \ENDFOR
+    \ENDIF
+\ENDWHILE
+\RETURN $\tau_{i,t}$
+\end{algorithmic}
+\end{algorithm}
+\fi
+
+\begin{algorithm}[t]
+\caption{Node-Priority-Guided Draft Tree Construction}
+\label{alg:tree_construction}
+\begin{algorithmic}[1]
+\REQUIRE Device $i$'s current decoding prefix; assigned budget $N_{i,t}$; local draft model; node-priority scorer $f_{\theta_i}$
+\ENSURE Draft tree $\tau_{i,t}$
+\STATE Initialize $\tau_{i,t}\leftarrow\emptyset$ and $\mathcal{Q}\leftarrow\emptyset$
+\FOR{each top-$k$ candidate $v$ generated from the current prefix}
+    \STATE Compute $s_{i,t}(v)$ using Eq.~\eqref{eq:node_priority_score}
+    \STATE Insert $v$ into $\mathcal{Q}$ with priority $s_{i,t}(v)$
+\ENDFOR
+\WHILE{$|\tau_{i,t}|<N_{i,t}$ and $\mathcal{Q}$ is not empty}
+    \STATE $v\leftarrow\operatorname{PopMax}(\mathcal{Q})$
+    \STATE Insert $v$ into $\tau_{i,t}$
+    \IF{$v$ is not an EOS token and $|\tau_{i,t}|<N_{i,t}$}
+        \FOR{each top-$k$ child $u$ generated from $v$}
+            \STATE Compute $s_{i,t}(u)$ using Eq.~\eqref{eq:node_priority_score}
+            \STATE Insert $u$ into $\mathcal{Q}$ with priority $s_{i,t}(u)$
+        \ENDFOR
+    \ENDIF
+\ENDWHILE
+\RETURN $\tau_{i,t}$
+\end{algorithmic}
+\end{algorithm}
+
+% Algorithm~\ref{alg:tree_construction} details the online construction procedure. Lines~3--8 initialize the tree and populate the candidate frontier from the current decoding prefix. Lines~9--19 repeatedly select the highest-priority candidate, insert it into the tree, and expand the frontier with its newly generated children. The procedure terminates when the assigned budget is consumed or no valid candidate remains, yielding a prefix-closed tree whose structure is determined by the learned expansion scores.
+% Previous line-by-line explanation before revising Algorithm~\ref{alg:tree_construction}:
+% Algorithm~\ref{alg:tree_construction} details the online construction procedure. Lines~1--6 initialize the draft tree and priority queue, then generate, score, and enqueue the initial candidates from the current prefix. Lines~7--17 repeatedly select the highest-priority candidate, insert it into the tree, and enqueue its children when further expansion is allowed. The loop stops when the assigned budget is exhausted or the priority queue becomes empty, and Line~18 returns the resulting prefix-closed draft tree.
+Algorithm~\ref{alg:tree_construction} details the device-side construction procedure. Lines~1--5 initialize the draft tree and candidate frontier, then score and enqueue the top-$k$ candidates from the current prefix. Lines~6--15 repeatedly select the highest-priority candidate, insert it into the tree, and generate its children when further expansion is allowed. The loop ends when the assigned budget is exhausted or the candidate frontier becomes empty, and Line~16 returns the resulting prefix-closed tree.
+
+% After each verification round, StateSpec uses the returned verification result to update the node scorer. Each uploaded node is labeled according to whether it lies on the accepted path:
+After each verification round, StateSpec updates the node scorer using verification feedback. Each uploaded node is labeled according to whether it lies on the accepted path:
+\begin{equation}
+y(v)
+=
+\begin{cases}
+1, & v \text{ is accepted by target verification},\\
+0, & \mathrm{otherwise}.
+\end{cases}
+\label{eq:node_feedback_label}
+\end{equation}
+The label \(y(v)\) records the realized path-level contribution of node \(v\). Since \(y(v)\) is the indicator of \(E_v\), its expectation equals \(P_{i,t}(v)\), the contribution of \(v\) to the tree utility in Eq.~\eqref{eq:tree_utility}. A node whose ancestor is rejected receives a negative label because it contributes no accepted depth in that round, even if the node itself has high local confidence. The learned score therefore serves as a ranking surrogate for expected acceptance contribution. StateSpec then trains the scorer using binary cross-entropy (BCE):
+% The label \(y(v)\) records the realized path-level contribution of node \(v\). Since \(y(v)\) is the indicator of \(E_v\), its expectation equals \(P_{i,t}(v)\), the additive contribution of \(v\) to the tree utility in Eq.~\eqref{eq:tree_utility}. A node whose ancestor is rejected receives a negative label because it contributes no accepted depth in that round, even though the node itself may have high local confidence.
+
+% Accepted nodes represent effective expansion decisions that contribute to the committed output, whereas rejected nodes consume drafting, transmission, and verification resources without producing accepted tokens. StateSpec uses these node-level labels to train the scorer with weighted binary cross-entropy:
+\begin{equation}
+\mathcal{L}_{i,t}(\theta_i)
+=
+\sum_{v\in\tau_{i,t}}
+\ell_{\mathrm{BCE}}
+\left(
+s_{i,t}(v),
+y(v)
+\right),
+\label{eq:node_scorer_loss}
+\end{equation}
+The local scorer parameters are updated after each round by:
+\begin{equation}
+\theta_i
+\leftarrow
+\theta_i
+-
+\eta
+\nabla_{\theta_i}
+\mathcal{L}_{i,t}(\theta_i),
+\label{eq:node_scorer_update}
+\end{equation}
+% where $\eta$ is the learning rate. Candidates that repeatedly lead to accepted nodes consequently receive higher priority in subsequent rounds, whereas candidates associated with rejected branches are gradually suppressed. Only the lightweight scorer is updated online, while the draft and target models remain unchanged.
+where $\eta$ is the learning rate. Candidates repeatedly associated with accepted paths receive higher priority in subsequent rounds, whereas those associated with rejected branches are gradually suppressed. Only the lightweight scorer is updated online; the draft and target models remain unchanged.
+
+Through this score--select--expand--update loop, StateSpec replaces traditional fixed tree shapes and offline confidence rules with a feedback-driven online decision rule. Target verification makes the realized value of previous expansions directly evaluable, while online updates improve the scorer across decoding rounds. The constructor can therefore adapt the draft-tree structure to the current decoding state and assigned budget, prioritizing candidate branches that are more likely to produce accepted output and reducing speculative resources spent on low-value branches. In this way, it provides an efficient online approximation to the device-side tree-utility maximization in \textbf{P1}.
+
+% After target verification, the accepted outcome provides node-level feedback for evaluating the previous expansion decisions. Let $\operatorname{prefix}_{i,t}^{\mathrm{acc}}$ denote the accepted prefix returned for device $i$. Each uploaded node $v\in\mathcal{T}_{i,t}$ is labeled as
+% \begin{equation}
+% y_{i,t}(v)
+% =
+% \begin{cases}
+% 1, & \operatorname{path}(v)\preceq\operatorname{prefix}_{i,t}^{\mathrm{acc}},\\
+% 0, & \mathrm{otherwise},
+% \end{cases}
+% \label{eq:node_feedback_label}
+% \end{equation}
+% where $\preceq$ denotes the prefix relation. A positive label indicates that the root-to-$v$ path contributes to the accepted output, whereas a negative label indicates that the selected node does not contribute to the accepted prefix. These labels provide realized supervision for correcting the utility proxy learned by the scorer.
+
+% StateSpec updates the scorer after each verification round using weighted binary cross-entropy over the uploaded nodes:
+% \begin{equation}
+% \mathcal{L}_{i,t}(\theta_i)
+% =
+% \sum_{v\in\mathcal{T}_{i,t}}
+% \ell_{\mathrm{WBCE}}
+% \left(
+% s_{i,t}(v),
+% y_{i,t}(v);
+% w_{\mathrm{pos}}
+% \right),
+% \label{eq:node_scorer_loss}
+% \end{equation}
+% where $w_{\mathrm{pos}}$ balances accepted and rejected samples. The local scorer parameters are updated by:
+% \begin{equation}
+% \theta_i
+% \leftarrow
+% \theta_i
+% -
+% \eta
+% \nabla_{\theta_i}
+% \mathcal{L}_{i,t}(\theta_i),
+% \label{eq:node_scorer_update}
+% \end{equation}
+% where $\eta$ is the learning rate. Only the lightweight scorer is updated online, while the draft and target models remain unchanged. Verification labels make the realized value of previous expansion decisions directly evaluable, while the parameter update enables the expansion policy to learn across decoding rounds. Candidate patterns that repeatedly appear on accepted prefixes consequently receive higher priority, whereas low-yield branches are gradually suppressed. The same verification outcome also updates the server-side yield estimate in Eq.~\eqref{eq:reward_update}, allowing the System-Aware Budget Scheduler and Semantic-Aware Draft Tree Constructor to adapt from device-level and node-level feedback, respectively.
+
+\section{Evaluation}
+\label{sec:evaluation}
+
+
+% We evaluate \textbf{StateSpec} under dynamic edge-assisted LLM inference settings. The evaluation compares StateSpec with representative speculative decoding baselines, studies the contribution of its budget scheduler and utility-prioritized tree constructor, and analyzes its sensitivity and robustness under varying verification budgets, network latency, straggler stress, and the number of draft devices.
+
+We compare StateSpec with representative baselines and evaluate its end-to-end performance, component effectiveness, scorer reliability, robustness, and scalability.
+
+
+
+\subsection{Experimental Setup}
+\label{subsec:experiment_setup}
+
+\textbf{Edge-assisted simulation.}
+% We build a simulator for edge-assisted speculative decoding with one verification server and multiple draft devices. The verification server hosts the target model, while draft devices run lightweight draft models and generate speculative candidates. Unless otherwise specified, we use four heterogeneous draft devices whose computing capacities and uplink bandwidths fall within the ranges shown in Table~\ref{tab:sim_settings}. The verification server has a fixed compute capacity and a limited per-round verification budget. The detailed device profiles and runtime traces will be released with our implementation.
+% Previous setup paragraph before aligning the stated device ranges with Table~\ref{tab:sim_settings}:
+% We build an edge-assisted speculative-decoding simulator with one target server and four heterogeneous draft devices. The draft and target models generate and verify actual candidate tokens, while computation, transmission, and verification latencies are calculated using the model in Section~\ref{sec:problem}. Unless otherwise specified, the target server provides 100 TFLOPS and a 40-token verification budget per round; device compute and uplink bandwidth range from 1.0--4.0 TFLOPS and 0.2--1.0 Gbps, respectively, as summarized in Table~\ref{tab:sim_settings}.
+We build an edge-assisted speculative-decoding simulator with one target server and four heterogeneous draft devices. The draft and target models generate and verify actual candidate tokens, while computation, transmission, and verification latencies are calculated using the model in Section~\ref{sec:problem}. Unless otherwise specified, the target server provides 100 TFLOPS and a 40-token verification budget per round; device compute and uplink bandwidth range from 1.3--2.8 TFLOPS and 0.22--0.55 Gbps, respectively, as summarized in Table~\ref{tab:sim_settings}.
+
+
+% The simulator follows the latency model in Section~\ref{sec:problem}. It records the actual speculative tokens generated by each method, the tokens accepted by the target model, and the per-round draft, transmission, and verification latency. For a fair comparison, all methods in the same setting use the same sampled prompts, model pair, target-side verification budget, maximum generation length, and edge runtime traces. Random edge variations are generated with fixed seeds. In sensitivity and robustness studies, we vary only the factor under test while keeping the remaining settings unchanged.
+
+% Previous dynamic-condition protocol before clarifying paired traces and confidence intervals:
+% To emulate dynamic edge conditions, device compute and bandwidth vary across rounds through periodic fluctuations, random noise, and occasional bandwidth surges or degradations. All methods use the same prompts, model pair, verification budget, maximum generation length, and runtime trace in each setting. Each robustness experiment is repeated over five traces with fixed seeds, and the curves report the mean and observed range. Sensitivity studies vary one factor at a time.
+To emulate dynamic edge conditions, device compute and bandwidth vary across rounds through periodic fluctuations, random noise, and occasional bandwidth surges or degradations. All methods use the same prompts, model pair, maximum generation length, and paired runtime trace in each setting. Each robustness experiment is repeated over five paired traces with fixed seeds, and the curves report the mean with 95\% confidence intervals. Sensitivity studies vary one factor at a time.
+
+
+% To model dynamic edge conditions, each device's effective computing capacity and bandwidth fluctuate around its baseline value across decoding rounds. We introduce periodic variations and multiplicative random noise to capture regular and short-term runtime fluctuations. To emulate short-term wireless changes, we further introduce probabilistic bandwidth surges and sharp degradations. In the network robustness study, the network latency scale multiplies the communication-latency component. In the straggler stress study, the straggler severity scale amplifies the performance gap between fast and slow draft devices. For robustness studies, we repeat each setting over five random edge traces; curves report the mean value, and shaded regions show the observed range across the five runs.
+
+\begin{table}[t]
+\centering
+\caption{Default simulation settings.}
+\label{tab:sim_settings}
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Category} & \textbf{Setting} \\
+\midrule
+Target-server compute & 100 TFLOPS \\
+Verification budget & 40 tokens/round \\
+Draft-device compute & 1.3--2.8 TFLOPS \\
+Draft-device uplink & 0.22--0.55 Gbps \\
+One-way network latency & 8--24 ms \\
+Token payload & 6 bytes/token \\
+Per-round Gaussian noise & $\sigma=5\%$ compute, $10\%$ bandwidth \\
+Periodic variation & $\pm10\%$ compute/bandwidth \\
+Bandwidth events & $8\%$ surge/drop; $2.0\times$/$0.2\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{Overall performance comparison on GSM8K and HumanEval.}
+\label{tab:overall_performance}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llcccccccc}
+\toprule
+\multirow{3}{*}{\textbf{Model Configuration}} 
+& \multirow{3}{*}{\textbf{Method}}
+& \multicolumn{4}{c}{\textbf{GSM8K}}
+& \multicolumn{4}{c}{\textbf{HumanEval}} \\
+\cmidrule(lr){3-6} \cmidrule(lr){7-10}
+& 
+& \textbf{Goodput} 
+& \textbf{Accept. Rate} 
+& \textbf{Total Time} 
+& \textbf{Rel. Goodput}
+& \textbf{Goodput} 
+& \textbf{Accept. Rate} 
+& \textbf{Total Time} 
+& \textbf{Rel. Goodput} \\
+& 
+& \textbf{(tok/s)}
+& \textbf{(\%)}
+& \textbf{(s)}
+& \textbf{($\times$)}
+& \textbf{(tok/s)}
+& \textbf{(\%)}
+& \textbf{(s)}
+& \textbf{($\times$)} \\
+\midrule
+
+\multirow{5}{*}{Qwen2.5-0.5B / Qwen2.5-1.5B}
+& Vanilla SD 
+& 12.74 & 60.76 & 910.12 & 1.00 
+& 7.58 & 61.77 & 2267.57 & 1.00 \\
+& DSSD 
+& 11.93 & 58.60 & 899.58 & 0.94 
+& 7.39 & 55.37 & 1961.75 & 0.98 \\
+& DSI 
+& 13.94 & 63.72 & 749.51 & 1.09 
+& 9.20 & 64.82 & 1507.72 & 1.21 \\
+& GoodSpeed 
+& 13.54 & 59.98 & 812.93 & 1.06 
+& 7.76 & 60.95 & 2090.53 & 1.02 \\
+& \textbf{StateSpec} 
+& \textbf{22.77} & \textbf{77.55} & \textbf{380.61} & \textbf{1.79}
+& \textbf{13.36} & \textbf{82.81} & \textbf{996.33} & \textbf{1.76} \\
+\midrule
+
+\multirow{5}{*}{Qwen2.5-1.5B / Qwen2.5-7B}
+& Vanilla SD 
+& 4.54 & 69.99 & 2625.33 & 1.00 
+& 2.09 & 64.78 & 8514.72 & 1.00 \\
+& DSSD 
+& 4.26 & 68.14 & 2589.38 & 0.94 
+& 2.43 & 62.09 & 6901.31 & 1.16 \\
+& DSI 
+& 4.84 & 71.35 & 2103.25 & 1.07 
+& 3.08 & 68.10 & 3937.97 & 1.47 \\
+& GoodSpeed 
+& 4.62 & 68.89 & 2440.40 & 1.02 
+& 2.21 & 65.22 & 7656.52 & 1.06 \\
+& \textbf{StateSpec} 
+& \textbf{7.58} & \textbf{83.34} & \textbf{1179.22} & \textbf{1.67}
+& \textbf{4.51} & \textbf{84.93} & \textbf{2969.09} & \textbf{2.16} \\
+
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+
+
+\textbf{Models and datasets.}
+We evaluate mathematical reasoning on 100 GSM8K prompts~\cite{cobbe2021training} and code generation on all 164 HumanEval problems~\cite{chen2021evaluating}, with at most 128 generated tokens per request. We use two Qwen2.5 draft--target model pairs~\cite{qwen2024qwen25}: Qwen2.5-0.5B/Qwen2.5-1.5B and Qwen2.5-1.5B/Qwen2.5-7B. All draft devices host the same draft model, while the target model runs on the verification server.
+
+
+\textbf{Baselines.}
+We compare StateSpec with four baselines. \textbf{Vanilla SD} is a distributed version of standard speculative decoding~\cite{leviathan2023fast,chen2023accelerating}, where the target-side verification budget is evenly partitioned across draft devices, each device generates a fixed-length draft chain, and the target server synchronously verifies all uploaded chains. \textbf{DSSD} represents split speculative decoding for edge-device collaborative inference~\cite{ning2025dssd}; we implement its core design with a single draft device that uploads drafted tokens and draft probabilities, while the server performs acceptance tests and returns correction information when rejection occurs. \textbf{DSI} exploits speculation parallelism through a semi-asynchronous pipeline~\cite{timor2025distributed}, where one draft device continuously produces fixed lookahead chains and multiple target-side verification workers process speculative prefixes. \textbf{GoodSpeed} is a goodput-oriented distributed speculative decoding baseline~\cite{tran2026goodspeed}; we implement its key system-level idea with a feedback-driven scheduler that gives more budget to devices with higher estimated utility, while retaining chain-based drafting without utility-prioritized tree construction. All baselines use token-level candidate transmission and are evaluated on the same datasets, model configurations, and simulated edge traces. Each method retains its defining execution architecture; tunable speculative parameters are selected to report its best-performing configuration.
+
+
+\textbf{Metrics.}
+Our primary metric is accepted-token goodput, defined as the total number of accepted speculative tokens divided by the accumulated round latency. Acceptance rate is the mean fraction of speculative tokens accepted across device tasks. We also report accumulated end-to-end generation time and relative goodput, i.e., goodput normalized to Vanilla SD under the same setting. Robustness experiments additionally report round latency and ready-time tail gap, defined as the difference between the slowest and average device ready times in a round.
+
+\subsection{Overall Performance}
+\label{subsec:overall_performance}
+
+Table~\ref{tab:overall_performance} compares StateSpec with representative baselines on two datasets and two draft-target model configurations. StateSpec achieves the highest goodput in all settings. Compared with Vanilla SD, StateSpec achieves $1.79\times$ and $1.76\times$ the goodput on GSM8K and HumanEval under Qwen2.5-0.5B/Qwen2.5-1.5B, and $1.67\times$ and $2.16\times$ under Qwen2.5-1.5B/Qwen2.5-7B. More importantly, StateSpec also outperforms the strongest baseline in each setting by 45.2\%--63.3\% in goodput, showing that the gain does not only come from using multiple draft workers or pipelined verification.
+
+The performance gain is explained by both higher acceptance and lower generation time. StateSpec reaches 77.55\%--84.93\% acceptance rate, which is 12.0--18.0 percentage points higher than the best baseline in each setting. This indicates that the tree constructor prioritizes nodes with higher verification utility, converting more speculative nodes into accepted output. StateSpec also reduces total time by 55.1\%--65.1\% compared with Vanilla SD. For example, on HumanEval with Qwen2.5-1.5B/Qwen2.5-7B, the total time decreases from 8514.72 s to 2969.09 s. These results show that StateSpec improves accepted-token goodput by increasing the useful-token numerator while reducing synchronization and rollback overhead in the time denominator.
+
+
+\subsection{Ablation Study}
+\label{subsec:ablation}
+
+We next evaluate the contribution of the two key components of StateSpec. Fig.~\ref{fig:ablation} reports normalized goodput, total latency, and acceptance rate under the default setting. The variant ``w/o Both'' disables both state-aware budget scheduling and learned tree construction. The variant ``w/o Budget Scheduler'' replaces the System-Aware Budget Scheduler with static budget allocation. The variant ``w/o Tree Constructor'' replaces the Semantic-Aware Draft Tree Constructor with fixed-chain drafting without node-priority scoring.
+
+
+Each component addresses a different bottleneck. With only the scheduler enabled, the ``w/o Tree Constructor'' variant improves goodput to $1.22\times$ and reduces latency to $0.82\times$, but its acceptance rate remains almost unchanged at $1.02\times$. This shows that budget scheduling alone cannot remove rollback waste when draft nodes are generated without semantic-aware prioritization. With only the constructor enabled, the ``w/o Budget Scheduler'' variant improves acceptance to $1.16\times$ and reduces latency to $0.56\times$, but it still trails the full design because static allocation cannot fully avoid slow or low-yield devices. Full StateSpec combines the two effects, improving goodput to $1.83\times$, reducing latency to $0.41\times$, and increasing acceptance to $1.33\times$. The ablation confirms that the scheduler and constructor are complementary: one reduces straggler-induced time cost, while the other improves the accepted-token utility of the assigned draft budget.
+
+% Limit the final evaluation pages to one top float per column so paired figures remain side by side.
+\setcounter{topnumber}{1}
+\begin{figure}[t]
+    \vspace{-3.5mm}
+    \centering
+    \setlength{\abovecaptionskip}{-5pt}
+    \includegraphics[width=0.82\columnwidth]{pic/experiment/ablation.png}
+    \caption{Ablation study of StateSpec.}
+    \label{fig:ablation}
+    \vspace{-2.5mm}
+\end{figure}
+
+\subsection{Sensitivity to Verification Budget}
+\label{subsec:budget_sensitivity}
+
+We study how StateSpec performs under different target-side verification budgets. Fig.~\ref{fig:budget_sensitivity} shows goodput and round latency when the verification budget increases from 20 to 80 nodes. As the budget increases, StateSpec obtains higher goodput because more speculative nodes can be verified in each round. Goodput increases from about 18.1 tok/s at budget 20 to about 20.4 tok/s at budget 80.
+
+The improvement, however, comes with higher round latency. The round latency increases from about 0.31 s to about 1.10 s as the verification budget becomes larger. This reflects the trade-off between speculative parallelism and per-round cost. A larger budget allows the constructor to expand more candidate nodes, but it also increases draft generation, transmission, and target-side verification overhead. The curve shows that StateSpec can effectively benefit from a larger verification budget, while the marginal goodput gain gradually becomes smaller at high budgets.
+
+
+
+\begin{figure}[t]
+    \vspace{-3.5mm}
+    \centering
+    \setlength{\abovecaptionskip}{-5pt}
+    \includegraphics[width=0.95\columnwidth]{pic/experiment/budget_sensitivity.png}
+    \caption{StateSpec's sensitivity to target-side verification budget.}
+    \label{fig:budget_sensitivity}
+    \vspace{-2.5mm}
+\end{figure}
+
+\begin{figure*}[t]
+    \vspace{-2.0mm}
+    \centering
+    \begin{minipage}[t]{0.24\textwidth}
+        \centering
+        \includegraphics[width=0.96\linewidth]{pic/experiment/networklatency/fig5_network_goodput.pdf}\\[-2.5mm]
+        {\scriptsize\textbf{(a)}}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.24\textwidth}
+        \centering
+        \includegraphics[width=0.96\linewidth]{pic/experiment/networklatency/fig5_network_round_latency.pdf}\\[-2.5mm]
+        {\scriptsize\textbf{(b)}}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.24\textwidth}
+        \centering
+        \includegraphics[width=0.96\linewidth]{pic/experiment/stragglerstress/fig6_straggler_goodput.pdf}\\[-2.5mm]
+        {\scriptsize\textbf{(c)}}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.24\textwidth}
+        \centering
+        \includegraphics[width=0.96\linewidth]{pic/experiment/stragglerstress/fig6_straggler_tail_gap.pdf}\\[-2.5mm]
+        {\scriptsize\textbf{(d)}}
+    \end{minipage}
+    \vspace{-1.5mm}
+    \caption{Robustness under dynamic edge conditions: (a) goodput and (b) round latency under varying network latency; (c) goodput and (d) ready-time tail gap under device heterogeneity.}
+    \label{fig:robustness}
+    \vspace{-2.5mm}
+\end{figure*}
+
+\begin{figure}[t]
+    \vspace{-4.0mm}
+    \centering
+    \setlength{\abovecaptionskip}{-5pt}
+    \includegraphics[width=0.92\columnwidth]{pic/experiment/scorer_calibration/figures/scorer_calibration.pdf}
+    \caption{Held-out node-scorer evaluation: (a) score distributions by verification outcome; (b) predicted and verified acceptance across score quantiles.}
+    \label{fig:scorer_calibration}
+    \vspace{-3.0mm}
+\end{figure}
+
+
+
+\subsection{Robustness under Dynamic Edge Conditions}
+\label{subsec:robustness}
+
+
+We evaluate robustness to two edge dynamics. Figs.~\ref{fig:robustness}(a) and~(b) vary network latency and report goodput and round latency, while Figs.~\ref{fig:robustness}(c) and~(d) increase device heterogeneity and report goodput and ready-time tail gap.
+
+\textbf{Network latency.} Increasing latency raises the cost of every draft--verification round and reduces all methods' goodput. StateSpec retains the highest mean goodput across the tested range. At scale 12, it reaches 13.70 tok/s, 20.0\% above GoodSpeed, with only one-third of its round latency. At scale 20, StateSpec sustains 10.25 tok/s, matching GoodSpeed and exceeding Static Chain (9.98 tok/s) and DSSD (8.90 tok/s); its 0.75 s round latency remains well below GoodSpeed (1.89 s) and Static Chain (2.14 s). Although DSSD reaches 0.61 s per round, its single-device drafting yields lower goodput.
+
+\textbf{Device heterogeneity.} We stress one device by reducing its compute and uplink capacities while increasing its fixed latency. Equal-Budget Tree retains the same tree constructor but allocates budget uniformly, isolating the scheduler's effect. At scale 8, StateSpec retains 6.00 tok/s, versus 3.09 tok/s for Equal-Budget Tree and below 2.0 tok/s for GoodSpeed and Static Chain. Its ready-time tail gap is only 0.76 s, compared with 4.29 s, 6.70 s, and 7.83 s, respectively. The scheduler also reduces the straggler's allocation from 6.64 to 2.35 tokens. Relative to Equal-Budget Tree, this response provides 94.0\% higher goodput and an 82.2\% smaller tail gap under the same tree constructor.
+
+Together, the two stress tests expose complementary robustness: semantic-aware tree construction sustains useful progress under costly communication, while system-aware allocation prevents a degraded device from delaying batched verification.
+
+\subsection{Effectiveness of the Node Scorer}
+\label{subsec:scorer_effectiveness}
+
+
+We evaluate whether the learned scorer reliably ranks nodes for expansion. To avoid training-set bias, we train it online on 64 GSM8K prompts using Qwen2.5-0.5B/Qwen2.5-1.5B, freeze its parameters, and evaluate it on a disjoint 32-prompt stream containing 2,789 nodes over 281 rounds (2,100 accepted-path and 689 rejected nodes). Freezing prevents adaptation to evaluation prompts, directly testing generalization to unseen contexts.
+
+Fig.~\ref{fig:scorer_calibration}(a) shows higher predicted acceptance probabilities for accepted-path nodes than for rejected nodes (0.854 versus 0.516 on average), yielding an AUROC of 0.864. Fig.~\ref{fig:scorer_calibration}(b) groups nodes into ten equal-frequency quantiles; verified acceptance rises monotonically from 32.3\% to 100\% and tracks the predictions with an expected calibration error of 5.50\%. The overlap is expected because the score represents expected path contribution rather than deterministic acceptance. For priority-based expansion, the key property is ordering: the monotonic quantiles show that higher-scored nodes are consistently more likely to contribute accepted output. The low calibration error further supports the score as a stable utility proxy across unseen contexts, providing the relative utility signal required by the priority queue.
+
+
+\subsection{Scalability}
+\label{subsec:scalability}
+
+Finally, we increase the number of draft devices from 4 to 20, scaling the total verification budget by 10 tokens per device. Larger device pools replicate the baseline profiles with independently sampled runtime variations. This setting increases both available drafting resources and the difficulty of coordinating heterogeneous devices. Fig.~\ref{fig:scalability} compares the resulting goodput across methods.
+
+StateSpec increases goodput from 22.77 tok/s to 55.33 tok/s and remains the best-performing method throughout. At 20 devices, it outperforms Equal-Budget Tree (39.72 tok/s), GoodSpeed (28.63 tok/s), and Static Chain (26.73 tok/s). From 4 to 20 devices, StateSpec scales by $2.43\times$, versus $1.88\times$ for Equal-Budget Tree. Moreover, the gap between these two methods grows from 1.69 tok/s at 4 devices to 15.61 tok/s at 20 devices, increasing StateSpec's relative advantage from 8.0\% to 39.3\%. Because Equal-Budget Tree uses the same constructor and total budget, this widening gap isolates allocation: uniform shares increasingly expose the batch to slow devices, whereas StateSpec directs capacity toward higher-yield devices. Thus, additional devices improve goodput only when the expanding budget is adapted to device efficiency.
+
+\begin{figure}[t]
+    \vspace{-4.5mm}
+    \centering
+    \setlength{\abovecaptionskip}{-2pt}
+    \includegraphics[width=0.92\columnwidth]{pic/experiment/fig7_scalability_heatmap_only_preview.pdf}
+    \caption{Goodput scalability with 10 verification tokens per draft device.}
+    \label{fig:scalability}
+    \vspace{-3.0mm}
+\end{figure}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper presented \textbf{StateSpec}, a state-aware framework that jointly models cross-device verification-budget allocation and device-side draft-tree construction under an accepted-token-goodput objective. Its System-Aware Budget Scheduler and Semantic-Aware Draft Tree Constructor adapt allocation to system states and node expansion to decoding states, with target-verification feedback updating both online. Experiments on GSM8K and HumanEval with Qwen2.5 draft--target model pairs show that StateSpec improves goodput by 45.2\%--63.3\% over the strongest baseline, reaches 77.55\%--84.93\% acceptance, and achieves $1.67\times$--$2.16\times$ the goodput of Vanilla SD.
+
+
+\clearpage
+\bibliographystyle{IEEEtran}
+\bibliography{reference}
+
+
+
+\end{document}

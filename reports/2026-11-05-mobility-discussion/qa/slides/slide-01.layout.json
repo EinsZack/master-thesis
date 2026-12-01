@@ -1,0 +1,8 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/kv1x0g","index":0,"layout":{"id":"ly/tk7y143u","name":"Blank"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/hobmh03a","kind":"textbox","position":{"left":70,"top":60,"width":1100,"height":35},"text":"导师技术讨论  /  2026年11月5日","style":{"fontSize":24,"typeface":"Noto Sans CJK SC","color":"#167D8D","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/ul03654z","kind":"textbox","position":{"left":70,"top":170,"width":1120,"height":160},"text":"移动服务窗口内的\n完整训练步调度","style":{"fontSize":57,"typeface":"Noto Sans CJK SC","color":"#17364A","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/fmt4fql4","kind":"textbox","position":{"left":74,"top":370,"width":1110,"height":68},"text":"FedFlas 移动性扩展：建模、预测与配置决策","style":{"fontSize":32,"typeface":"Noto Sans CJK SC","color":"#25394A","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/szil4vmt","kind":"textbox","position":{"left":74,"top":482,"width":1100,"height":100},"text":"继承空间路径和梯度重构\n将“是否在服务截止前形成完整更新”纳入配置评价","style":{"fontSize":29,"typeface":"Noto Sans CJK SC","color":"#25394A","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/tkrmd03e","kind":"textbox","position":{"left":74,"top":625,"width":1100,"height":40},"text":"技术实现已完成；相对强静态的稳定净收益尚未证实","style":{"fontSize":25,"typeface":"Noto Sans CJK SC","color":"#AA513B","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

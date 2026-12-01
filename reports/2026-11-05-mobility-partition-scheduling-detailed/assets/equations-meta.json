@@ -1,0 +1,114 @@
+{
+  "action": {
+    "width": 1475,
+    "height": 198
+  },
+  "partition": {
+    "width": 1874,
+    "height": 155
+  },
+  "gradient": {
+    "width": 1571,
+    "height": 155
+  },
+  "regions": {
+    "width": 1271,
+    "height": 81
+  },
+  "bytes": {
+    "width": 1373,
+    "height": 97
+  },
+  "flops": {
+    "width": 1296,
+    "height": 96
+  },
+  "memory": {
+    "width": 1884,
+    "height": 163
+  },
+  "partials": {
+    "width": 1695,
+    "height": 147
+  },
+  "delta": {
+    "width": 1137,
+    "height": 168
+  },
+  "rate": {
+    "width": 1048,
+    "height": 108
+  },
+  "radio": {
+    "width": 1291,
+    "height": 203
+  },
+  "ready": {
+    "width": 1411,
+    "height": 166
+  },
+  "capacity": {
+    "width": 1102,
+    "height": 168
+  },
+  "work": {
+    "width": 1573,
+    "height": 176
+  },
+  "gradshare": {
+    "width": 1728,
+    "height": 188
+  },
+  "deadline": {
+    "width": 1938,
+    "height": 101
+  },
+  "loss": {
+    "width": 1103,
+    "height": 203
+  },
+  "scores": {
+    "width": 1470,
+    "height": 198
+  },
+  "opt": {
+    "width": 1449,
+    "height": 133
+  },
+  "features": {
+    "width": 931,
+    "height": 82
+  },
+  "velocity": {
+    "width": 1174,
+    "height": 187
+  },
+  "knn": {
+    "width": 2028,
+    "height": 198
+  },
+  "forecast": {
+    "width": 1247,
+    "height": 154
+  },
+  "joint": {
+    "width": 1650,
+    "height": 241
+  },
+  "count": {
+    "width": 1389,
+    "height": 196
+  },
+  "event": {
+    "width": 1314,
+    "height": 168
+  },
+  "advance": {
+    "width": 1367,
+    "height": 85
+  },
+  "charged": {
+    "width": 1176,
+    "height": 81
+  }
+}

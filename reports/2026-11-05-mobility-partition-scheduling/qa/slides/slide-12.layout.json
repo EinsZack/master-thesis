@@ -1,0 +1,10 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/ifx4xg","index":11,"layout":{"id":"ly/3ydcv2h4","name":"Blank"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/kfuxw7m5","kind":"textbox","position":{"left":60,"top":34,"width":1150,"height":65},"text":"移动窗口中的实际调度过程","style":{"fontSize":44,"typeface":"Noto Sans CJK SC","color":"#17364A","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/zelgn2lk","kind":"shape","position":{"left":60,"top":112,"width":1160,"height":2},"geometry":"rect","fillColor":"#C9D7DF","lineWidth":0},
+{"id":"sh/ydcfux4z","kind":"textbox","position":{"left":60,"top":669,"width":1100,"height":25},"text":"依据：窗口e6173cc6d24ffc11f479ce4b及候选事件日志","style":{"fontSize":16,"typeface":"Noto Sans CJK SC","color":"#607383","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/xc3els3e","kind":"textbox","position":{"left":1178,"top":669,"width":40,"height":25},"text":"12","style":{"fontSize":16,"typeface":"Noto Sans CJK SC","color":"#607383","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/cbaxsnmt","kind":"textbox","position":{"left":65,"top":150,"width":1120,"height":37},"text":"LeNet batch16，预算8秒；公开轨迹中发生一次AP切换，无离域","style":{"fontSize":28,"typeface":"Noto Sans CJK SC","color":"#167D8D","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"tb/ip4n61wj","kind":"table","position":{"left":60,"top":225,"width":1160,"height":230},"text":"策略 / 配置\t任务完成时间\t结算结果\n固定ES0：s=1，X=(0,1,0)\t超过8秒\t前段反向与本地更新未完成\n强静态 / 恒速 / 风险\ns=2，X=(0,0,2)\t7.839679秒\t全部任务完成；三策略选同一配置","rows":3,"cols":3},
+{"id":"sh/a9sfqd43","kind":"textbox","position":{"left":65,"top":502,"width":1140,"height":120},"text":"两条路径均分配到ES1，体现了分割粒度与执行节点的联合选择\n切换是否延长耗时，取决于当时哪些路径消息占用无线资源\n三策略选同一方案；额外预测收益需结合总体对照判断","style":{"fontSize":27,"typeface":"Noto Sans CJK SC","color":"#25394A","alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

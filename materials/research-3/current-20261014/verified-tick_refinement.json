@@ -1,0 +1,153 @@
+[
+  {
+    "condition": "lenet-n16-b8",
+    "keys": [
+      "Geolife Trajectories 1.3/Data/007/Trajectory/20081119044839.plt:3163"
+    ],
+    "candidate": 9,
+    "coarse_tick_s": 0.02,
+    "fine_tick_s": 0.01,
+    "completion_difference_s": 1.0260432109276962e-05
+  },
+  {
+    "condition": "lenet-n16-b8",
+    "keys": [
+      "Geolife Trajectories 1.3/Data/007/Trajectory/20081119044839.plt:3163"
+    ],
+    "candidate": 3,
+    "coarse_tick_s": 0.02,
+    "fine_tick_s": 0.01,
+    "completion_difference_s": 8.03654593184433e-06
+  },
+  {
+    "condition": "lenet-n16-b8",
+    "keys": [
+      "Geolife Trajectories 1.3/Data/046/Trajectory/20100511101325.plt:40"
+    ],
+    "candidate": 10,
+    "coarse_tick_s": 0.02,
+    "fine_tick_s": 0.01,
+    "completion_difference_s": 2.70849380177296e-05
+  },
+  {
+    "condition": "lenet-n16-b8",
+    "keys": [
+      "Geolife Trajectories 1.3/Data/046/Trajectory/20100511101325.plt:40"
+    ],
+    "candidate": 3,
+    "coarse_tick_s": 0.02,
+    "fine_tick_s": 0.01,
+    "completion_difference_s": 2.60786146464298e-05
+  },
+  {
+    "condition": "lenet-n16-b8",
+    "keys": [
+      "Geolife Trajectories 1.3/Data/007/Trajectory/20081211001334.plt:182"
+    ],
+    "candidate": 3,
+    "coarse_tick_s": 0.02,
+    "fine_tick_s": 0.01,
+    "completion_difference_s": 1.4060056139797439e-05
+  },
+  {
+    "condition": "proxy-alexnet-b1.0",
+    "keys": [
+      "Geolife Trajectories 1.3/Data/007/Trajectory/20081119044839.plt:3163"
+    ],
+    "candidate": 0,
+    "coarse_tick_s": 0.02,
+    "fine_tick_s": 0.01,
+    "completion_difference_s": 0.0
+  },
+  {
+    "condition": "proxy-alexnet-b1.0",
+    "keys": [
+      "Geolife Trajectories 1.3/Data/007/Trajectory/20081119044839.plt:3163"
+    ],
+    "candidate": 1,
+    "coarse_tick_s": 0.02,
+    "fine_tick_s": 0.01,
+    "completion_difference_s": 0.0
+  },
+  {
+    "condition": "proxy-alexnet-b1.0",
+    "keys": [
+      "Geolife Trajectories 1.3/Data/046/Trajectory/20100511101325.plt:40"
+    ],
+    "candidate": 1,
+    "coarse_tick_s": 0.02,
+    "fine_tick_s": 0.01,
+    "completion_difference_s": 9.460502499858414e-05
+  },
+  {
+    "condition": "proxy-alexnet-b1.0",
+    "keys": [
+      "Geolife Trajectories 1.3/Data/007/Trajectory/20081211001334.plt:182"
+    ],
+    "candidate": 0,
+    "coarse_tick_s": 0.02,
+    "fine_tick_s": 0.01,
+    "completion_difference_s": 0.0
+  },
+  {
+    "condition": "proxy-alexnet-b1.0",
+    "keys": [
+      "Geolife Trajectories 1.3/Data/007/Trajectory/20081211001334.plt:182"
+    ],
+    "candidate": 1,
+    "coarse_tick_s": 0.02,
+    "fine_tick_s": 0.01,
+    "completion_difference_s": 0.0
+  },
+  {
+    "condition": "scale-c8-b8",
+    "keys": [
+      "Geolife Trajectories 1.3/Data/089/Trajectory/20080506115939.plt:95",
+      "Geolife Trajectories 1.3/Data/073/Trajectory/20080720162939.plt:238",
+      "Geolife Trajectories 1.3/Data/081/Trajectory/20080530001635.plt:576",
+      "Geolife Trajectories 1.3/Data/114/Trajectory/20100511021228.plt:1706",
+      "Geolife Trajectories 1.3/Data/067/Trajectory/20110418052505.plt:1685",
+      "Geolife Trajectories 1.3/Data/013/Trajectory/20081104091305.plt:162",
+      "Geolife Trajectories 1.3/Data/012/Trajectory/20081109055559.plt:2330",
+      "Geolife Trajectories 1.3/Data/148/Trajectory/20110710022237.plt:149"
+    ],
+    "candidate": 4,
+    "coarse_tick_s": 0.02,
+    "fine_tick_s": 0.01,
+    "completion_difference_s": 7.558209599523025e-06
+  },
+  {
+    "condition": "scale-c8-b8",
+    "keys": [
+      "Geolife Trajectories 1.3/Data/013/Trajectory/20081203232323.plt:2080",
+      "Geolife Trajectories 1.3/Data/012/Trajectory/20081109055559.plt:2330",
+      "Geolife Trajectories 1.3/Data/148/Trajectory/20110710022237.plt:149",
+      "Geolife Trajectories 1.3/Data/089/Trajectory/20080509112439.plt:88",
+      "Geolife Trajectories 1.3/Data/073/Trajectory/20080824153650.plt:100",
+      "Geolife Trajectories 1.3/Data/081/Trajectory/20080605042055.plt:425",
+      "Geolife Trajectories 1.3/Data/114/Trajectory/20100511021228.plt:1706",
+      "Geolife Trajectories 1.3/Data/067/Trajectory/20110408103352.plt:709"
+    ],
+    "candidate": 4,
+    "coarse_tick_s": 0.02,
+    "fine_tick_s": 0.01,
+    "completion_difference_s": 2.0239831544088815e-07
+  },
+  {
+    "condition": "scale-c8-b8",
+    "keys": [
+      "Geolife Trajectories 1.3/Data/081/Trajectory/20080602040534.plt:1252",
+      "Geolife Trajectories 1.3/Data/114/Trajectory/20100511021228.plt:1706",
+      "Geolife Trajectories 1.3/Data/067/Trajectory/20110512135822.plt:8299",
+      "Geolife Trajectories 1.3/Data/013/Trajectory/20081117231729.plt:2080",
+      "Geolife Trajectories 1.3/Data/012/Trajectory/20081124103836.plt:544",
+      "Geolife Trajectories 1.3/Data/148/Trajectory/20110710022237.plt:149",
+      "Geolife Trajectories 1.3/Data/089/Trajectory/20080506115939.plt:95",
+      "Geolife Trajectories 1.3/Data/073/Trajectory/20080814154447.plt:205"
+    ],
+    "candidate": 4,
+    "coarse_tick_s": 0.02,
+    "fine_tick_s": 0.01,
+    "completion_difference_s": 1.0766323685906798e-05
+  }
+]

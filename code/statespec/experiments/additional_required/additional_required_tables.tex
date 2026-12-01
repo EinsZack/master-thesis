@@ -1,0 +1,52 @@
+\begin{table}[t]
+\centering
+\caption{Scalability under replicated edge devices. Goodput is measured as accepted tokens per second.}
+\label{tab:scalability}
+\begin{tabular}{rccc}
+\toprule
+\# Draft Devices & Static Chain & GoodSpeed & StateSpec \\
+\midrule
+4  & 10.75 & 13.68 & 19.58 \\
+8  & 18.58 & 22.29 & 31.38 \\
+12 & 24.87 & 28.60 & 39.97 \\
+16 & 28.03 & 33.25 & 46.61 \\
+20 & 31.85 & 37.65 & 52.67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Budget sensitivity of StateSpec.}
+\label{tab:budget_sensitivity}
+\begin{tabular}{rcc}
+\toprule
+Verification Budget & Goodput & Round Latency (s) \\
+\midrule
+20 & 18.06 & 0.315 \\
+30 & 18.66 & 0.451 \\
+40 & 19.58 & 0.583 \\
+50 & 19.86 & 0.712 \\
+60 & 20.15 & 0.846 \\
+80 & 20.44 & 1.100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Robustness under increasing device heterogeneity. Goodput is measured as accepted tokens per second.}
+\label{tab:heterogeneity}
+\begin{tabular}{rccc}
+\toprule
+Heterogeneity Scale & Static Chain & GoodSpeed & StateSpec \\
+\midrule
+0.5 & 10.69 & 13.34 & 19.16 \\
+1.0 & 10.75 & 13.68 & 19.58 \\
+1.5 & 10.79 & 13.80 & 19.99 \\
+2.0 & 10.83 & 13.90 & 20.37 \\
+3.0 & 10.83 & 14.12 & 21.06 \\
+4.0 & 10.69 & 14.35 & 21.77 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,22 @@
+{
+  "observation_1": {
+    "csv": "motivation/results/obs1_ready_times.csv",
+    "png": "motivation/figures/observation1_straggler_ready_time.png",
+    "pdf": "motivation/figures/observation1_straggler_ready_time.pdf",
+    "equal_avg_mean_ready_ms": 1380.1047833212024,
+    "equal_avg_max_ready_ms": 1982.092378440165,
+    "equal_avg_straggler_gap_ms": 601.987595118963,
+    "equal_avg_per_device_wait_ms": 601.9875951189629
+  },
+  "observation_2": {
+    "csv": "motivation/results/obs2_static_chain_acceptance_trace.csv",
+    "png": "motivation/figures/observation2_static_chain_acceptance.png",
+    "pdf": "motivation/figures/observation2_static_chain_acceptance.pdf",
+    "selected_idx": 51,
+    "rounds": 23,
+    "mean_acceptance": 0.4782608695652174,
+    "std_acceptance": 0.43133415044298806,
+    "min_acceptance": 0.0,
+    "max_acceptance": 1.0
+  }
+}

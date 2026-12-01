@@ -1,0 +1,20 @@
+/.tools/
+/.cache/
+/build/
+/output/
+/logs/
+.DS_Store
+*.synctex.gz
+*.aux
+*.log
+*.out
+*.toc
+*.bcf
+*.run.xml
+*.fls
+*.fdb_latexmk
+
+# Upstream template clone (nested git repo; running files are in latex/)
+/template/original/
+__pycache__/
+*.pyc

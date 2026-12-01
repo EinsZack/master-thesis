@@ -1,0 +1,10 @@
+{
+  "path": "runs/analysis/20261013T083449-938035b7",
+  "outcomes_sha256": "03f9c38af553a192de8deefc865f7606aca8119e10eea10221b1db315e6f4a9c",
+  "completion": {
+    "passed": true,
+    "cases": 6068,
+    "policy_evaluations": 18204,
+    "all_selections_equal": true
+  }
+}

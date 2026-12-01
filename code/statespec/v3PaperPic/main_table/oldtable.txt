@@ -1,0 +1,93 @@
+\begin{table}[t]
+\centering
+\caption{Default simulation settings.}
+\label{tab:sim_settings}
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Category} & \textbf{Setting} \\
+\midrule
+Target-server compute & 100 TFLOPS \\
+Verification budget & 40 tokens/round \\
+Draft-device compute & 1.3--2.8 TFLOPS \\
+Draft-device uplink & 0.22--0.55 Gbps \\
+One-way network latency & 8--24 ms \\
+Token payload & 6 bytes/token \\
+Per-round Gaussian noise & $\sigma=5\%$ compute, $10\%$ bandwidth \\
+Periodic variation & $\pm10\%$ compute/bandwidth \\
+Bandwidth events & $8\%$ surge/drop; $2.0\times$/$0.2\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{Overall performance comparison on GSM8K and HumanEval.}
+\label{tab:overall_performance}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llcccccccc}
+\toprule
+\multirow{3}{*}{\textbf{Model Configuration}} 
+& \multirow{3}{*}{\textbf{Method}}
+& \multicolumn{4}{c}{\textbf{GSM8K}}
+& \multicolumn{4}{c}{\textbf{HumanEval}} \\
+\cmidrule(lr){3-6} \cmidrule(lr){7-10}
+& 
+& \textbf{Goodput} 
+& \textbf{Accept. Rate} 
+& \textbf{Total Time} 
+& \textbf{Speedup}
+& \textbf{Goodput} 
+& \textbf{Accept. Rate} 
+& \textbf{Total Time} 
+& \textbf{Speedup} \\
+& 
+& \textbf{(tok/s)}
+& \textbf{(\%)}
+& \textbf{(s)}
+& \textbf{($\times$)}
+& \textbf{(tok/s)}
+& \textbf{(\%)}
+& \textbf{(s)}
+& \textbf{($\times$)} \\
+\midrule
+
+\multirow{5}{*}{Qwen2.5-0.5B / Qwen2.5-1.5B}
+& Vanilla SD 
+& 12.74 & 60.76 & 910.12 & 1.00 
+& 7.58 & 61.77 & 2267.57 & 1.00 \\
+& DSSD 
+& 11.93 & 58.60 & 899.58 & 0.94 
+& 7.39 & 55.37 & 1961.75 & 0.98 \\
+& DSI 
+& 13.94 & 63.72 & 749.51 & 1.09 
+& 9.20 & 64.82 & 1507.72 & 1.21 \\
+& GoodSpeed 
+& 13.54 & 59.98 & 812.93 & 1.06 
+& 7.76 & 60.95 & 2090.53 & 1.02 \\
+& \textbf{StateSpec} 
+& \textbf{22.77} & \textbf{77.55} & \textbf{380.61} & \textbf{1.79}
+& \textbf{13.36} & \textbf{82.81} & \textbf{996.33} & \textbf{1.76} \\
+\midrule
+
+\multirow{5}{*}{Qwen2.5-1.5B / Qwen2.5-7B}
+& Vanilla SD 
+& 4.54 & 69.99 & 2625.33 & 1.00 
+& 2.09 & 64.78 & 8514.72 & 1.00 \\
+& DSSD 
+& 4.26 & 68.14 & 2589.38 & 0.94 
+& 2.43 & 62.09 & 6901.31 & 1.16 \\
+& DSI 
+& 4.84 & 71.35 & 2103.25 & 1.07 
+& 3.08 & 68.10 & 3937.97 & 1.47 \\
+& GoodSpeed 
+& 4.62 & 68.89 & 2440.40 & 1.02 
+& 2.21 & 65.22 & 7656.52 & 1.06 \\
+& \textbf{StateSpec} 
+& \textbf{7.58} & \textbf{83.34} & \textbf{1179.22} & \textbf{1.67}
+& \textbf{4.51} & \textbf{84.93} & \textbf{2969.09} & \textbf{2.16} \\
+
+\bottomrule
+\end{tabular}
+}
+\end{table*}

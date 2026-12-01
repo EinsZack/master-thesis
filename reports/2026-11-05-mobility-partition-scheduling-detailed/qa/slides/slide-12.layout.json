@@ -1,0 +1,13 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/4lyyng","index":11,"layout":{"id":"ly/50nqdo7a","name":"Blank"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/1wjudo3y","kind":"textbox","position":{"left":55,"top":32,"width":1170,"height":62},"text":"联合优化：先完成权重，再比较含失败的耗时","style":{"fontSize":40,"typeface":"Noto Sans CJK SC","color":"#17364A","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/et8vi9kn","kind":"shape","position":{"left":55,"top":110,"width":1170,"height":1.5},"geometry":"rect","fillColor":"#C9D7DF","lineWidth":0},
+{"id":"sh/zu1cbels","kind":"textbox","position":{"left":55,"top":673,"width":1110,"height":24},"text":"policies/window.py::result_loss / evaluate / choose","style":{"fontSize":15,"typeface":"Noto Sans CJK SC","color":"#657784","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/ozadoj2p","kind":"textbox","position":{"left":1180,"top":673,"width":50,"height":24},"text":"12","style":{"fontSize":16,"typeface":"Noto Sans CJK SC","color":"#657784","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"im/kni90bel","kind":"image","position":{"left":60,"top":137.77,"width":1160,"height":60.45},"fit":"contain","alt":"D(Z)=\\min\\{t_0+B,\\min_c\\tau_c(Z)\\},\\qquad Y(a,Z,d)=\\mathbf{1}\\{f_{\\rm step}(a,Z,d)\\le D(Z)\\}"},
+{"id":"im/jmps76d0","kind":"image","position":{"left":60,"top":218,"width":575.95,"height":106},"fit":"contain","alt":"L_B(a,Z,d)=\\begin{cases}f_{\\rm step}(a,Z,d)-t_0,&Y=1,\\\\ B,&Y=0.\\end{cases}"},
+{"id":"sh/ny1cfel4","kind":"textbox","position":{"left":930,"top":235,"width":280,"height":85},"text":"失败统一计 B，\n早离域不记为更快。","style":{"fontSize":23,"typeface":"Noto Sans CJK SC","color":"#AA513B","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"im/tsradgv2","kind":"image","position":{"left":60,"top":350,"width":593.94,"height":80},"fit":"contain","alt":"\\widehat P(a)=\\sum_{\\omega=1}^{S}q_\\omega Y(a,\\widehat Z^\\omega,d),\\qquad\\widehat L(a)=\\sum_{\\omega=1}^{S}q_\\omega L_B(a,\\widehat Z^\\omega,d)"},
+{"id":"im/sri94beh","kind":"image","position":{"left":60,"top":453,"width":947.84,"height":87},"fit":"contain","alt":"a^\\star=\\underset{a\\in\\mathcal A}{\\operatorname{arg\\,min}}\\ \\big(-\\widehat P(a),\\ \\widehat L(a),\\ \\operatorname{index}(a)\\big)\\quad\\text{(lexicographic)}"},
+{"id":"sh/1sr2dcru","kind":"textbox","position":{"left":60,"top":568,"width":1160,"height":72},"text":"约束包括：整数路径分配、模型支持、内存、依赖、共享资源与服务截止。\n所有候选共用同一组预测轨迹；每条情景先回放整个参与组。","style":{"fontSize":25,"typeface":"Noto Sans CJK SC","color":"#167D8D","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

@@ -1,0 +1,110 @@
+[
+  {
+    "method": "persistence",
+    "horizon_s": 2.0,
+    "brier": 0.020202020202020204,
+    "brier_ci": [
+      0.0,
+      0.03418803418803419
+    ],
+    "accuracy": 0.98989898989899,
+    "outside_count": 0,
+    "outside_brier": 0.0
+  },
+  {
+    "method": "persistence",
+    "horizon_s": 8.0,
+    "brier": 0.30303030303030304,
+    "brier_ci": [
+      0.22727272727272727,
+      0.3367744285073958
+    ],
+    "accuracy": 0.8484848484848485,
+    "outside_count": 7,
+    "outside_brier": 0.03535353535353535
+  },
+  {
+    "method": "persistence",
+    "horizon_s": 20.0,
+    "brier": 0.7272727272727273,
+    "brier_ci": [
+      0.5090106951871657,
+      0.9058848667672197
+    ],
+    "accuracy": 0.6363636363636364,
+    "outside_count": 26,
+    "outside_brier": 0.13131313131313133
+  },
+  {
+    "method": "constant_velocity",
+    "horizon_s": 2.0,
+    "brier": 0.030303030303030304,
+    "brier_ci": [
+      0.0,
+      0.05687372451130862
+    ],
+    "accuracy": 0.9848484848484849,
+    "outside_count": 0,
+    "outside_brier": 0.0
+  },
+  {
+    "method": "constant_velocity",
+    "horizon_s": 8.0,
+    "brier": 0.08080808080808081,
+    "brier_ci": [
+      0.0,
+      0.14634146341463414
+    ],
+    "accuracy": 0.9595959595959596,
+    "outside_count": 7,
+    "outside_brier": 0.010101010101010102
+  },
+  {
+    "method": "constant_velocity",
+    "horizon_s": 20.0,
+    "brier": 0.2727272727272727,
+    "brier_ci": [
+      0.1891891891891892,
+      0.3821702884975646
+    ],
+    "accuracy": 0.8636363636363636,
+    "outside_count": 26,
+    "outside_brier": 0.05555555555555555
+  },
+  {
+    "method": "learned",
+    "horizon_s": 2.0,
+    "brier": 0.008720975952641014,
+    "brier_ci": [
+      0.001654437652184534,
+      0.015270592007161854
+    ],
+    "accuracy": 1,
+    "outside_count": 0,
+    "outside_brier": 0.00018817703297815939
+  },
+  {
+    "method": "learned",
+    "horizon_s": 8.0,
+    "brier": 0.0685394549371537,
+    "brier_ci": [
+      0.018945379585578168,
+      0.12595262376690244
+    ],
+    "accuracy": 0.9646464646464646,
+    "outside_count": 7,
+    "outside_brier": 0.0097827300901537
+  },
+  {
+    "method": "learned",
+    "horizon_s": 20.0,
+    "brier": 0.2527847202635711,
+    "brier_ci": [
+      0.1886393232689451,
+      0.34771168353690013
+    ],
+    "accuracy": 0.8636363636363636,
+    "outside_count": 26,
+    "outside_brier": 0.05456793932981214
+  }
+]

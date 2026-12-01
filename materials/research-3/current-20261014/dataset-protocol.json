@@ -1,0 +1,49 @@
+{
+  "protocol_version": "thesis-regions-v2",
+  "max_gap_s": 5.0,
+  "max_speed_mps": 60.0,
+  "beijing_bbox_lat_lon": [
+    39.4,
+    116.0,
+    40.4,
+    116.8
+  ],
+  "projection": "local equirectangular, fixed origin, WGS84 GPS; no per-track normalization",
+  "origin_lat_lon": [
+    39.9,
+    116.3
+  ],
+  "history_s": 120.0,
+  "future_coverage_s": 60.0,
+  "release_interval_s": 60,
+  "domain_width_m": 1000.0,
+  "ap_grid": [
+    2,
+    2
+  ],
+  "split": "SHA256(geolife-user-v1/<user>) mod 10: 0..5 train, 6..7 validation, 8..9 test",
+  "selection": "one min-hash window per region/user/day; round-robin users before cap; no outcome filtering",
+  "window_limits": {
+    "train": 40,
+    "validation": 24,
+    "test": 80
+  },
+  "two_client_limit": 12,
+  "two_client_selection": "same split, different users, exactly same original measured timestamp; one pair per date, no date shifting",
+  "clock": "original PLT date/time converted consistently; no claim of clock timezone or physical synchronization accuracy",
+  "missing_data": "split on invalid rows/time, >5s gap or >60m/s; no gap bridging",
+  "domain_selection": "top training tiles by distinct users, then eligible releases; lexicographic ties",
+  "network_and_compute": "synthetic declared parameters, not measured GeoLife network or hardware",
+  "region_limit": 24,
+  "previously_exposed_test_users": [
+    "012",
+    "013",
+    "067",
+    "073",
+    "081",
+    "089",
+    "114",
+    "148"
+  ],
+  "test_scope": "previously exposed test users excluded from new confirmatory panel"
+}

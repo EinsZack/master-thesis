@@ -1,0 +1,131 @@
+{
+  "read_date": "2026-11-05",
+  "sources": [
+    {
+      "source": "/root/projects/master-thesis/latex/content/thesis/graduate/chapters.tex",
+      "snapshot": "sources/01_chapters.tex",
+      "sha256": "8dd40258a5847a1b37e25f287d96dee26af7e2c3fe0e690933865d4edbccbce1",
+      "bytes": 169125
+    },
+    {
+      "source": "/root/projects/mfed/第一个研究点/FedFlas529.pdf",
+      "snapshot": "sources/02_FedFlas529.pdf",
+      "sha256": "117912b96914831f73092ab1dc7ab2cdadc4063923ad1467feb2da18bdf1858c",
+      "bytes": 7719465
+    },
+    {
+      "source": "/root/projects/mfed/docs/方法与数学建模.md",
+      "snapshot": "sources/03_方法与数学建模.md",
+      "sha256": "eca64574010f04c92b14b5a7b90845e4d66496dc1732ee12dee22271c2893a59",
+      "bytes": 8334
+    },
+    {
+      "source": "/root/projects/mfed/code/docs/LeNet模型与验收.md",
+      "snapshot": "sources/04_LeNet模型与验收.md",
+      "sha256": "04b16929ea920770285c1753f666f27860206e2008fa39cbc7b9d2e363a788aa",
+      "bytes": 4438
+    },
+    {
+      "source": "/root/projects/mfed/code/docs/AlexNet模型与验收.md",
+      "snapshot": "sources/05_AlexNet模型与验收.md",
+      "sha256": "fb46a8ea8fcde027380855632cbc9a97f7cca9f13b11507bff1e9cbd8d8ef6ce",
+      "bytes": 2572
+    },
+    {
+      "source": "/root/projects/mfed/code/docs/论文基线对应与引用.md",
+      "snapshot": "sources/06_论文基线对应与引用.md",
+      "sha256": "369a884db929f38767d0cc353fbfd10d245ec95671f9dcc11c6e1a2869ee3403",
+      "bytes": 2938
+    },
+    {
+      "source": "/root/projects/mfed/references/文献矩阵.md",
+      "snapshot": "sources/07_文献矩阵.md",
+      "sha256": "4cfa9629d3fd94748e01e2e68de77703f6673da3fce68d8abf43da877f157ade",
+      "bytes": 14665
+    },
+    {
+      "source": "/root/projects/mfed/code/docs/开发计划.md",
+      "snapshot": "sources/08_开发计划.md",
+      "sha256": "9751e068974b224d4dfbcbc28ca5fcb49794d5269ff07927e66b5b35956d07b6",
+      "bytes": 37247
+    },
+    {
+      "source": "/root/projects/mfed/code/src/mfedflas/prediction/kinematic.py",
+      "snapshot": "sources/09_kinematic.py",
+      "sha256": "784f09334f98a76997b7537b8fe3c1f4ab4dfd3018e01e236c185d514bd4600f",
+      "bytes": 4289
+    },
+    {
+      "source": "/root/projects/mfed/code/src/mfedflas/policies/window.py",
+      "snapshot": "sources/10_window.py",
+      "sha256": "08ec7df59285f65053f95bdd65e4c86f296b9df39c3d9b0acb10d447e50991c1",
+      "bytes": 2880
+    },
+    {
+      "source": "/root/projects/mfed/code/src/mfedflas/policies/candidates.py",
+      "snapshot": "sources/11_candidates.py",
+      "sha256": "e8c2d2ae564c4578dc57846e3dc5e9137df81e6c276c2f2a23c70e9b020564d9",
+      "bytes": 2130
+    },
+    {
+      "source": "/root/projects/mfed/code/src/mfedflas/simulation/tasks.py",
+      "snapshot": "sources/12_tasks.py",
+      "sha256": "c9d85b4ff9259986dc7965f229589845bdf1255afd409d4d29fd7f7c161b90e1",
+      "bytes": 4160
+    },
+    {
+      "source": "/root/projects/mfed/code/src/mfedflas/simulation/engine.py",
+      "snapshot": "sources/13_engine.py",
+      "sha256": "a62e4ee427b0098bda5c2b15776cb93615fef11f60372799995fb4a6356225ac",
+      "bytes": 4914
+    },
+    {
+      "source": "/root/projects/mfed/code/src/mfedflas/mobility/access.py",
+      "snapshot": "sources/14_access.py",
+      "sha256": "cd4f67a2285130e2f639685f4b53b750a1f077fb89e28a871d149ead4d21604f",
+      "bytes": 3109
+    },
+    {
+      "source": "/root/projects/mfed/code/src/mfedflas/profiling/lenet.py",
+      "snapshot": "sources/15_lenet.py",
+      "sha256": "d85571a75f77e65f1d0491c087ff55caa70afdaedfc58e7de590e07f77ff0a61",
+      "bytes": 2833
+    },
+    {
+      "source": "/root/projects/mfed/code/src/mfedflas/experiments/thesis_setup.py",
+      "snapshot": "sources/16_thesis_setup.py",
+      "sha256": "4e31b5f0331484037ca9af3509199ec050cd7bb1affc49761ccc9992fc3fcee0",
+      "bytes": 1300
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/研究点实验报告.md",
+      "snapshot": "sources/17_研究点实验报告.md",
+      "sha256": "aec3d143b60823765f20f75f6a1346c5e91785c5ece9f90059790f5c02517eff",
+      "bytes": 7526
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/metrics.json",
+      "snapshot": "sources/18_metrics.json",
+      "sha256": "da7a857d079a45d1f0568dd39df52eba85ffdacf877671a14281802a2b4ee258",
+      "bytes": 755970
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/native_metrics.json",
+      "snapshot": "sources/19_native_metrics.json",
+      "sha256": "15ce9fb587f6f258cd86ecc038695dd3edcf878129284626724c2e591f44b0fe",
+      "bytes": 184837
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/paired_effects.json",
+      "snapshot": "sources/20_paired_effects.json",
+      "sha256": "9e1dbf8e06a2c8bad3068d00ed3c981bef0b4c3f9456eae291829a18d5b17788",
+      "bytes": 72098
+    },
+    {
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/illustrative_case.json",
+      "snapshot": "sources/21_illustrative_case.json",
+      "sha256": "51db0e66e3f8156e021c15efea1dd9fcaceec9dec632dbb03e3acf088c78d299",
+      "bytes": 59376
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+% 中英文摘要与正文主张保持一致。
+\begin{abstract}
+深度模型正广泛部署于边缘智能服务。终端的计算与存储能力有限，而边缘节点在算力、链路和接入关系上高度异构，终端还可能持续移动。分散的资源能否转化为有效的模型计算，取决于任务的依赖结构、资源状态的动态变化以及结果的有效性判据。本文围绕异构边缘环境下深度模型的协同训练与推理，研究训练计算的并行组织、移动场景下的动态调度以及推测推理的候选效用优化。
+
+首先，针对分割训练只能利用单台边缘服务器、层间依赖导致串行等待的问题，提出基于空间路径并行与梯度重构的协同训练框架FedFlas。FedFlas按输出区域划分卷积计算并依据完整感受野确定路径输入，使多台服务器并行执行同一批样本的前向与反向计算；证明了路径参数梯度之和与未划分梯度等价，并给出重叠输入梯度的累加规则；在此基础上结合跨终端梯度共享，设计了灰狼搜索选择路径数、近端策略优化逐路径卸载的两阶段调度方法。实验表明，FedFlas相对单路径分割训练最多加速7.40倍，在四个数据集、两种场景中均取得最高准确率，真实设备上的训练时延降低59.21\%。
+
+其次，针对终端移动导致接入站点变化、跨站通信代价上升和终端离开服务区域的问题，提出考虑终端移动性的任务分割与并行调度方法M-FedFlas。建立了站点化边缘部署下包含无线接入、站间回传和服务器竞争的多终端同步训练模型，以服务期间完成的有效训练步数为目标；在训练步边界依据预测轨迹前瞻评价候选配置，以逐终端最优响应搜索路径数与卸载位置，并通过兼顾重配置开销的切换判据抑制配置抖动。基于GeoLife四类交通方式真实轨迹的实验表明，M-FedFlas相对快照式一次决策提高有效训练吞吐31.9\%，在公交和汽车场景下提高超过43\%，达到真实未来轨迹参考方案的99.6\%。
+
+最后，针对端边推测解码中验证预算分配与草稿树结构相互耦合的问题，提出系统与语义状态协同的推测解码方法StateSpec。以预期接受深度与轮次时延之比建立联合目标，系统感知调度器依据历史接受收益与单位准备成本分配验证预算，语义感知构建器利用轻量节点评分与优先队列构造前缀闭合草稿树，二者由目标验证反馈在线更新。在GSM8K与HumanEval、两组Qwen2.5模型对上，StateSpec相对各设置最强基线将接受token吞吐提升45.2\%--63.3\%。
+
+本文从训练计算的并行组织、动态环境下的持续调度到推理候选的效用优化，形成了面向异构边缘资源的深度模型协同执行方法体系。
+\keywordslist{边缘计算，协同训练，空间模型并行，移动性感知调度，推测解码}
+\end{abstract}
+
+\begin{engabstract}
+Deep models are increasingly deployed in edge intelligence services. End devices have limited computing and storage capacity, edge nodes are heterogeneous in computing power, links and access relations, and devices may keep moving. Whether distributed resources become effective model computation depends on task dependencies, the dynamics of resource states, and the validity criterion of the results. This thesis studies collaborative training and inference of deep models in heterogeneous edge environments from three aspects: parallel organization of training computation, dynamic scheduling under mobility, and utility-aware candidate generation for speculative inference.
+
+First, split training can only use a single edge server and suffers from serial waiting caused by layer dependencies. We propose FedFlas, a collaborative training framework based on spatial-path parallelism and gradient reconstruction. FedFlas partitions convolutional computation by output regions and derives path inputs from complete receptive fields, so that multiple servers execute the forward and backward passes of the same batch in parallel. We prove that the sum of path parameter gradients equals the unpartitioned gradient and give the accumulation rule for overlapping input gradients. Combined with inter-device gradient sharing, a two-stage scheduler selects path numbers by grey wolf optimization and offloads paths one by one with proximal policy optimization. FedFlas achieves up to 7.40$\times$ speedup over split learning, the highest accuracy on four datasets under two scenarios, and a 59.21\% latency reduction on real devices.
+
+Second, device mobility changes the serving site, raises inter-site communication cost and may take devices out of the service area. We propose M-FedFlas, a mobility-aware task partitioning and parallel scheduling method. We model synchronous multi-device training steps with radio access, inter-site backhaul and server contention in a site-based edge deployment, and maximize the number of effective training steps completed during service. At step boundaries, M-FedFlas evaluates candidate configurations on predicted trajectories, searches path numbers and offloading locations by per-device best response, and suppresses configuration oscillation with a switching rule that accounts for reconfiguration cost. Driven by real GeoLife trajectories of four transport modes, M-FedFlas improves effective training throughput by 31.9\% over one-shot snapshot scheduling, by more than 43\% for bus and car users, and reaches 99.6\% of an oracle that knows the future trajectories.
+
+Third, verification budget allocation and draft-tree structure are coupled in edge-assisted speculative decoding. We propose StateSpec, which formulates the ratio of expected acceptance depth to round latency as a joint objective. A system-aware scheduler allocates verification budgets by historical accepted-token yield and per-candidate preparation cost, and a semantic-aware constructor builds prefix-closed draft trees with lightweight node scoring and a priority queue; both are updated online by verification feedback. On GSM8K and HumanEval with two Qwen2.5 model pairs, StateSpec improves accepted-token goodput by 45.2\%--63.3\% over the strongest baseline in each setting.
+
+From the parallel organization of training computation and continuous scheduling in dynamic environments to the utility optimization of inference candidates, this thesis forms a set of methods for collaborative execution of deep models on heterogeneous edge resources.
+\engkeywordslist{edge computing, collaborative training, spatial model parallelism, mobility-aware scheduling, speculative decoding}
+\end{engabstract}

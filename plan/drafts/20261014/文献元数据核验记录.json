@@ -1,0 +1,534 @@
+[
+  {
+    "key": "shi2016",
+    "kind": "article",
+    "title": "{Edge Computing: Vision and Challenges}",
+    "year": 2016,
+    "url": "https://doi.org/10.1109/jiot.2016.2579198",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": []
+  },
+  {
+    "key": "mao2017",
+    "kind": "article",
+    "title": "{A Survey on Mobile Edge Computing: The Communication Perspective}",
+    "year": 2017,
+    "url": "https://doi.org/10.1109/comst.2017.2745201",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": []
+  },
+  {
+    "key": "satyanarayanan2017",
+    "kind": "article",
+    "title": "{The Emergence of Edge Computing}",
+    "year": 2017,
+    "url": "https://doi.org/10.1109/mc.2017.9",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": []
+  },
+  {
+    "key": "gupta2018",
+    "kind": "article",
+    "title": "{Distributed learning of deep neural network over multiple agents}",
+    "year": 2018,
+    "url": "https://doi.org/10.1016/j.jnca.2018.05.003",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": []
+  },
+  {
+    "key": "thapa2022",
+    "kind": "inproceedings",
+    "title": "{SplitFed: When Federated Learning Meets Split Learning}",
+    "year": 2022,
+    "url": "https://doi.org/10.1609/aaai.v36i8.20825",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": []
+  },
+  {
+    "key": "kairouz2021",
+    "kind": "article",
+    "title": "{Advances and Open Problems in Federated Learning}",
+    "year": 2021,
+    "url": "https://doi.org/10.1561/2200000083",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": []
+  },
+  {
+    "key": "li2020survey",
+    "kind": "article",
+    "title": "{Federated Learning: Challenges, Methods, and Future Directions}",
+    "year": 2020,
+    "url": "https://doi.org/10.1109/msp.2020.2975749",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": []
+  },
+  {
+    "key": "chen2016offloading",
+    "kind": "article",
+    "title": "{Efficient Multi-User Computation Offloading for Mobile-Edge Cloud Computing}",
+    "year": 2016,
+    "url": "https://doi.org/10.1109/tnet.2015.2487344",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": []
+  },
+  {
+    "key": "mao2016offloading",
+    "kind": "article",
+    "title": "{Dynamic Computation Offloading for Mobile-Edge Computing With Energy Harvesting Devices}",
+    "year": 2016,
+    "url": "https://doi.org/10.1109/jsac.2016.2611964",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": []
+  },
+  {
+    "key": "teerapittayanon2017",
+    "kind": "inproceedings",
+    "title": "{Distributed Deep Neural Networks Over the Cloud, the Edge and End Devices}",
+    "year": 2017,
+    "url": "https://doi.org/10.1109/icdcs.2017.226",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": []
+  },
+  {
+    "key": "kang2017",
+    "kind": "inproceedings",
+    "title": "{Neurosurgeon: Collaborative Intelligence Between the Cloud and Mobile Edge}",
+    "year": 2017,
+    "url": "https://doi.org/10.1145/3037697.3037698",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": []
+  },
+  {
+    "key": "nishio2019",
+    "kind": "inproceedings",
+    "title": "{Client Selection for Federated Learning with Heterogeneous Resources in Mobile Edge}",
+    "year": 2019,
+    "url": "https://doi.org/10.1109/icc.2019.8761315",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": []
+  },
+  {
+    "key": "mirjalili2014",
+    "kind": "article",
+    "title": "{Grey Wolf Optimizer}",
+    "year": 2014,
+    "url": "https://doi.org/10.1016/j.advengsoft.2013.12.007",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": []
+  },
+  {
+    "key": "zhou2019",
+    "kind": "article",
+    "title": "{Edge Intelligence: Paving the Last Mile of Artificial Intelligence With Edge Computing}",
+    "year": 2019,
+    "url": "https://doi.org/10.1109/jproc.2019.2918951",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": []
+  },
+  {
+    "key": "deepthings2018",
+    "kind": "article",
+    "title": "{DeepThings: Distributed Adaptive Deep Learning Inference on Resource-Constrained IoT Edge Clusters}",
+    "year": 2018,
+    "url": "https://doi.org/10.1109/tcad.2018.2858384",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": []
+  },
+  {
+    "key": "coedge2021",
+    "kind": "article",
+    "title": "{CoEdge: Cooperative DNN Inference With Adaptive Workload Partitioning Over Heterogeneous Edge Devices}",
+    "year": 2021,
+    "url": "https://doi.org/10.1109/tnet.2020.3042320",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": []
+  },
+  {
+    "key": "specinfer2024",
+    "kind": "inproceedings",
+    "title": "{SpecInfer: Accelerating Large Language Model Serving with Tree-based Speculative Inference and Verification}",
+    "year": 2024,
+    "url": "https://doi.org/10.1145/3620666.3651335",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": [
+      "miao2024"
+    ]
+  },
+  {
+    "key": "sequoia2024",
+    "kind": "inproceedings",
+    "title": "{Sequoia: Scalable and Robust Speculative Decoding}",
+    "year": 2024,
+    "url": "https://doi.org/10.52202/079017-4116",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": [
+      "chen2024sequoia"
+    ]
+  },
+  {
+    "key": "ouyang2018",
+    "kind": "article",
+    "title": "{Follow Me at the Edge: Mobility-Aware Dynamic Service Placement for Mobile Edge Computing}",
+    "year": 2018,
+    "url": "https://doi.org/10.1109/jsac.2018.2869954",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": []
+  },
+  {
+    "key": "lecun1998",
+    "kind": "article",
+    "title": "{Gradient-based learning applied to document recognition}",
+    "year": 1998,
+    "url": "https://doi.org/10.1109/5.726791",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": []
+  },
+  {
+    "key": "zheng2009",
+    "kind": "inproceedings",
+    "title": "{Mining interesting locations and travel sequences from GPS trajectories}",
+    "year": 2009,
+    "url": "https://doi.org/10.1145/1526709.1526816",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": []
+  },
+  {
+    "key": "he2016",
+    "kind": "inproceedings",
+    "title": "{Deep Residual Learning for Image Recognition}",
+    "year": 2016,
+    "url": "https://doi.org/10.1109/cvpr.2016.90",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": []
+  },
+  {
+    "key": "goodspeed",
+    "kind": "inproceedings",
+    "title": "{GoodSpeed: Optimizing Fair Goodput with Adaptive Speculative Decoding in Distributed Edge Inference}",
+    "year": 2026,
+    "url": "https://doi.org/10.1109/infocom59046.2026.11571335",
+    "level": "出版元数据（Crossref注册记录）；未宣称全文阅读",
+    "source": "Crossref DOI注册者提交元数据",
+    "aliases": [
+      "tran2026goodspeed"
+    ]
+  },
+  {
+    "key": "mcmahan2017",
+    "kind": "inproceedings",
+    "title": "{Communication-Efficient Learning of Deep Networks from Decentralized Data}",
+    "year": "2017",
+    "url": "https://proceedings.mlr.press/v54/mcmahan17a.html",
+    "level": "出版/预印本原页元数据与公开摘要；未宣称阅读全文",
+    "source": "mcmahan2017.html",
+    "aliases": []
+  },
+  {
+    "key": "karimireddy2020",
+    "kind": "inproceedings",
+    "title": "{SCAFFOLD: Stochastic Controlled Averaging for Federated Learning}",
+    "year": "2020",
+    "url": "https://proceedings.mlr.press/v119/karimireddy20a.html",
+    "level": "出版/预印本原页元数据与公开摘要；未宣称阅读全文",
+    "source": "karimireddy2020.html",
+    "aliases": []
+  },
+  {
+    "key": "leviathan2023",
+    "kind": "inproceedings",
+    "title": "{Fast Inference from Transformers via Speculative Decoding}",
+    "year": "2023",
+    "url": "https://proceedings.mlr.press/v202/leviathan23a.html",
+    "level": "出版/预印本原页元数据与公开摘要；未宣称阅读全文",
+    "source": "leviathan2023.html",
+    "aliases": []
+  },
+  {
+    "key": "li2020fedprox",
+    "kind": "inproceedings",
+    "title": "{Federated Optimization in Heterogeneous Networks}",
+    "year": "2020",
+    "url": "https://proceedings.mlsys.org/paper_files/paper/2020/hash/1f5fe83998a09396ebe6477d9475ba0c-Abstract.html",
+    "level": "出版/预印本原页元数据与公开摘要；未宣称阅读全文",
+    "source": "li2020fedprox.html",
+    "aliases": []
+  },
+  {
+    "key": "krizhevsky2012",
+    "kind": "inproceedings",
+    "title": "{ImageNet Classification with Deep Convolutional Neural Networks}",
+    "year": "2012",
+    "url": "https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks",
+    "level": "出版/预印本原页元数据与公开摘要；未宣称阅读全文",
+    "source": "krizhevsky2012.html",
+    "aliases": []
+  },
+  {
+    "key": "vaswani2017",
+    "kind": "inproceedings",
+    "title": "{Attention is All you Need}",
+    "year": "2017",
+    "url": "https://papers.nips.cc/paper/7181-attention-is-all-you-need",
+    "level": "出版/预印本原页元数据与公开摘要；未宣称阅读全文",
+    "source": "vaswani2017.html",
+    "aliases": []
+  },
+  {
+    "key": "abadi2016",
+    "kind": "inproceedings",
+    "title": "{{TensorFlow}: A System for {Large-Scale} Machine Learning}",
+    "year": "2016",
+    "url": "https://www.usenix.org/conference/osdi16/technical-sessions/presentation/abadi",
+    "level": "出版/预印本原页元数据与公开摘要；未宣称阅读全文",
+    "source": "abadi2016.html",
+    "aliases": []
+  },
+  {
+    "key": "schulman2017",
+    "kind": "misc",
+    "title": "{Proximal Policy Optimization Algorithms}",
+    "year": "2017",
+    "url": "https://arxiv.org/abs/1707.06347",
+    "level": "出版/预印本原页元数据与公开摘要；未宣称阅读全文",
+    "source": "schulman2017.html",
+    "aliases": []
+  },
+  {
+    "key": "vepakomma2018",
+    "kind": "misc",
+    "title": "{Split learning for health: Distributed deep learning without sharing raw patient data}",
+    "year": "2018",
+    "url": "https://arxiv.org/abs/1812.00564",
+    "level": "出版/预印本原页元数据与公开摘要；未宣称阅读全文",
+    "source": "vepakomma2018.html",
+    "aliases": []
+  },
+  {
+    "key": "chen2023",
+    "kind": "misc",
+    "title": "{Accelerating Large Language Model Decoding with Speculative Sampling}",
+    "year": "2023",
+    "url": "https://arxiv.org/abs/2302.01318",
+    "level": "出版/预印本原页元数据与公开摘要；未宣称阅读全文",
+    "source": "chen2023.html",
+    "aliases": []
+  },
+  {
+    "key": "eagle2024",
+    "kind": "inproceedings",
+    "title": "{EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty}",
+    "year": "2024",
+    "url": "https://proceedings.mlr.press/v235/li24bt.html",
+    "level": "出版/预印本原页元数据与公开摘要；未宣称阅读全文",
+    "source": "eagle2024-pmlr.html",
+    "aliases": [
+      "li2024"
+    ]
+  },
+  {
+    "key": "medusa2024",
+    "kind": "inproceedings",
+    "title": "{Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads}",
+    "year": "2024",
+    "url": "https://proceedings.mlr.press/v235/cai24b.html",
+    "level": "出版/预印本原页元数据与公开摘要；未宣称阅读全文",
+    "source": "medusa2024-pmlr.html",
+    "aliases": [
+      "cai2024"
+    ]
+  },
+  {
+    "key": "qwen2025",
+    "kind": "misc",
+    "title": "{Qwen2.5 Technical Report}",
+    "year": "2024",
+    "url": "https://arxiv.org/abs/2412.15115",
+    "level": "出版/预印本原页元数据与公开摘要；未宣称阅读全文",
+    "source": "qwen2024.html",
+    "aliases": [
+      "qwen2024"
+    ]
+  },
+  {
+    "key": "gsm8k2021",
+    "kind": "misc",
+    "title": "{Training Verifiers to Solve Math Word Problems}",
+    "year": "2021",
+    "url": "https://arxiv.org/abs/2110.14168",
+    "level": "出版/预印本原页元数据与公开摘要；未宣称阅读全文",
+    "source": "cobbe2021.html",
+    "aliases": [
+      "cobbe2021"
+    ]
+  },
+  {
+    "key": "humaneval2021",
+    "kind": "misc",
+    "title": "{Evaluating Large Language Models Trained on Code}",
+    "year": "2021",
+    "url": "https://arxiv.org/abs/2107.03374",
+    "level": "出版/预印本原页元数据与公开摘要；未宣称阅读全文",
+    "source": "chen2021code.html",
+    "aliases": [
+      "chen2021code"
+    ]
+  },
+  {
+    "key": "dssd",
+    "kind": "misc",
+    "title": "{DSSD: Efficient Edge-Device LLM Deployment and Collaborative Inference via Distributed Split Speculative Decoding}",
+    "year": "2025",
+    "url": "https://arxiv.org/abs/2507.12000",
+    "level": "出版/预印本原页元数据与公开摘要；未宣称阅读全文",
+    "source": "dssd2025.html",
+    "aliases": [
+      "ning2025dssd"
+    ]
+  },
+  {
+    "key": "eagle22024",
+    "kind": "inproceedings",
+    "title": "{EAGLE}-2: Faster Inference of Language Models with Dynamic Draft Trees",
+    "year": "2024",
+    "url": "https://aclanthology.org/2024.emnlp-main.422/",
+    "level": "ACL出版社原页元数据与完整公开摘要",
+    "source": "li2024eagle2.html",
+    "aliases": [
+      "li2024eagle2"
+    ]
+  },
+  {
+    "key": "timor2025",
+    "kind": "inproceedings",
+    "title": "{Distributed Speculative Inference (DSI): Speculation Parallelism for Provably Faster Lossless Language Model Inference}",
+    "year": "2025",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/b36554b97da741b1c48c9de05c73993e-Paper-Conference.pdf",
+    "level": "ICLR官方PDF第一页（题名、9名作者、会议年份、摘要）及arXiv正式发表声明",
+    "source": "timor2025-iclr.pdf and timor2025-arxiv.html",
+    "aliases": [
+      "timor2025distributed"
+    ]
+  },
+  {
+    "key": "zhou2021thesis",
+    "kind": "thesis",
+    "title": "面向边缘计算的分布式深度学习优化方法研究与实现",
+    "year": "2021",
+    "url": "https://cdmd.cnki.com.cn/Article/CDMD-10486-1021659291.htm",
+    "level": "CNKI公开目录元数据与截断摘要；未获取目录或全文",
+    "source": "cnki-zhou2021.html",
+    "aliases": []
+  },
+  {
+    "key": "jiang2021thesis",
+    "kind": "thesis",
+    "title": "边缘计算中高效的自适应联邦学习方法研究与实现",
+    "year": "2021",
+    "url": "https://cdmd.cnki.com.cn/Article/CDMD-10614-1021746055.htm",
+    "level": "CNKI公开目录元数据与截断摘要；未获取目录或全文",
+    "source": "cnki-jiang2021.html",
+    "aliases": []
+  },
+  {
+    "key": "wang2021thesis",
+    "kind": "thesis",
+    "title": "多业务边缘网络计算卸载策略研究",
+    "year": "2021",
+    "url": "https://cdmd.cnki.com.cn/Article/CDMD-10213-1021900353.htm",
+    "level": "CNKI公开目录元数据与截断摘要；未获取目录或全文",
+    "source": "cnki-wang2021.html",
+    "aliases": []
+  },
+  {
+    "key": "shu2021thesis",
+    "kind": "thesis",
+    "title": "移动边缘计算中的任务卸载及部署策略研究",
+    "year": "2021",
+    "url": "https://cdmd.cnki.com.cn/Article/CDMD-10614-1021744218.htm",
+    "level": "CNKI公开目录元数据与截断摘要；未获取目录或全文",
+    "source": "cnki-shu2021.html",
+    "aliases": []
+  },
+  {
+    "key": "liang2024thesis",
+    "kind": "thesis",
+    "title": "可靠性感知的边缘计算系统性能建模和优化方法研究",
+    "year": "2024",
+    "url": "https://cdmd.cnki.com.cn/Article/CDMD-11414-1025307367.htm",
+    "level": "CNKI公开目录元数据与截断摘要；未获取目录或全文",
+    "source": "cnki-liang2024.html",
+    "aliases": []
+  },
+  {
+    "key": "zhang2024thesis",
+    "kind": "thesis",
+    "title": "面向边缘协作网络的智能化计算卸载方法研究",
+    "year": "2024",
+    "url": "https://cdmd.cnki.com.cn/Article/CDMD-10335-1026281103.htm",
+    "level": "CNKI公开目录元数据与截断摘要；未获取目录或全文",
+    "source": "cnki-zhang2024.html",
+    "aliases": []
+  },
+  {
+    "key": "fedflas2026",
+    "kind": "misc",
+    "title": "{FedFlas: Accelerating Split Federated Learning via Model Parallelism and Path Offloading}",
+    "year": "",
+    "url": null,
+    "level": "作者提供稿的题名；不推断发表状态",
+    "source": "FedFlas529.pdf",
+    "aliases": []
+  },
+  {
+    "key": "statespec2026",
+    "kind": "misc",
+    "title": "{StateSpec: State-Aware Speculative Decoding for Edge-Assisted LLM Inference}",
+    "year": "",
+    "url": null,
+    "level": "作者提供终稿的题名与版本；不推断发表状态",
+    "source": "revise.pdf",
+    "aliases": []
+  },
+  {
+    "key": "mergesfl2024",
+    "kind": "inproceedings",
+    "title": "MergeSFL: Split Federated Learning with Feature Merging and Batch Size Regulation",
+    "year": "2024",
+    "url": "https://doi.org/10.1109/ICDE60146.2024.00164",
+    "level": "团队另一研究代理独立Crossref核验；本代理未阅读全文",
+    "source": "fedflas_chapter agent metadata verification",
+    "aliases": []
+  },
+  {
+    "key": "gas2025",
+    "kind": "inproceedings",
+    "title": "GAS: Generative Activation-Aided Asynchronous Split Federated Learning",
+    "year": "2025",
+    "url": "https://doi.org/10.1609/aaai.v39i20.35503",
+    "level": "团队另一研究代理独立Crossref核验；本代理未阅读全文",
+    "source": "fedflas_chapter agent metadata verification",
+    "aliases": []
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "kind": "document arithmetic only; no model or simulation run",
+  "activation_bytes": [
+    135168,
+    192000
+  ],
+  "client_state": 955472,
+  "node_reservation": [
+    183488,
+    211328
+  ],
+  "passed": true
+}

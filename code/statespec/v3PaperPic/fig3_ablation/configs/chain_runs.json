@@ -1,0 +1,88 @@
+{
+  "experiment": "fig3_ablation",
+  "repeat_seeds": [
+    42,
+    142,
+    242
+  ],
+  "runs": [
+    {
+      "dataset": "gsm8k",
+      "sample_json": "v3PaperPic/configs/samples/sweep_16_4d.json",
+      "num_devices": 4,
+      "budget": 40,
+      "max_new_tokens": 64,
+      "seed": 42,
+      "run_id": "cost_static_chain_seed42",
+      "method": "static_chain",
+      "paper_method": "w/o Tree Constructor",
+      "method_id": "cost_static_chain",
+      "allocation_mode": "cost"
+    },
+    {
+      "dataset": "gsm8k",
+      "sample_json": "v3PaperPic/configs/samples/sweep_16_4d.json",
+      "num_devices": 4,
+      "budget": 40,
+      "max_new_tokens": 64,
+      "seed": 42,
+      "run_id": "equal_static_chain_seed42",
+      "method": "static_chain",
+      "paper_method": "w/o Both",
+      "method_id": "equal_static_chain",
+      "allocation_mode": "equal"
+    },
+    {
+      "dataset": "gsm8k",
+      "sample_json": "v3PaperPic/configs/samples/sweep_16_4d.json",
+      "num_devices": 4,
+      "budget": 40,
+      "max_new_tokens": 64,
+      "seed": 142,
+      "run_id": "cost_static_chain_seed142",
+      "method": "static_chain",
+      "paper_method": "w/o Tree Constructor",
+      "method_id": "cost_static_chain",
+      "allocation_mode": "cost"
+    },
+    {
+      "dataset": "gsm8k",
+      "sample_json": "v3PaperPic/configs/samples/sweep_16_4d.json",
+      "num_devices": 4,
+      "budget": 40,
+      "max_new_tokens": 64,
+      "seed": 142,
+      "run_id": "equal_static_chain_seed142",
+      "method": "static_chain",
+      "paper_method": "w/o Both",
+      "method_id": "equal_static_chain",
+      "allocation_mode": "equal"
+    },
+    {
+      "dataset": "gsm8k",
+      "sample_json": "v3PaperPic/configs/samples/sweep_16_4d.json",
+      "num_devices": 4,
+      "budget": 40,
+      "max_new_tokens": 64,
+      "seed": 242,
+      "run_id": "cost_static_chain_seed242",
+      "method": "static_chain",
+      "paper_method": "w/o Tree Constructor",
+      "method_id": "cost_static_chain",
+      "allocation_mode": "cost"
+    },
+    {
+      "dataset": "gsm8k",
+      "sample_json": "v3PaperPic/configs/samples/sweep_16_4d.json",
+      "num_devices": 4,
+      "budget": 40,
+      "max_new_tokens": 64,
+      "seed": 242,
+      "run_id": "equal_static_chain_seed242",
+      "method": "static_chain",
+      "paper_method": "w/o Both",
+      "method_id": "equal_static_chain",
+      "allocation_mode": "equal"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "source_sha256": "04ce3b41f87c471cfc303a187861e46a29bcec523f234fb5c38e56fa0907c8cb",
+  "binary_sha256": "28716efd022a5c31855ed5f4e0b65b0a49d5b656b1341d362f9c6e6a7d1fd31a",
+  "binary": "artifacts/native/score-04ce3b41f87c471c.so",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "flags": [
+    "-std=c++17",
+    "-O3",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-shared",
+    "-fPIC"
+  ],
+  "scope": "semantics-preserving CPU scorer, no fast-math, no GPU tasks"
+}

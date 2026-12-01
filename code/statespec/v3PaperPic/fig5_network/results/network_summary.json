@@ -1,0 +1,401 @@
+{
+  "ci": "95% normal confidence interval across five paired seeds",
+  "rows": [
+    {
+      "method": "static_chain",
+      "network_latency_scale": 1.0,
+      "repeats": 5,
+      "goodput": 12.735655226699055,
+      "goodput_ci95": 0.41251104564402746,
+      "avg_round_latency": 1.6791958320841656,
+      "avg_round_latency_ci95": 0.051231029377138436
+    },
+    {
+      "method": "static_chain",
+      "network_latency_scale": 1.5,
+      "repeats": 5,
+      "goodput": 12.643611124559008,
+      "goodput_ci95": 0.40353634382699094,
+      "avg_round_latency": 1.691371199303974,
+      "avg_round_latency_ci95": 0.0508956023139898
+    },
+    {
+      "method": "static_chain",
+      "network_latency_scale": 2.0,
+      "repeats": 5,
+      "goodput": 12.55290127152401,
+      "goodput_ci95": 0.39491312267985035,
+      "avg_round_latency": 1.7035465665237826,
+      "avg_round_latency_ci95": 0.05057682800213689
+    },
+    {
+      "method": "static_chain",
+      "network_latency_scale": 3.0,
+      "repeats": 5,
+      "goodput": 12.375362155994384,
+      "goodput_ci95": 0.37867090919968166,
+      "avg_round_latency": 1.7278981369706863,
+      "avg_round_latency_ci95": 0.04998918575696836
+    },
+    {
+      "method": "static_chain",
+      "network_latency_scale": 4.0,
+      "repeats": 5,
+      "goodput": 12.202817438269934,
+      "goodput_ci95": 0.36371251016446104,
+      "avg_round_latency": 1.7522503190516634,
+      "avg_round_latency_ci95": 0.04947095794256144
+    },
+    {
+      "method": "static_chain",
+      "network_latency_scale": 6.0,
+      "repeats": 5,
+      "goodput": 11.871897000992545,
+      "goodput_ci95": 0.33738591324557443,
+      "avg_round_latency": 1.8009546832136176,
+      "avg_round_latency_ci95": 0.04865437989130731
+    },
+    {
+      "method": "static_chain",
+      "network_latency_scale": 8.0,
+      "repeats": 5,
+      "goodput": 11.558593882110662,
+      "goodput_ci95": 0.31539420755495895,
+      "avg_round_latency": 1.8496598233398536,
+      "avg_round_latency_ci95": 0.04814180903927276
+    },
+    {
+      "method": "static_chain",
+      "network_latency_scale": 10.0,
+      "repeats": 5,
+      "goodput": 11.261517879973642,
+      "goodput_ci95": 0.2972302618933319,
+      "avg_round_latency": 1.898367082784528,
+      "avg_round_latency_ci95": 0.04794161868645792
+    },
+    {
+      "method": "static_chain",
+      "network_latency_scale": 12.0,
+      "repeats": 5,
+      "goodput": 10.979443384082208,
+      "goodput_ci95": 0.28244830941327953,
+      "avg_round_latency": 1.9470743422292025,
+      "avg_round_latency_ci95": 0.048060798165306555
+    },
+    {
+      "method": "static_chain",
+      "network_latency_scale": 16.0,
+      "repeats": 5,
+      "goodput": 10.455941371162101,
+      "goodput_ci95": 0.26128952182956916,
+      "avg_round_latency": 2.044488861118551,
+      "avg_round_latency_ci95": 0.04924177937704359
+    },
+    {
+      "method": "static_chain",
+      "network_latency_scale": 20.0,
+      "repeats": 5,
+      "goodput": 9.980385506434157,
+      "goodput_ci95": 0.24871574135642122,
+      "avg_round_latency": 2.1419033800078995,
+      "avg_round_latency_ci95": 0.051598171725044516
+    },
+    {
+      "method": "goodspeed",
+      "network_latency_scale": 1.0,
+      "repeats": 5,
+      "goodput": 13.54483592738292,
+      "goodput_ci95": 0.43436207633693946,
+      "avg_round_latency": 1.4337344130285419,
+      "avg_round_latency_ci95": 0.04531687628676943
+    },
+    {
+      "method": "goodspeed",
+      "network_latency_scale": 1.5,
+      "repeats": 5,
+      "goodput": 13.43184303125444,
+      "goodput_ci95": 0.42519855210013907,
+      "avg_round_latency": 1.445758624202297,
+      "avg_round_latency_ci95": 0.045173830863765294
+    },
+    {
+      "method": "goodspeed",
+      "network_latency_scale": 2.0,
+      "repeats": 5,
+      "goodput": 13.320649994116303,
+      "goodput_ci95": 0.41645862020531715,
+      "avg_round_latency": 1.4577921082913963,
+      "avg_round_latency_ci95": 0.04504800264931305
+    },
+    {
+      "method": "goodspeed",
+      "network_latency_scale": 3.0,
+      "repeats": 5,
+      "goodput": 13.10351751223996,
+      "goodput_ci95": 0.40015309258852416,
+      "avg_round_latency": 1.4818839082766497,
+      "avg_round_latency_ci95": 0.044845987810516734
+    },
+    {
+      "method": "goodspeed",
+      "network_latency_scale": 4.0,
+      "repeats": 5,
+      "goodput": 12.893132807707696,
+      "goodput_ci95": 0.3852833428398804,
+      "avg_round_latency": 1.5060066283024547,
+      "avg_round_latency_ci95": 0.044706163284807914
+    },
+    {
+      "method": "goodspeed",
+      "network_latency_scale": 6.0,
+      "repeats": 5,
+      "goodput": 12.491561034832102,
+      "goodput_ci95": 0.3595841962495285,
+      "avg_round_latency": 1.5543232062232073,
+      "avg_round_latency_ci95": 0.044631706630332856
+    },
+    {
+      "method": "goodspeed",
+      "network_latency_scale": 8.0,
+      "repeats": 5,
+      "goodput": 12.113749117525737,
+      "goodput_ci95": 0.3387809608585984,
+      "avg_round_latency": 1.6027273208564967,
+      "avg_round_latency_ci95": 0.044849924553086874
+    },
+    {
+      "method": "goodspeed",
+      "network_latency_scale": 10.0,
+      "repeats": 5,
+      "goodput": 11.757895455478934,
+      "goodput_ci95": 0.3221280647076401,
+      "avg_round_latency": 1.6511824702092113,
+      "avg_round_latency_ci95": 0.045354494997300626
+    },
+    {
+      "method": "goodspeed",
+      "network_latency_scale": 12.0,
+      "repeats": 5,
+      "goodput": 11.422178628687497,
+      "goodput_ci95": 0.30914304966990974,
+      "avg_round_latency": 1.6996827058706052,
+      "avg_round_latency_ci95": 0.04616160408092272
+    },
+    {
+      "method": "goodspeed",
+      "network_latency_scale": 16.0,
+      "repeats": 5,
+      "goodput": 10.80479198869082,
+      "goodput_ci95": 0.29180319818512995,
+      "avg_round_latency": 1.7967956166073793,
+      "avg_round_latency_ci95": 0.048644001415172916
+    },
+    {
+      "method": "goodspeed",
+      "network_latency_scale": 20.0,
+      "repeats": 5,
+      "goodput": 10.250390826583919,
+      "goodput_ci95": 0.28256085347670973,
+      "avg_round_latency": 1.8940321945075698,
+      "avg_round_latency_ci95": 0.052158944055086066
+    },
+    {
+      "method": "dssd",
+      "network_latency_scale": 1.0,
+      "repeats": 5,
+      "goodput": 11.925563673410435,
+      "goodput_ci95": 0.33916911546145856,
+      "avg_round_latency": 0.4561811303601727,
+      "avg_round_latency_ci95": 0.011829474656128674
+    },
+    {
+      "method": "dssd",
+      "network_latency_scale": 1.5,
+      "repeats": 5,
+      "goodput": 11.819770755277863,
+      "goodput_ci95": 0.333237921985731,
+      "avg_round_latency": 0.4602575967147621,
+      "avg_round_latency_ci95": 0.011813995887974249
+    },
+    {
+      "method": "dssd",
+      "network_latency_scale": 2.0,
+      "repeats": 5,
+      "goodput": 11.715840936696404,
+      "goodput_ci95": 0.3274801328874352,
+      "avg_round_latency": 0.4643340630693514,
+      "avg_round_latency_ci95": 0.011799318512779438
+    },
+    {
+      "method": "dssd",
+      "network_latency_scale": 3.0,
+      "repeats": 5,
+      "goodput": 11.513376889378229,
+      "goodput_ci95": 0.31645997126835773,
+      "avg_round_latency": 0.47248699577853,
+      "avg_round_latency_ci95": 0.011772379767383911
+    },
+    {
+      "method": "dssd",
+      "network_latency_scale": 4.0,
+      "repeats": 5,
+      "goodput": 11.31780063133494,
+      "goodput_ci95": 0.3060616642201429,
+      "avg_round_latency": 0.48063992848770853,
+      "avg_round_latency_ci95": 0.011748680551639164
+    },
+    {
+      "method": "dssd",
+      "network_latency_scale": 6.0,
+      "repeats": 5,
+      "goodput": 10.945950205607563,
+      "goodput_ci95": 0.28696191782385433,
+      "avg_round_latency": 0.49694579390606586,
+      "avg_round_latency_ci95": 0.011711076689389378
+    },
+    {
+      "method": "dssd",
+      "network_latency_scale": 8.0,
+      "repeats": 5,
+      "goodput": 10.597784384784239,
+      "goodput_ci95": 0.26987678759043265,
+      "avg_round_latency": 0.5132516593244231,
+      "avg_round_latency_ci95": 0.011686632745444885
+    },
+    {
+      "method": "dssd",
+      "network_latency_scale": 10.0,
+      "repeats": 5,
+      "goodput": 10.271107864871238,
+      "goodput_ci95": 0.25454863243131115,
+      "avg_round_latency": 0.5295575247427803,
+      "avg_round_latency_ci95": 0.011675431375795036
+    },
+    {
+      "method": "dssd",
+      "network_latency_scale": 12.0,
+      "repeats": 5,
+      "goodput": 9.963988768771179,
+      "goodput_ci95": 0.24075807691305848,
+      "avg_round_latency": 0.5458633901611375,
+      "avg_round_latency_ci95": 0.011677510688359307
+    },
+    {
+      "method": "dssd",
+      "network_latency_scale": 16.0,
+      "repeats": 5,
+      "goodput": 9.401788634309906,
+      "goodput_ci95": 0.21706553894085237,
+      "avg_round_latency": 0.578475120997852,
+      "avg_round_latency_ci95": 0.011721437947367502
+    },
+    {
+      "method": "dssd",
+      "network_latency_scale": 20.0,
+      "repeats": 5,
+      "goodput": 8.899691932961549,
+      "goodput_ci95": 0.19759018578432308,
+      "avg_round_latency": 0.6110868518345665,
+      "avg_round_latency_ci95": 0.011817822978815866
+    },
+    {
+      "method": "statespec",
+      "network_latency_scale": 1.0,
+      "repeats": 5,
+      "goodput": 22.768516673964733,
+      "goodput_ci95": 0.23469809642841413,
+      "avg_round_latency": 0.33534345616159167,
+      "avg_round_latency_ci95": 0.0037296952677182923
+    },
+    {
+      "method": "statespec",
+      "network_latency_scale": 1.5,
+      "repeats": 5,
+      "goodput": 22.215433652877607,
+      "goodput_ci95": 0.22861214093977056,
+      "avg_round_latency": 0.34365527385407946,
+      "avg_round_latency_ci95": 0.003807080817827176
+    },
+    {
+      "method": "statespec",
+      "network_latency_scale": 2.0,
+      "repeats": 5,
+      "goodput": 21.639450286426236,
+      "goodput_ci95": 0.22028824750280135,
+      "avg_round_latency": 0.3529871856122358,
+      "avg_round_latency_ci95": 0.0039279219213256035
+    },
+    {
+      "method": "statespec",
+      "network_latency_scale": 3.0,
+      "repeats": 5,
+      "goodput": 20.575057688387137,
+      "goodput_ci95": 0.20120941461869632,
+      "avg_round_latency": 0.3711236813925657,
+      "avg_round_latency_ci95": 0.004003128851293118
+    },
+    {
+      "method": "statespec",
+      "network_latency_scale": 4.0,
+      "repeats": 5,
+      "goodput": 19.60649876939095,
+      "goodput_ci95": 0.19661951421872959,
+      "avg_round_latency": 0.38937849371691774,
+      "avg_round_latency_ci95": 0.004258737191944019
+    },
+    {
+      "method": "statespec",
+      "network_latency_scale": 6.0,
+      "repeats": 5,
+      "goodput": 17.853232051288085,
+      "goodput_ci95": 0.22332182437321835,
+      "avg_round_latency": 0.42755031802325066,
+      "avg_round_latency_ci95": 0.005641389865739228
+    },
+    {
+      "method": "statespec",
+      "network_latency_scale": 8.0,
+      "repeats": 5,
+      "goodput": 16.291718640571247,
+      "goodput_ci95": 0.2728639173591844,
+      "avg_round_latency": 0.46876387155768684,
+      "avg_round_latency_ci95": 0.007931730212334797
+    },
+    {
+      "method": "statespec",
+      "network_latency_scale": 10.0,
+      "repeats": 5,
+      "goodput": 14.917895760129898,
+      "goodput_ci95": 0.33198603133109583,
+      "avg_round_latency": 0.5119088142107728,
+      "avg_round_latency_ci95": 0.011267299186150732
+    },
+    {
+      "method": "statespec",
+      "network_latency_scale": 12.0,
+      "repeats": 5,
+      "goodput": 13.703362047501923,
+      "goodput_ci95": 0.3792069191922759,
+      "avg_round_latency": 0.5572627537617294,
+      "avg_round_latency_ci95": 0.015106821073561982
+    },
+    {
+      "method": "statespec",
+      "network_latency_scale": 16.0,
+      "repeats": 5,
+      "goodput": 11.753224646206705,
+      "goodput_ci95": 0.41430348858328725,
+      "avg_round_latency": 0.6503985560064536,
+      "avg_round_latency_ci95": 0.022355645635179906
+    },
+    {
+      "method": "statespec",
+      "network_latency_scale": 20.0,
+      "repeats": 5,
+      "goodput": 10.251375502828598,
+      "goodput_ci95": 0.4223269065073909,
+      "avg_round_latency": 0.7461448173301581,
+      "avg_round_latency_ci95": 0.029896456550843966
+    }
+  ]
+}

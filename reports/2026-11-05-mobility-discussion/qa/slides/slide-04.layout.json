@@ -1,0 +1,10 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/f91tbh","index":3,"layout":{"id":"ly/tk7y143u","name":"Blank"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/sbq58nu9","kind":"textbox","position":{"left":60,"top":34,"width":1150,"height":65},"text":"LeNet 两路径的尺寸与通信账目","style":{"fontSize":42,"typeface":"Noto Sans CJK SC","color":"#17364A","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/rah4fido","kind":"shape","position":{"left":60,"top":112,"width":1160,"height":2},"geometry":"rect","fillColor":"#C9D7DF","lineWidth":0},
+{"id":"sh/698n6dc3","kind":"textbox","position":{"left":60,"top":669,"width":1100,"height":25},"text":"依据：profiling/lenet.py；手算展开，不是性能实验","style":{"fontSize":16,"typeface":"Noto Sans CJK SC","color":"#607383","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/1gjmlcbq","kind":"textbox","position":{"left":1178,"top":669,"width":40,"height":25},"text":"04","style":{"fontSize":16,"typeface":"Noto Sans CJK SC","color":"#607383","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/gfa5c7u5","kind":"textbox","position":{"left":65,"top":142,"width":1150,"height":40},"text":"batch = 4，float32，s = 2，x = (本地0，ES0为1，ES1为1)","style":{"fontSize":27,"typeface":"Noto Sans CJK SC","color":"#167D8D","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"tb/et0vut0f","kind":"table","position":{"left":60,"top":207,"width":1160,"height":332},"text":"项目\t路径0\t路径1\nFusion 输出行\t[0, 2)\t[2, 5)\nCut 输入行\t[0, 8)\t[4, 14)\nCut 上传 / 梯度返回\t各 10,752 bytes\t各 13,440 bytes\nFusion 返回 / 梯度上传\t各 2,560 bytes\t各 3,840 bytes\nMiddle FP / BP\t768,000 / 1,536,000 FLOP\t1,152,000 / 2,304,000 FLOP","rows":6,"cols":3},
+{"id":"sh/edsnaxcf","kind":"textbox","position":{"left":65,"top":570,"width":1130,"height":76},"text":"输入重叠 4 行，Cut 上传增加 28.57%；四类消息合计 61,184 bytes\n中段参数梯度每份 9,664 bytes，共享通信另行计费","style":{"fontSize":27,"typeface":"Noto Sans CJK SC","color":"#25394A","alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

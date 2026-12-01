@@ -1,0 +1,30 @@
+% !TeX program = xelatex
+% !BIB program = biber
+% 硕士论文总入口；日常正文在content/thesis/graduate/chapters.tex中撰写。
+\documentclass[
+    degree = master,
+    academic = false,      % 开题报告确认：全日制专业学位硕士
+    blindreview = false,
+    colorcover = true,
+    listfigures = false,
+    bibstyle = 2025,       % 沿用上游默认值；提交前核对学校当年要求
+    bibindent = firstline,
+    fontset = local,
+]{nwputhesis}
+
+\usepackage{booktabs,tabularx,longtable,multirow}
+% algorithm 与 algpseudocode 已由模板加载。
+\usepackage{amsthm}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{definition}[theorem]{定义}
+\renewcommand{\proofname}{证明}
+\floatname{algorithm}{算法}
+\renewcommand{\algorithmicrequire}{\textbf{输入：}}
+\renewcommand{\algorithmicensure}{\textbf{输出：}}
+
+% 本文写作辅助命令。字体、页边距与文献样式由学校文档类统一管理。
+\newcommand{\draftnote}[1]{\par\noindent\textbf{写作提示：}#1\par}
+\input{content/thesis/graduate/thesis-body}

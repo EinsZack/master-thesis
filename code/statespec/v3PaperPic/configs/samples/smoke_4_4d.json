@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "total": 4,
+    "num_groups": 4,
+    "group_size": 1,
+    "source": "data/gsm8k/sample_100_4d.json",
+    "offset": 0,
+    "tag": "smoke"
+  },
+  "groups": [
+    [
+      {
+        "idx": 13,
+        "question": "Melanie is a door-to-door saleswoman. She sold a third of her vacuum cleaners at the green house, 2 more to the red house, and half of what was left at the orange house. If Melanie has 5 vacuum cleaners left, how many did she start with?",
+        "answer": "First multiply the five remaining vacuum cleaners by two to find out how many Melanie had before she visited the orange house: 5 * 2 = <<5*2=10>>10\nThen add two to figure out how many vacuum cleaners she had before visiting the red house: 10 + 2 = <<10+2=12>>12\nNow we know that 2/3 * x = 12, where x is the number of vacuum cleaners Melanie started with. We can find x by dividing each side of the equation by 2/3, which produces x = 18\n#### 18"
+      }
+    ],
+    [
+      {
+        "idx": 333,
+        "question": "Robert wants to buy a bookshelf and a sofa and has received two offers. Furniture United's offer includes a $1,350 advance payment and 6 monthly installments of $350 each. Cozy Homes' offer includes a $1,100 advance payment and 9 monthly installments of $250 each. What is the cost difference between the two offers?",
+        "answer": "Furniture United's offer is 1,350 + (6 *350) = $<<1350+(6*350)=3450>>3,450\nCozy Homes's offer is 1,100 + (9 * 250) = $<<1100+9*250=3350>>3,350\nThe difference is 3,450 – 3,350 = $<<3450-3350=100>>100\n#### 100"
+      }
+    ],
+    [
+      {
+        "idx": 569,
+        "question": "Liam and Mitchell own competing lemonade stands across the street from one another. When Liam bragged that he had made $63 one weekend, Mitchell laughed and told Liam he had sold 21 lemonades at $4 apiece the same weekend. How many more dollars did Mitchell make selling lemonade that weekend than Liam?",
+        "answer": "Mitchell made 21 * 4 = $<<21*4=84>>84 selling lemonade.\nThus, Mitchell made 84 - 63 = $<<84-63=21>>21 more selling lemonade that weekend than Liam.\n#### 21"
+      }
+    ],
+    [
+      {
+        "idx": 940,
+        "question": "For the children's day celebration, children are to perform mass drills in the presence of the President of the country. They stand 8 in a row and there are 7 rows each for 5 different Schools. How many children can there be in the drill?",
+        "answer": "Each school can have up to 8 students in 7 rows for a total of 8*7 = <<8*7=56>>56 students\nThere are 5 different schools that can bring a total of 5*56 = <<5*56=280>>280 students\n#### 280"
+      }
+    ]
+  ]
+}

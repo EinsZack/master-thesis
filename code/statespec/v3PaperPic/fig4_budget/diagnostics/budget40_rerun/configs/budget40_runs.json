@@ -1,0 +1,60 @@
+{
+  "experiment": "fig4_budget40_isolated_rerun",
+  "replacement_policy": "Use all three rerun seeds or none; never select individual runs based on outcomes.",
+  "budget": 40,
+  "repeat_seeds": [
+    42,
+    142,
+    242
+  ],
+  "runs": [
+    {
+      "run_id": "statespec_budget40_seed42",
+      "method": "statespec",
+      "paper_method": "StateSpec",
+      "method_id": "statespec_v3_budget",
+      "dataset": "gsm8k",
+      "sample_json": "v3PaperPic/configs/samples/sweep_16_4d.json",
+      "num_devices": 4,
+      "budget": 40,
+      "max_new_tokens": 64,
+      "seed": 42,
+      "allocate_mode": "reward",
+      "threshold": 0.3,
+      "tree_width_mode": "fitted",
+      "v3_online_update": true
+    },
+    {
+      "run_id": "statespec_budget40_seed142",
+      "method": "statespec",
+      "paper_method": "StateSpec",
+      "method_id": "statespec_v3_budget",
+      "dataset": "gsm8k",
+      "sample_json": "v3PaperPic/configs/samples/sweep_16_4d.json",
+      "num_devices": 4,
+      "budget": 40,
+      "max_new_tokens": 64,
+      "seed": 142,
+      "allocate_mode": "reward",
+      "threshold": 0.3,
+      "tree_width_mode": "fitted",
+      "v3_online_update": true
+    },
+    {
+      "run_id": "statespec_budget40_seed242",
+      "method": "statespec",
+      "paper_method": "StateSpec",
+      "method_id": "statespec_v3_budget",
+      "dataset": "gsm8k",
+      "sample_json": "v3PaperPic/configs/samples/sweep_16_4d.json",
+      "num_devices": 4,
+      "budget": 40,
+      "max_new_tokens": 64,
+      "seed": 242,
+      "allocate_mode": "reward",
+      "threshold": 0.3,
+      "tree_width_mode": "fitted",
+      "v3_online_update": true
+    }
+  ]
+}

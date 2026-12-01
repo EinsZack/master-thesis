@@ -1,0 +1,38 @@
+{
+  "experiment": "main_table_statespec_v3",
+  "model_pair_tag": "small",
+  "runs": [
+    {
+      "run_id": "statespec_v3_gsm8k_small_seed42",
+      "method": "statespec",
+      "paper_method": "StateSpec",
+      "method_id": "statespec_v3",
+      "dataset": "gsm8k",
+      "sample_json": "data/gsm8k/sample_100_4d.json",
+      "num_devices": 4,
+      "budget": 40,
+      "max_new_tokens": 128,
+      "seed": 42,
+      "allocate_mode": "reward",
+      "threshold": 0.3,
+      "tree_width_mode": "fitted",
+      "v3_online_update": true
+    },
+    {
+      "run_id": "statespec_v3_humaneval_small_seed42",
+      "method": "statespec",
+      "paper_method": "StateSpec",
+      "method_id": "statespec_v3",
+      "dataset": "humaneval",
+      "sample_json": "data/openai_humaneval/sample_164_4d.json",
+      "num_devices": 4,
+      "budget": 40,
+      "max_new_tokens": 128,
+      "seed": 42,
+      "allocate_mode": "reward",
+      "threshold": 0.3,
+      "tree_width_mode": "fitted",
+      "v3_online_update": true
+    }
+  ]
+}

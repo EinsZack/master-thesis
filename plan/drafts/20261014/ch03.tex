@@ -1,0 +1,540 @@
+\chapter{基于空间路径并行与梯度重构的协同训练方法}
+\label{chap:03-fedflas}
+
+\section{问题动机与系统架构}
+\subsection{从模型卸载到一次训练计算的并行组织}
+
+端侧模型训练受到处理能力、内存容量和通信条件的共同限制。联邦平均算法将模型更新留在终端，并通过参数聚合形成全局模型\cite{mcmahan2017}，但单个终端仍需执行完整的前向与反向传播。分割学习将模型沿层方向划分，终端完成前缀计算后将中间特征上传，边缘服务器执行后缀并返回梯度\cite{vepakomma2018}。分割联邦学习进一步将这一计算模式与多终端协同更新结合\cite{thapa2022}，降低终端承担的模型计算量。然而，将重计算从终端转移到一台服务器，并不自动利用边缘网络中的其他服务器。中间特征尚未生成时，服务器需要等待；服务器计算尚未结束时，终端也无法进入依赖其结果的后续阶段。因此，模型的层间依赖依然决定一次训练的关键路径。
+
+数据并行可以使不同终端同时处理各自样本，但主要增加系统吞吐量，不能直接缩短同一样本的模型计算链。若某个终端计算慢、数据多或链路差，同步训练仍可能由其决定整体完成时间。另一类方法利用本地辅助损失提前更新前缀模型，以减少等待。这类方式改变了梯度产生的目标，需要在执行效率与原始训练语义之间作出权衡。本章研究的出发点是：在保留给定训练规则的条件下，能否将一次训练中的重计算段划分为多个具有完整局部依赖的空间路径，使多台异构服务器共同承担该计算段？
+
+为此，本章提出空间路径并行训练框架FedFlas。该框架在切分层与融合层之间划分特征张量，依据卷积感受野保留路径输入的必要重叠，使每条路径能够独立执行前向计算；随后将融合层梯度分发到对应路径，完成并行反向传播，并重构共享参数梯度与切分层输入梯度。围绕这一机制，框架进一步通过服务器间梯度共享处理跨终端更新差异，通过路径数选择与逐路径卸载处理资源异构。本章按计算正确性、共享更新、执行时延和调度优化的顺序展开，避免将空间路径产生的并行收益与共享机制产生的收敛差异混为一谈。
+
+\subsection{三级架构与一个批次的执行流程}
+
+系统由终端层、边缘服务器层与联邦协调服务器组成。终端集合记为$\mathcal C$，服务器集合记为$\mathcal E$，其规模分别为$C$和$E$。终端$c$保存本地数据，执行切分层之前及融合层之后的模型计算。服务器执行分配到本节点的空间路径，同一服务器可以接收一个终端的多条路径，也可以接收多个终端的任务。联邦协调服务器分发初始参数，获取资源状态并给出路径划分及卸载决策，在本地训练阶段结束后执行模型聚合。数据样本保留在终端，节点间交换中间特征、梯度或参数；这些交换本身并不构成对特征泄露风险的独立隐私保证。
+
+对于一个终端的一个批次，执行过程包含以下依赖。首先，终端计算模型前缀，得到切分层张量。其次，依据路径输出区域反向确定各路径所需输入，保留本地路径并上传远端路径。第三，各执行节点计算中间模型段，终端接收全部输出并在融合层恢复完整张量，再计算模型后缀及损失。第四，终端完成后缀反向传播，将融合层输出梯度按输出区域切分并发送到原执行节点。第五，各路径返回参数梯度贡献与切分层输入梯度贡献，系统按既定规则重构梯度，完成前缀反向传播及参数更新。最后，终端在本地训练结束后将更新结果交由协调服务器聚合。
+
+该流程保留了前向、损失计算和反向传播之间的因果顺序，所释放的并行度位于切分层至融合层的空间计算内部。它并未消除所有串行依赖，也不允许缺少某条必需路径时提交不完整更新。空间路径之间的独立性来自感受野输入完整，而不只是来自执行节点不同。表\ref{tab:ch3-notations}列出了后文使用的主要符号。
+
+\begin{table}[htbp]
+\centering
+\caption{空间路径协同训练的主要符号}
+\label{tab:ch3-notations}
+\small
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+符号 & 含义 \\
+\midrule
+$\mathcal C,\mathcal E$ & 终端集合与边缘服务器集合 \\
+$s_c,\boldsymbol x_c$ & 终端$c$的路径数及各节点承担路径数向量 \\
+$x_{c,0},x_{c,e}$ & 本地保留路径数及分配给服务器$e$的路径数 \\
+$\mathcal O_p,\mathcal I_p$ & 路径$p$负责的输出索引及其完整输入感受野 \\
+$W,\delta_i$ & 共享卷积参数及完整损失对输出$i$的梯度 \\
+$g_{c,p},g_c,g_{\rm share}$ & 路径参数梯度、终端重构梯度及跨终端共享梯度 \\
+$f_i,d_v^{\rm f},d_v^{\rm b}$ & 节点处理能力及层$v$的前向、反向计算量 \\
+$R_{c,e},O_{v,s_c},G_v$ & 端边速率、路径输出数据量及所传梯度数据量 \\
+$N_c,t_c^{\rm batch},t_c^{\rm epoch}$ & 本地批次数、批次时延及本地epoch时延 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{前向空间划分、感受野与融合}
+\subsection{以输出归属确定路径输入}
+
+设切分层张量为$X$，融合层张量为$Y$，两层之间的计算映射为$F_W$。空间划分首先将$Y$的索引集合$\mathcal O$分配到$s_c$条路径，而不是直接将$X$无重叠地切成若干块。路径$p$的输出集合为$\mathcal O_p$，应满足
+\begin{equation}
+\mathcal O=\bigcup_{p=1}^{s_c}\mathcal O_p,\qquad
+\mathcal O_p\cap\mathcal O_q=\varnothing\quad(p\ne q).
+\label{eq:ch3-output-partition}
+\end{equation}
+随后从$\mathcal O_p$沿中间层的依赖关系向前追溯，获得该区域的完整输入感受野$\mathcal I_p$，并从$X$中抽取$X_p$。相邻路径的输出区域不重叠，但其输入区域可以重叠。这一重叠是计算边界输出所必需的上下文，不能因为追求更小的上传量而任意删除。
+
+以一维卷积链为例，令第$l$层的卷积核宽度与步长为$k_l$、$u_l$，初始跳距与感受野为$j_0=r_0=1$，则依赖范围递推为
+\begin{equation}
+j_l=j_{l-1}u_l,\qquad
+r_l=r_{l-1}+(k_l-1)j_{l-1}.
+\label{eq:ch3-receptive-field}
+\end{equation}
+二维卷积在高度、宽度两个方向分别应用上述关系；含空洞卷积时还需将卷积核跨度替换为包含空洞率的有效跨度。该表达说明，多层融合后的边界重叠由整个计算段决定，仅依据第一层卷积核宽度设置重叠可能不足。路径越细，边界总长度通常越大，重复输入和重复计算也越多。因此，更多路径带来更高的可分配并行度，同时增加冗余成本。
+
+路径内部的边界应沿用原张量的实际邻域。仅在原模型规定的全局边缘位置使用填充；若把每条路径的内部边界当成原图像边界并补零，则对应输出一般不再等于未划分模型。例如，某个卷积输出同时依赖划分线两侧的输入，删除一侧或替换为零会改变该输出，误差随后传入损失与反向梯度。因而，完整感受野是前向等价的结构条件，输出划分只是任务归属条件，二者不能相互替代。
+
+\subsection{多层路径执行与融合语义}
+
+每条路径使用相同版本的中间段参数，计算其负责的有效输出：
+\begin{equation}
+Y_p=F_{W,p}(X_p),\qquad
+Y=\operatorname{Fuse}(Y_1,\ldots,Y_{s_c}).
+\label{eq:ch3-forward-fuse}
+\end{equation}
+这里的融合是按全局索引写回对应输出位置，而不是对重复区域取平均。完整感受野可能使路径内部产生超出归属区域的中间激活，但最终只保留$\mathcal O_p$中的输出。否则，重复输出会导致损失中的某些贡献被重复计算。图\ref{fig:ch3-path-gradient}展示了原研究中前向路径与反向梯度的对应关系；图中路径计算形成完整输出，而反向阶段需要处理多个路径对同一参数的贡献。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[page=3,trim=45bp 572bp 308bp 50bp,clip,width=0.82\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}
+\caption{空间路径前向计算与反向梯度重构示意}
+\label{fig:ch3-path-gradient}
+\end{figure}
+
+对于逐点激活函数，输出位置之间没有额外依赖，可直接沿路径执行。池化运算需要保留完整池化窗口，并在反向传播中使用与未划分计算一致的位置选择。若模型段存在依赖整个空间张量的运算，空间路径就不能仅凭局部感受野保证独立性。例如，训练态批归一化的统计量可能涉及被划分的多个位置；使用不同局部统计量会改变前向映射。此时应将该运算置于路径段之外，或者额外恢复与完整计算一致的统计。含随机操作时，比较梯度等价还需要一致的随机实现，例如对应位置使用相同的随机掩码。这些要求给出了本章机制的适用范围，不意味着任意模型层组合都可直接无损划分。
+
+\section{反向传播重构及其等价条件}
+\subsection{参数梯度的路径求和}
+
+仅有前向输出相等还不足以支持训练。中间段多个节点使用相同的卷积参数，参数更新需要完整损失对这些参数的梯度，而每条路径只计算对应输出区域的贡献。设完整损失为$L$，卷积输出$i$对应的反向信号为$\delta_i=\partial L/\partial y_i$。将卷积参数展平为$\boldsymbol w$，参数$w_k$作用于输出$i$的输入位置集合记为$\mathcal R_{i,k}$。单路径参数梯度可表示为
+\begin{equation}
+\frac{\partial L}{\partial w_k}
+=\sum_{i\in\mathcal O}\sum_{j\in\mathcal R_{i,k}}x_j\delta_i.
+\label{eq:ch3-single-grad}
+\end{equation}
+当采用空间路径划分时，路径$p$仅计算$\mathcal O_p$的贡献：
+\begin{equation}
+g_{p,k}=
+\sum_{i\in\mathcal O_p}
+\sum_{j\in\mathcal R_{p,i,k}}
+x_j^{(p)}\delta_i.
+\label{eq:ch3-path-grad}
+\end{equation}
+上述表达也可扩展到输入、输出通道及批次维度，求和中应包含这些维度上的全部对应项。路径划分没有将卷积核分解成不同参数子集，各路径对同一参数张量产生部分梯度。
+
+\noindent\textbf{命题：空间路径参数梯度重构等价。}
+若各路径在本批次使用同一参数版本，输出索引满足式\eqref{eq:ch3-output-partition}，每个归属输出拥有完整且数值一致的输入感受野，并从同一个完整损失获得一致的输出梯度，则有
+\begin{equation}
+\nabla_W L=\sum_{p=1}^{s_c}g_p.
+\label{eq:ch3-grad-equivalence}
+\end{equation}
+
+\noindent\textbf{证明。}
+由完整感受野条件，对于任意$i\in\mathcal O_p$，
+$\mathcal R_{p,i,k}=\mathcal R_{i,k}$，且相应的输入数值满足$x_j^{(p)}=x_j$。由输出索引不重叠且覆盖完整，每个$i\in\mathcal O$在路径求和中恰好出现一次。因此
+\begin{equation}
+\begin{aligned}
+\sum_{p=1}^{s_c}g_{p,k}
+&=\sum_{p=1}^{s_c}
+  \sum_{i\in\mathcal O_p}
+  \sum_{j\in\mathcal R_{i,k}}x_j\delta_i\\
+&=\sum_{i\in\mathcal O}
+  \sum_{j\in\mathcal R_{i,k}}x_j\delta_i
+=\frac{\partial L}{\partial w_k}.
+\end{aligned}
+\label{eq:ch3-grad-proof}
+\end{equation}
+该等式对每个参数分量成立，因而对完整卷积参数张量成立。偏置参数的梯度同样由对应输出梯度求和获得。证毕。
+
+这一证明依赖链式法则与求和的可分解性，不要求损失能够写成各空间区域独立损失之和。即使融合之后存在全连接层，损失对每个融合输出的导数仍可由完整后缀计算获得，并分发给负责该输出的路径。关键是先在完整融合张量上完成后缀与损失计算，再分发其梯度；不能让各路径独立构造不同的局部损失后，直接将其梯度作为完整损失的梯度。
+
+\subsection{重叠输入梯度的累加}
+
+参数梯度之外，还需恢复切分层输入梯度，才能继续计算终端前缀。设$A_p$为从完整切分层张量中抽取路径输入的线性索引算子，即$X_p=A_pX$，路径得到的输入梯度为$h_p=\partial L/\partial X_p$。由于输入区域可能重叠，完整输入梯度为
+\begin{equation}
+\frac{\partial L}{\partial X}
+=\sum_{p=1}^{s_c}A_p^{\mathsf T}h_p.
+\label{eq:ch3-input-scatter}
+\end{equation}
+其中$A_p^{\mathsf T}$将局部梯度写回全局位置；多个路径涉及同一输入位置时，应执行累加。若采用覆盖写入，则后到达路径会抹去先到达路径的贡献；若取平均，则会引入与实际链式法则不同的系数。输入重叠本身不会造成参数梯度重复，因为参数梯度按互不重叠的输出贡献组织；输入梯度则必须汇集所有依赖该输入的输出贡献。这一区别解释了前向融合与反向重构不能使用完全相同的张量拼接操作。
+
+对于多层路径段，可从融合层开始逐层应用相同论证。每层只反传最终归属输出诱导的梯度，并保留对应的中间激活，反向计算穿过路径内部完整依赖后，在切分层按式\eqref{eq:ch3-input-scatter}汇总。各路径计算参数梯度时必须基于前向所使用的参数版本，不能在其他路径返回前先独立更新参数。否则后续路径的前向与反向可能对应不同参数，求和不再重构同一计算图的梯度。
+
+\subsection{等价保证与数值实现的边界}
+
+在固定参与样本、参数、损失与更新规则的前提下，式\eqref{eq:ch3-grad-equivalence}保证路径并行执行提供与单路径相同的数学梯度。随后若采用相同学习率与优化器状态，可形成相同的数学参数更新。有限精度计算中，不同归约顺序可能产生舍入差异，因此实现验证应比较张量误差及更新误差，而不能要求所有浮点位完全一致。若使用动量或自适应优化器，也应在重构后的完整梯度上执行与基准一致的状态更新，不能先按路径分别更新再平均参数。
+
+上述条件说明，正确性是一组可检查的实现约束：输出归属、感受野、参数版本、后缀损失、重叠归约与优化器更新缺一不可。原稿给出了参数梯度的重构证明，但其最终准确率相近只是训练行为的辅助证据，不能代替逐张量数值核验。本章后续实验据原研究报告分析整体训练与部署表现，不将未提供的逐层误差日志写为已完成测试。
+
+\section{路径聚合与跨终端梯度共享}
+\subsection{同一终端内部的完整重构}
+
+路径并行使某台服务器可能只接收到终端$c$的部分空间计算。设$g_{c,p}$为终端$c$的路径$p$对中间段共享参数的梯度贡献，则完整终端梯度为
+\begin{equation}
+g_c=\sum_{p=1}^{s_c}g_{c,p}.
+\label{eq:ch3-client-reconstruction}
+\end{equation}
+该求和是恢复同一终端、同一批次训练计算的必要步骤。一个服务器可以先对本地负责的路径累加，再通过服务器间归约获取其余贡献。若本地终端也承担部分路径，该部分贡献同样需要进入完整重构，不能仅汇总远端服务器。梯度缓冲还需区分终端标识、批次标识及参数版本，以防止将不属于同一训练计算的贡献混合。
+
+该层次的聚合没有引入新的训练目标，它只是将分散执行的计算结果恢复到原计算图。由于所有路径共享参数，其参数梯度通常与完整参数张量具有相同形状；细分路径不必然降低梯度通信量。因此，路径划分对激活传输与梯度传输的影响应分别计量，不能认为每条路径计算减少一半时，全部交换量也会减少一半。
+
+\subsection{不同终端之间的共享更新}
+
+非独立同分布数据使不同终端的梯度具有差异。仅使用单个终端方向更新服务器参数，可能使服务器模型偏向该终端局部分布。FedFlas在恢复完整终端梯度之后，进一步进行跨终端加权聚合：
+\begin{equation}
+g_{\rm share}=\sum_{c\in\mathcal C}\omega_cg_c,\qquad
+\omega_c=\frac{N_c}{\sum_{k\in\mathcal C}N_k}.
+\label{eq:ch3-global-sharing}
+\end{equation}
+原研究采用本地批次数比例作为权重；当批次大小一致且末批次处理方式一致时，这一比例对应样本量比例。若各终端批次大小不同，则应按实际样本量确定权重，不能直接沿用批次数。服务器在本轮完整共享梯度上执行
+\begin{equation}
+\theta_{\rm ES}^{+}=\theta_{\rm ES}-\eta g_{\rm share}.
+\label{eq:ch3-server-update}
+\end{equation}
+服务器之间通过高速有线网络交换并归约梯度，以保持服务器侧参数一致。
+
+这里的共享梯度是当前参与终端与当前批次信息的加权统计，而不是已知的全部训练数据精确梯度。若不同终端的前缀参数、批次采样或时间进度不同，还需明确共享批次如何对齐。因此，该机制可以增加服务器对多个数据分布的共同观察，但仅凭式\eqref{eq:ch3-global-sharing}不能推出任意非独立同分布情形下的收敛速率保证。原实验中最终损失与准确率的改善属于既定配置下的经验结果。
+
+\subsection{两个聚合层次的作用区别}
+
+路径求和与跨终端共享分别回答两个问题：前者回答分布执行后是否形成了完整梯度，后者回答服务器更新应使用哪些终端的梯度。第一步恢复原梯度，第二步选择更新规则。移除跨终端共享后，路径重构仍必须保留，否则该变体不再是正确的空间并行训练。相应地，实验中的FedFlasNS指保留路径重构、移除跨终端共享的变体。
+
+这一划分也约束了时延目标的解释。仅改变路径执行位置而保持训练规则时，可以在给定批次数下优化每轮完成时间；加入共享之后，损失轨迹与所需训练轮数可能改变。因而，总训练时间应写为各实际训练轮次时延之和，而不能同时宣称共享改善收敛、又根据路径等价假定所有方法的收敛轮数严格相同。本章分别考察单轮执行时延与累计时间上的损失曲线，使两类收益具有各自的证据口径。
+
+\section{计算、通信与同步时延模型}
+\subsection{本地与路径计算时间}
+
+令$\mathcal V_c^{\rm pre}$、$\mathcal V_c^{\rm post}$分别为终端$c$执行的前缀与后缀层集合，$d_v^{\rm f}$、$d_v^{\rm b}$表示前向及反向计算量，$f_i$表示节点$i$的有效处理能力，则
+\begin{equation}
+t_c^{\rm f,pre}=\sum_{v\in\mathcal V_c^{\rm pre}}\frac{d_v^{\rm f}}{f_c},
+\qquad
+t_c^{\rm b,pre}=\sum_{v\in\mathcal V_c^{\rm pre}}\frac{d_v^{\rm b}}{f_c},
+\label{eq:ch3-pre-time}
+\end{equation}
+后缀时间$t_c^{\rm f,post}$、$t_c^{\rm b,post}$同理定义。路径$p$在节点$i$上的计算时间为
+\begin{equation}
+t_{p,i}^{\rm f}=\sum_{v\in\mathcal V_p}\frac{d_{v,p}^{\rm f}}{f_i},
+\qquad
+t_{p,i}^{\rm b}=\sum_{v\in\mathcal V_p}\frac{d_{v,p}^{\rm b}}{f_i}.
+\label{eq:ch3-path-time}
+\end{equation}
+路径计算量应由实际路径张量形状确定，包含边界重叠引入的重复工作，而不是直接将完整层计算量除以路径数。原研究将同一节点上多路径的工作量累加，以反映共享有限处理能力。同一节点具有多个路径不等价于多个路径各自独占该节点全部算力。
+
+\subsection{前向与反向通信}
+
+一个远端路径涉及四段端边通信：上传切分层输入、返回融合层输出、上传融合层梯度，以及返回反向梯度。令$O_{v_{\rm cut},s_c}$与$O_{v_{\rm fuse},s_c}$为对应路径数据量，$R_{c,e}$为端边速率，则前向通信为
+\begin{equation}
+t_{c\to e}^{\rm f,pre}=\frac{O_{v_{\rm cut},s_c}}{R_{c,e}},
+\qquad
+t_{e\to c}^{\rm f,post}=\frac{O_{v_{\rm fuse},s_c}}{R_{c,e}}.
+\label{eq:ch3-forward-comm}
+\end{equation}
+反向通信沿相反的依赖顺序：
+\begin{equation}
+t_{c\to e}^{\rm b,post}=\frac{G_{v_{\rm fuse}}}{R_{c,e}},
+\qquad
+t_{e\to c}^{\rm b,pre}=
+\frac{\sum_{v\in\mathcal V_p}G_v}{R_{c,e}}.
+\label{eq:ch3-backward-comm}
+\end{equation}
+式\eqref{eq:ch3-backward-comm}沿用原研究所传路径梯度的建模口径；具体部署中，切分层输入梯度、模型参数梯度及其归约结果的传递位置，应按实际更新规则分别记录。原模型使用信道速率表达
+\begin{equation}
+R_{c,e}=B_{c,e}\log_2\left(1+\frac{Q_{c,e}H_{c,e}}{\sigma^2}\right),
+\label{eq:ch3-shannon}
+\end{equation}
+其中$B_{c,e}$为带宽，$Q_{c,e}$为发送功率，$H_{c,e}$为信道增益，$\sigma^2$为噪声功率。对单次评价，速率按给定状态固定。该表达将链路条件转化为传输成本，但未单独表达移动切换、传输中断及多终端无线竞争的完整事件过程。
+
+\subsection{同步屏障与优化变量}
+
+路径数为$s_c$，分配向量为$\boldsymbol x_c=(x_{c,0},x_{c,1},\ldots,x_{c,E})$，其分量为非负整数且总和为$s_c$。采用同一终端各路径计算量近似相同、节点内路径工作累加的原模型，可写为
+\begin{equation}
+\begin{aligned}
+t_c^{\rm FP}={}&t_c^{\rm f,pre}+t_c^{\rm f,post}\\
+&+\max\left\{
+x_{c,0}t_{p,c}^{\rm f},
+\max_{e\in\mathcal E}x_{c,e}
+\left(t_{c\to e}^{\rm f,pre}+t_{p,e}^{\rm f}
++t_{e\to c}^{\rm f,post}\right)\right\},
+\end{aligned}
+\label{eq:ch3-fp-time}
+\end{equation}
+\begin{equation}
+\begin{aligned}
+t_c^{\rm BP}={}&t_c^{\rm b,post}+t_c^{\rm b,pre}\\
+&+\max\left\{
+x_{c,0}t_{p,c}^{\rm b},
+\max_{e\in\mathcal E}x_{c,e}
+\left(t_{c\to e}^{\rm b,post}+t_{p,e}^{\rm b}
++t_{e\to c}^{\rm b,pre}\right)\right\}.
+\end{aligned}
+\label{eq:ch3-bp-time}
+\end{equation}
+两个最大值分别对应前向融合屏障与反向完整归约屏障。即使多数路径已经完成，只要关键路径仍未返回，其余模型段就不能越过相应依赖。对路径大小明显不等或多个终端竞争同一服务器的情况，需要将路径级负载及排队状态纳入评价，不能只依据路径数量推断完成时间。
+
+原研究以$t_c^{\rm batch}=t_c^{\rm FP}+t_c^{\rm BP}$及$t_c^{\rm epoch}=N_ct_c^{\rm batch}$近似批次与epoch执行时间，并将同步epoch的目标写为
+\begin{equation}
+\begin{aligned}
+\min_{\boldsymbol s,\boldsymbol X}\quad&
+\max_{c\in\mathcal C}t_c^{\rm epoch},\\
+\text{s.t.}\quad&
+1\le s_c\le S_c^{\max},\quad s_c\in\mathbb Z,\\
+&\sum_{i=0}^{E}x_{c,i}=s_c,\quad x_{c,i}\in\mathbb Z_{\ge0}.
+\end{aligned}
+\label{eq:ch3-joint-problem}
+\end{equation}
+服务器间共享、归约和参数更新同样会占用真实时间。原模型依赖较快的服务器间链路，未在上述基本式中单独展开所有共享代价。部署测量应以完整墙钟时间为准；若某些通信与计算重叠，还需按实际依赖判断重叠部分，不能简单重复相加。
+
+对于固定$s_c$，仅按节点承担数量计数，合法整数分配向量就有$\binom{s_c+E}{E}$个；若每条路径具有不同工作量，还需要保留具体路径到节点的映射。路径数改变任务集合，卸载改变通信与节点负载，二者相互耦合。该组合结构使直接遍历不适于频繁调度，也说明采用近似搜索的必要性。本章据此设计分阶段方法，不将启发式得到的结果称为原联合问题的已证明全局最优解。
+
+\section{路径划分与卸载的分阶段调度}
+\subsection{灰狼搜索选择路径数}
+
+灰狼优化使用三个较优候选引导种群更新\cite{mirjalili2014}。FedFlas将其用于评估不同路径数下的可行卸载配置，先缩减后续任务集合的结构选择。对于终端$c$，枚举合法$s_c$；给定$s_c$后，初始化若干满足路径总数约束的分配向量，通过当前时延模型评价候选，迭代保留较优方案。最后比较不同路径数得到的时延估计，确定该终端的路径数。
+
+这一阶段的含义是用有限搜索获得划分粒度的代理评价。路径少时，并行资源未充分使用；路径多时，输入重叠、任务传递和同步管理可能增加。不存在“路径越多越优”的一般规律。灰狼搜索以当前有效算力、通信状态和路径代价共同确定这一折中，随后由逐路径卸载重新处理多终端之间的负载关系。
+
+令三个领导候选为$\boldsymbol z_\alpha,\boldsymbol z_\beta,\boldsymbol z_\delta$，当前候选为$\boldsymbol z$，灰狼更新的连续位置形式可概括为
+\begin{equation}
+\boldsymbol D_h=
+\left|\boldsymbol C_h\odot\boldsymbol z_h-\boldsymbol z\right|,
+\qquad
+\widetilde{\boldsymbol z}
+=\frac{1}{3}\sum_{h\in\{\alpha,\beta,\delta\}}
+\left(\boldsymbol z_h-\boldsymbol A_h\odot\boldsymbol D_h\right),
+\label{eq:ch3-gwo-update}
+\end{equation}
+其中$\odot$表示逐分量乘法，$\boldsymbol A_h$、$\boldsymbol C_h$为搜索系数。连续候选必须投影回非负整数且和为$s_c$的可行集合。可行化步骤是算法的一部分；仅对每个分量四舍五入可能改变总路径数，需要再按残差补足或削减。不同可行化规则影响搜索行为，因此实现与复现时应保存具体规则。
+
+\begin{algorithm}[htbp]
+\caption{固定路径数下的搜索与划分选择}
+\label{alg:ch3-gwo}
+\begin{algorithmic}[1]
+\Require 节点状态、最大路径数$S_c^{\max}$、种群规模$W$、迭代数$\tau$
+\Ensure 各终端的路径数$\boldsymbol s$
+\For{每个终端$c\in\mathcal C$}
+  \State $L_c^{\min}\gets+\infty$
+  \For{$s=1,\ldots,S_c^{\max}$}
+    \State 初始化满足$\sum_i x_{c,i}=s$的$W$个候选
+    \For{$t=1,\ldots,\tau$}
+      \State 评价候选时延并选出$\alpha,\beta,\delta$领导者
+      \State 根据式\eqref{eq:ch3-gwo-update}更新候选位置
+      \State 将各候选投影至非负整数可行集合
+    \EndFor
+    \State 保存最优候选的时延估计$\widehat L_c(s)$
+    \If{$\widehat L_c(s)<L_c^{\min}$}
+      \State $s_c\gets s$；$L_c^{\min}\gets\widehat L_c(s)$
+    \EndIf
+  \EndFor
+\EndFor
+\State \Return $\boldsymbol s$
+\end{algorithmic}
+\end{algorithm}
+
+第一阶段逐终端选取路径数，并未同时穷尽所有终端争用资源时的联合划分。因此，第二阶段调度可以改善给定路径集合的资源分配，却不保证回到其他路径数就一定更差。分阶段方法换取决策空间简化，相应代价是可能失去联合搜索中的某些配置，需要通过实验评价其实际质量。
+
+\subsection{PPO顺序卸载与负载反馈}
+
+固定路径数之后，将$\sum_cs_c$条路径组成任务队列，按计算需求优先处理较重任务。每次只决定一条路径的执行节点，动作集合为本地节点与$E$个服务器，大小为$E+1$。与一次输出整个卸载矩阵相比，动作维度不随路径总数增长。状态包含当前路径的计算量、通信量以及各节点已分配负载，记为
+\begin{equation}
+S_p=[\boldsymbol v_p^{\rm task},\boldsymbol v_{p-1}^{\rm load}],
+\qquad a_p\in\{0,1,\ldots,E\}.
+\label{eq:ch3-mdp}
+\end{equation}
+PPO策略根据该状态选择节点，任务分配后更新负载，再构造下一条路径的状态。实时负载反馈使后续分配能够观察先前决策的影响，减少仅依赖静态计算能力排序而忽略积累工作量的问题。
+
+原研究使用时延变化与当前最大完成时间的组合奖励：
+\begin{equation}
+r_p=\lambda\left(T^{(p-1)}-T^{(p)}\right)
+-(1-\lambda)T^{(p)},\qquad 0\le\lambda\le1,
+\label{eq:ch3-reward}
+\end{equation}
+其中$T^{(p)}$为第$p$次分配后的epoch时延估计。增量项为逐路径决策提供反馈，第二项持续惩罚较大的时延水平。采用该奖励时应明确未分配路径的处理：若部分配置仅统计已分配任务，加入任务会自然增加完成时间；若按完整默认配置逐项替换，则时延差表达相对默认配置的改进。两种状态转移的奖励含义不同，不能脱离具体环境定义将第一项始终解释为正的“收益”。
+
+PPO采用限制策略变化的代理目标\cite{schulman2017}。令$\rho_t(\vartheta)=\pi_\vartheta(a_t\mid S_t)/\pi_{\vartheta_{\rm old}}(a_t\mid S_t)$，优势估计为$\widehat A_t$，其典型剪切目标为
+\begin{equation}
+L^{\rm clip}(\vartheta)=
+\mathbb E_t\left[
+\min\left\{
+\rho_t(\vartheta)\widehat A_t,\,
+\operatorname{clip}(\rho_t(\vartheta),1-\epsilon,1+\epsilon)
+\widehat A_t
+\right\}\right].
+\label{eq:ch3-ppo}
+\end{equation}
+该目标通过限制新旧策略概率比降低大幅更新风险，并不提供本章组合问题的全局最优保证。一次策略训练回合生成完整卸载方案，按时延模型评价后保留较优方案；训练后的策略可用于逐路径动作选择。
+
+\begin{algorithm}[htbp]
+\caption{固定路径集合下的PPO逐路径卸载}
+\label{alg:ch3-ppo}
+\begin{algorithmic}[1]
+\Require 路径数$\boldsymbol s$、任务与节点状态、策略$\pi_\vartheta$
+\Ensure 卸载映射$\boldsymbol X^\ast$
+\State 构造路径队列$\mathcal Q$，优先安排计算量较大的路径
+\State 初始化最优时延$T^{\min}\gets+\infty$
+\For{每个策略训练回合}
+  \State 重置节点负载与轨迹缓冲
+  \For{每条路径$p\in\mathcal Q$}
+    \State 观察$S_p$并选择$a_p\sim\pi_\vartheta(\cdot\mid S_p)$
+    \State 将路径分配至$a_p$并更新负载
+    \State 按式\eqref{eq:ch3-reward}计算奖励并保存转移
+  \EndFor
+  \State 利用轨迹更新PPO策略
+  \State 生成完整分配$\boldsymbol X$并评价其时延$T$
+  \If{$T<T^{\min}$}
+    \State $T^{\min}\gets T$；$\boldsymbol X^\ast\gets\boldsymbol X$
+  \EndIf
+\EndFor
+\State \Return $\boldsymbol X^\ast$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{调度成本与工程含义}
+
+设第一阶段的最大路径数为$S^{\max}$，每次时延评价成本为$C_{\rm eval}$，灰狼搜索的评价量约为$O(CS^{\max}W\tau)$。第二阶段生成一次配置需要$O(\sum_cs_c)$次策略动作选择，但每次选择还包含状态构造与网络推断成本。该线性次数不意味着完整调度时延与路径数量无关，更不包括策略训练成本。部署报告应分别说明离线训练、结构搜索、在线推断及状态采集的计时范围。
+
+GWPPO的优势在于结构选择与负载分配各自有清晰输入，且逐路径动作能够复用固定维度策略。其适应能力仍取决于训练状态覆盖、可观测资源状态以及调度周期。网络状态变化超出训练范围时，仅拥有在线状态输入并不能保证策略自动保持最优。下一章进一步把调度自身耗时纳入有限服务窗口，分析一个执行策略在理论上更优时是否仍有实际使用价值。
+
+\section{实验设置与结果分析}
+\subsection{评价设计与证据范围}
+
+本节根据FedFlas原研究报告整理实验结果，包括计算与通信时延模型下的系统评价、训练损失和测试准确率比较，以及真实设备部署。该报告的数据集配置与场景参数见表\ref{tab:ch3-settings}。图像统一调整到$60\times60$，采用参数为$0.5$的Dirichlet划分构造非独立同分布终端数据。场景1包含3个终端与5个服务器，体现服务器资源相对充裕的情况；场景2包含10个终端与5个服务器，增加资源竞争和调度压力。两场景的终端数量不同，不能仅凭跨场景单轮时间比较推断系统规模扩大后的同负载加速比例。
+
+\begin{table}[htbp]
+\centering
+\caption{原研究的主要实验配置}
+\label{tab:ch3-settings}
+\small
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+配置项 & 配置值 \\
+\midrule
+数据集 & MNIST、FashionMNIST、CIFAR10、CIFAR100 \\
+图像输入尺寸 & $60\times60$ \\
+数据划分 & Dirichlet分布，$\alpha=0.5$ \\
+场景1 / 场景2 & 3 ED、5 ES / 10 ED、5 ES \\
+终端处理能力 & 31--45 GFLOPS \\
+服务器处理能力 & 400--800 GFLOPS \\
+端边传输带宽 & 10--60 MB/s \\
+服务器间链路 & 1 Gbps \\
+GWPPO学习率 & 0.001 \\
+实机设备 & 3台Raspberry Pi 5、2台Jetson Nano与1台PC \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+框架对照包括FedAvg、传统SFL、MergeSFL及GAS。FedAvg在终端执行完整模型；SFL使用单路径模型分割；MergeSFL通过特征合并与批次调节组织协同计算；GAS利用生成激活处理更新偏差。FedFlasNS保留空间路径与正确重构，移除跨终端梯度共享，用于区分并行执行和共享更新。调度对照包括随机划分加均匀卸载、随机划分加贪心卸载、DQN及SAC。框架对照与调度对照回答不同问题，不应将某种调度方法的epoch时延直接当作另一框架训练曲线中的同条件结果。
+
+本章使用原报告已经给出的数值和曲线，不把二次整理称为新实验。原稿尚未完整公开本节全部模型结构、批次大小、随机种子、重复运行及误差区间，因此目前能够解释已报告配置下的趋势与数值差异，尚不能从单条曲线推断统计显著性或所有模型上的普遍收益。
+
+\subsection{单轮时延与并行收益}
+
+图\ref{fig:ch3-epoch}按计算与传输分解展示四数据集的平均epoch时延。FedFlas通过多个服务器分担重计算段，降低关键节点承担的计算量；额外路径传输带来一定通信成本，但在给定资源配置下，计算减少占据主导。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[page=9,trim=45bp 618bp 434bp 50bp,clip,width=0.48\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}\hfill
+\includegraphics[page=9,trim=178bp 618bp 302bp 50bp,clip,width=0.48\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}
+\par\smallskip
+\includegraphics[page=9,trim=307bp 618bp 181bp 50bp,clip,width=0.48\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}\hfill
+\includegraphics[page=9,trim=431bp 618bp 39bp 50bp,clip,width=0.48\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}
+\caption{四个图像数据集上的平均epoch时延及计算、通信构成}
+\label{fig:ch3-epoch}
+\end{figure}
+
+表\ref{tab:ch3-cifar100-latency}列出原文明确报告的CIFAR100结果。场景1中，FedFlas为161.36秒，FedAvg为2592.26秒，SFL为1193.61秒。据这些数值计算，相对FedAvg和SFL的时延加速分别为16.07倍和7.40倍，时延减少约93.78\%和86.48\%。场景2中，FedFlas为176.87秒，相对FedAvg的799.69秒和SFL的354.66秒，分别为4.52倍和2.01倍加速。这些比值来自同表原数值的算术换算，并非额外测量。
+
+\begin{table}[htbp]
+\centering
+\caption{CIFAR100平均epoch时延及由原数值计算的加速比}
+\label{tab:ch3-cifar100-latency}
+\small
+\begin{tabular}{lrr}
+\toprule
+方法或指标 & 场景1 & 场景2 \\
+\midrule
+FedAvg时延 / s & 2592.26 & 799.69 \\
+SFL时延 / s & 1193.61 & 354.66 \\
+FedFlas时延 / s & 161.36 & 176.87 \\
+相对FedAvg加速比 & 16.07 & 4.52 \\
+相对SFL加速比 & 7.40 & 2.01 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+场景1服务器相对充裕，一次训练可以同时利用更多可用算力，因而空间路径收益较大。场景2多个终端竞争相同数量服务器，任务负载与等待限制了有效并行能力，观察到的加速比缩小。这并不否定路径机制，而是说明机制收益取决于可用资源与并发工作量之间的关系。另一方面，若带宽进一步下降，重叠输入上传和梯度返回可能主导时延，继续增加路径并不一定有利。时延优化需要同时考虑计算与通信，不能用服务器数或路径数单独判断收益。
+
+\subsection{累计时间上的收敛与共享消融}
+
+图\ref{fig:ch3-convergence}展示场景2中损失随累计训练时间的变化。曲线终止条件为各方法自身损失趋于稳定，而不是所有方法达到同一损失或同一准确率。因此，这组结果可以比较给定终止口径下的时间及最终损失，但不能直接作为统一精度目标的时间比较。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[page=10,trim=45bp 602bp 434bp 50bp,clip,width=0.48\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}\hfill
+\includegraphics[page=10,trim=178bp 602bp 306bp 50bp,clip,width=0.48\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}
+\par\smallskip
+\includegraphics[page=10,trim=306bp 602bp 177bp 50bp,clip,width=0.48\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}\hfill
+\includegraphics[page=10,trim=435bp 602bp 39bp 50bp,clip,width=0.48\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}
+\caption{场景2中各方法损失随累计时间的变化；各曲线按自身稳定损失终止}
+\label{fig:ch3-convergence}
+\end{figure}
+
+不含跨终端共享的FedFlasNS仍表现出时间缩短。原文报告，MNIST上的稳定时间为231.64秒，对照FedAvg为691.30秒、SFL为710.85秒；FashionMNIST对应为264.69秒、873.63秒和756.72秒。CIFAR10对应为2310.30秒、11060.65秒和5954.26秒；CIFAR100对应为7605.51秒、35986.26秒和15959.54秒。这说明仅利用路径并行也可减少累积执行开销。其最终准确率与未使用共享的基线总体接近，但该接近不能单独证明每次参数更新都相等。
+
+完整FedFlas还改善了原配置下的稳定损失。FashionMNIST上，原文报告FedFlas最终损失为0.108，MergeSFL为0.1389，GAS为0.1875；CIFAR100上分别为0.4523、1.2528和1.0896。该现象与共享不同终端梯度、减少局部更新偏向的设计相吻合。由于共享改变服务器更新规则，不应将更低损失全部归因于空间划分，也不应根据梯度重构命题推断完整FedFlas与SFL必然拥有相同训练轮数。
+
+\subsection{最终测试准确率}
+
+表\ref{tab:ch3-accuracy}完整整理原文表III，所有数值以百分数表示。FedFlas在八个数据集--场景组合中均具有最高报告准确率。场景2中，CIFAR10为73.55\%，FedAvg为67.99\%，SFL为67.51\%；CIFAR100为55.14\%，对应对照为44.21\%和44.19\%。较难数据与更强资源竞争下，共享规则具有较明显的经验差异，但目前材料不足以把差异确定为某一单独因素的统计因果效应。
+
+\begin{table}[htbp]
+\centering
+\caption{四数据集、两场景的最终测试准确率（\%）}
+\label{tab:ch3-accuracy}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{MNIST} & \multicolumn{2}{c}{FashionMNIST}
+ & \multicolumn{2}{c}{CIFAR10} & \multicolumn{2}{c}{CIFAR100} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+方法 & 场景1 & 场景2 & 场景1 & 场景2 & 场景1 & 场景2 & 场景1 & 场景2 \\
+\midrule
+FedAvg & 97.70 & 96.98 & 91.33 & 88.79 & 70.59 & 67.99 & 56.54 & 44.21 \\
+SFL & 97.83 & 97.23 & 91.36 & 88.80 & 71.10 & 67.51 & 56.35 & 44.19 \\
+MergeSFL & 97.27 & 96.87 & 90.37 & 90.31 & 69.54 & 70.64 & 55.53 & 49.32 \\
+GAS & 97.62 & 96.89 & 90.79 & 90.97 & 72.23 & 72.03 & 53.53 & 49.51 \\
+FedFlasNS & 97.71 & 97.10 & 90.43 & 89.11 & 70.59 & 69.18 & 55.60 & 45.09 \\
+FedFlas & \textbf{98.21} & \textbf{98.17} & \textbf{91.48} & \textbf{90.99}
+ & \textbf{73.82} & \textbf{73.55} & \textbf{58.41} & \textbf{55.14} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+FedFlasNS与基线的关系更能体现证明与经验评价的区别。例如，场景1的MNIST上FedFlasNS为97.71\%，FedAvg为97.70\%；但CIFAR100上分别为55.60\%和56.54\%，并非每个数值完全一致。随机采样、浮点归约、训练配置及终止条件都可能影响最终指标，原材料未提供全部控制记录。因此，本章对无损性的核心论证采用明确条件下的梯度重构证明，对最终准确率采用“未观察到系统性准确率退化”的有限经验表述。
+
+\subsection{调度策略与决策成本}
+
+图\ref{fig:ch3-schedule}比较不同调度方法在10--60 MB/s带宽下的epoch时延。随机划分配合均匀卸载忽略节点能力与负载，容易形成关键慢路径；贪心卸载考虑当前负载，但随机路径数仍可能不合适。GWPPO通过先选择路径结构、后进行逐路径分配，在原报告的两场景中得到较低时延。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[page=11,trim=45bp 480bp 305bp 185bp,clip,width=0.92\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}
+\caption{不同端边带宽下的划分卸载策略比较，左、右分别对应场景1和场景2}
+\label{fig:ch3-schedule}
+\end{figure}
+
+场景1的60 MB/s条件下，原文报告GWPPO为233.03秒，DQN为281.06秒，SAC为307.88秒。按原值计算，GWPPO比DQN减少17.09\%时延，比SAC减少24.31\%。场景2同带宽下GWPPO为162.90秒。原报告还指出SAC在带宽由20 MB/s增至25 MB/s时，时延从260.75秒升至271.58秒。该非单调点说明该配置下学习策略未充分利用通信改善，但仅凭该点不能证明所有端到端强化学习算法都必然不稳定，也不能据此确定唯一的原因。
+
+原文决策成本散点图以决策时间为横轴、epoch时延倒数为纵轴，展示简单规则、端到端学习与分阶段方法之间的质量--成本折中。然而，该图的正文对迭代求解与策略推断计时存在不完全一致的解释，目前缺少逐阶段原始计时明细。因此，本章保留其定性结论：较低epoch时延需要与决策开销共同评价；不在缺少明细的情况下填写精确在线毫秒数，也不将策略训练时间与在线动作选择混为同一指标。
+
+\subsection{真实设备部署验证}
+
+真实设备平台由3台Raspberry Pi 5终端、2台NVIDIA Jetson Nano和1台PC服务器构成，使用CIFAR10评价FedAvg、SFL和FedFlas。图\ref{fig:ch3-real}展示原报告的墙钟时延与准确率曲线，表\ref{tab:ch3-real}列出其明确数值。实机结果具有独立意义：时延包含真实执行路径中的系统成本，能够检验基于计算与通信模型得到的收益是否在既定部署中出现。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[page=12,trim=45bp 434bp 308bp 235bp,clip,width=0.92\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}
+\caption{真实设备部署的epoch墙钟时延与准确率随时间变化}
+\label{fig:ch3-real}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{CIFAR10真实设备部署结果}
+\label{tab:ch3-real}
+\small
+\begin{tabular}{lrrr}
+\toprule
+方法 & epoch时延 / s & 相对FedFlas时延比 & 最终准确率 / \% \\
+\midrule
+FedAvg & 424.44 & 4.30 & 71.15 \\
+SFL & 242.16 & 2.45 & 71.12 \\
+FedFlas & 98.77 & 1.00 & 73.69 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+按原值换算，FedFlas相对SFL减少59.21\%的epoch时延，相对FedAvg减少76.73\%；准确率分别高2.57和2.54个百分点。这里的73.69\%是最终测试准确率，不是98.77秒内达到的准确率；epoch时间也不等同于完整训练到稳定的总时间。平台服务器具有不同硬件形态，结果支持在该异构部署中组织多服务器协同训练的可行性，但不能自动推广为移动无线条件下的完成率保证。实机没有提供持续切换与离域条件，其有效执行仍以端边服务在整个训练过程中保持可用为前提。
+
+\section{本章小结}
+
+本章围绕一次训练计算的空间并行组织，给出了从输出归属、完整感受野到融合重构的执行机制，并证明满足共享参数与完整依赖条件时，路径参数梯度求和与未划分计算一致。切分层重叠输入梯度采用按全局索引累加，保证前缀反向传播获得完整贡献。在此基础上，本章区分了同一终端内的路径重构与跨终端共享更新，建立计算、通信与同步屏障共同决定的时延目标，设计灰狼路径数搜索与PPO逐路径卸载的分阶段方法。
+
+原研究的系统评价、准确率表及真实设备结果表明，空间路径能够将多服务器算力转化为既定配置下的训练效率收益，跨终端共享在报告的非独立同分布配置中改善最终训练指标。同时，数学等价依赖明确实现条件，启发式调度不具有已证明全局最优性，收敛曲线与在线开销仍受原评价口径约束。上述机制的执行前提是所有必需计算、通信与更新能够持续完成。终端移动导致接入关系在一次训练步内改变时，局部时延较低的配置也可能无法形成完整更新。下一章据此从加速推进到有限服务窗口内的可完成性，研究完整训练步及其截止风险。

@@ -1,0 +1,32 @@
+# Local model weights and downloaded datasets
+model/
+data/
+
+# Python/runtime cache
+__pycache__/
+*/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local agent/session files
+.codex
+.agents/
+
+# Heavy or reproducible experiment logs
+*.log
+results/**/logs*/
+results/main_experiments/archive_*/
+results/ablation/*before*.jsonl
+results/ablation/*rerun_middle*.jsonl
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc

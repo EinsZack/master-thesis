@@ -1,0 +1,54 @@
+{
+  "created_at_utc": "2026-11-05T07:55:59.055278+00:00",
+  "title": "考虑节点移动性的任务分割与并行调度",
+  "supersedes_for_discussion": "/root/projects/master-thesis/reports/2026-11-05-mobility-discussion",
+  "outputs": [
+    {
+      "path": "/root/projects/master-thesis/reports/2026-11-05-mobility-partition-scheduling/exports/考虑节点移动性的任务分割与并行调度_说明文档.pdf",
+      "bytes": 381816,
+      "sha256": "fcf302db63799a51035fc7e33ab21435b13f6b1887e8cdf5e630f277ddf63ceb"
+    },
+    {
+      "path": "/root/projects/master-thesis/reports/2026-11-05-mobility-partition-scheduling/exports/考虑节点移动性的任务分割与并行调度_修订版.pptx",
+      "bytes": 80717,
+      "sha256": "7dbe3fdd1e115d0bf9771e64619b58af7e785aabcd99ae9f315f939ffcd8f698"
+    }
+  ],
+  "source_manifest": {
+    "path": "sources/manifest.json",
+    "sha256": "280f02208d1910ac6cef4b033a674627bca0255db9844be1080b683c0be716e1"
+  },
+  "case_event_extract": {
+    "path": "sources/23_case_event_extract.json",
+    "sha256": "417462fc8505fb4c87859dd92bfba2251c2a4d0629acecb4687e255edd0c9fdd"
+  },
+  "authoring_sources": [
+    {
+      "path": "report.tex",
+      "sha256": "e34f5064b7524c04f2eaffd887deb5516833917a1b5e267a4d0bb0d8041ce9cc"
+    },
+    {
+      "path": "build_slides.mjs",
+      "sha256": "f6b95a801a2e7eb2932be47a409e69b6c0688ca616a4b6b300fe495dc20feafa"
+    },
+    {
+      "path": "finalize_slides.mjs",
+      "sha256": "439c23e681a5034dcbe39f3f5fb2fca5d731a10c72f6bdbc577ba03976d3573b"
+    }
+  ],
+  "review_record": "qa/final-review.json",
+  "plan_updates": [
+    {
+      "path": "/root/projects/master-thesis/plan/写作计划.md",
+      "before_sha256": "168154676aae0007cbc1e712c152f266a0c69a1547d54188dde2d3064efc5442",
+      "after_sha256": "dfdd3ad26fae88aea7012a6d881f661e33e18b2c53f4ed097757ca4c3ff573e1",
+      "backup": "/root/projects/master-thesis/reports/2026-11-05-mobility-partition-scheduling/sources/plan-backups/20261105T075559Z/thesis-writing-plan.md"
+    },
+    {
+      "path": "/root/projects/mfed/code/docs/开发计划.md",
+      "before_sha256": "7fa373985e403cd46b52d5f6a2bcf8a41c7f7ca7eef1cdadc5a008367965b86b",
+      "after_sha256": "ee51ab6dc6a45c4a4b151fb0f6bd94c1fac57c169a1d25b1ca888ab279d24742",
+      "backup": "/root/projects/master-thesis/reports/2026-11-05-mobility-partition-scheduling/sources/plan-backups/20261105T075559Z/mfed-development-plan.md"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+ "config": {
+  "split": "val",
+  "per_mode": 30,
+  "procs": 150,
+  "reconf": 0.5,
+  "methods": [
+   [
+    "oracle_gain20",
+    "oracle",
+    0,
+    {
+     "gain": true,
+     "T": 20
+    }
+   ],
+   [
+    "maps_gain5",
+    "knn",
+    0,
+    {
+     "gain": true,
+     "T": 5
+    }
+   ],
+   [
+    "maps_gain10",
+    "knn",
+    0,
+    {
+     "gain": true,
+     "T": 10
+    }
+   ],
+   [
+    "maps_gain20",
+    "knn",
+    0,
+    {
+     "gain": true,
+     "T": 20
+    }
+   ],
+   [
+    "maps_gain40",
+    "knn",
+    0,
+    {
+     "gain": true,
+     "T": 40
+    }
+   ],
+   [
+    "react_gain5",
+    "stationary",
+    0,
+    {
+     "gain": true,
+     "T": 5
+    }
+   ],
+   [
+    "react_gain10",
+    "stationary",
+    0,
+    {
+     "gain": true,
+     "T": 10
+    }
+   ],
+   [
+    "react_gain20",
+    "stationary",
+    0,
+    {
+     "gain": true,
+     "T": 20
+    }
+   ],
+   [
+    "react_gain40",
+    "stationary",
+    0,
+    {
+     "gain": true,
+     "T": 40
+    }
+   ]
+  ]
+ },
+ "deployment": {
+  "cell": 200.0,
+  "site": 1200.0,
+  "block": 2,
+  "r_max": 60.0,
+  "r_min": 10.0,
+  "handover": 0.1,
+  "metro_bw": 119.2,
+  "metro_lat": 0.001,
+  "bh_bw": 11.92,
+  "bh_lat": 0.005,
+  "client_gflops": 38.0,
+  "client_spread": [
+   31.0,
+   45.0
+  ],
+  "es_gflops": [
+   800.0,
+   500.0,
+   600.0,
+   400.0
+  ],
+  "dt": 0.05
+ },
+ "K": 1635,
+ "groups": 43,
+ "groups_per_mode": {
+  "bike": 4,
+  "car": 30,
+  "walk": 9
+ }
+}

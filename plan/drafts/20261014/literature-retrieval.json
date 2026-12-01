@@ -1,0 +1,5560 @@
+[
+  {
+    "key": "shi2016",
+    "kind": "doi",
+    "seed": "10.1109/JIOT.2016.2579198",
+    "url": "https://api.crossref.org/works/10.1109/JIOT.2016.2579198",
+    "status": 200,
+    "sha256": "369338a3ad8b41d19151b453857b4df3e7b8a5b1e8b601ec575960249e9536d2",
+    "bytes": 6503,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "Edge Computing: Vision and Challenges"
+        ],
+        "DOI": "10.1109/jiot.2016.2579198",
+        "author": [
+          {
+            "given": "Weisong",
+            "family": "Shi",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Jie",
+            "family": "Cao",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Quan",
+            "family": "Zhang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Youhuizi",
+            "family": "Li",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Lanyu",
+            "family": "Xu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2016,
+              10
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2016,
+              10
+            ]
+          ]
+        },
+        "container-title": [
+          "IEEE Internet of Things Journal"
+        ],
+        "volume": "3",
+        "issue": "5",
+        "page": "637-646",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1109/jiot.2016.2579198",
+        "resource": {
+          "primary": {
+            "URL": "http://ieeexplore.ieee.org/document/7488250/"
+          }
+        },
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "key": "mao2017",
+    "kind": "doi",
+    "seed": "10.1109/COMST.2017.2745201",
+    "url": "https://api.crossref.org/works/10.1109/COMST.2017.2745201",
+    "status": 200,
+    "sha256": "3f42f38360699de63a7c4302bb6f4c97426ccf3087aeda6145b282f2655cb69b",
+    "bytes": 26065,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "A Survey on Mobile Edge Computing: The Communication Perspective"
+        ],
+        "DOI": "10.1109/comst.2017.2745201",
+        "author": [
+          {
+            "given": "Yuyi",
+            "family": "Mao",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-3245-9361",
+            "authenticated-orcid": false,
+            "given": "Changsheng",
+            "family": "You",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-5222-1898",
+            "authenticated-orcid": false,
+            "given": "Jun",
+            "family": "Zhang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Kaibin",
+            "family": "Huang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Khaled B.",
+            "family": "Letaief",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2017
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2017
+            ]
+          ]
+        },
+        "container-title": [
+          "IEEE Communications Surveys &amp; Tutorials"
+        ],
+        "volume": "19",
+        "issue": "4",
+        "page": "2322-2358",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1109/comst.2017.2745201",
+        "resource": {
+          "primary": {
+            "URL": "http://ieeexplore.ieee.org/document/8016573/"
+          }
+        },
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "key": "satyanarayanan2017",
+    "kind": "doi",
+    "seed": "10.1109/MC.2017.9",
+    "url": "https://api.crossref.org/works/10.1109/MC.2017.9",
+    "status": 200,
+    "sha256": "f5463bca09213a3f3058be093a3cf2106f65f6dd9caed3f17828f954c8cce6f9",
+    "bytes": 3478,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "The Emergence of Edge Computing"
+        ],
+        "DOI": "10.1109/mc.2017.9",
+        "author": [
+          {
+            "given": "Mahadev",
+            "family": "Satyanarayanan",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2017,
+              1
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2017,
+              1
+            ]
+          ]
+        },
+        "container-title": [
+          "Computer"
+        ],
+        "volume": "50",
+        "issue": "1",
+        "page": "30-39",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1109/mc.2017.9",
+        "resource": {
+          "primary": {
+            "URL": "http://ieeexplore.ieee.org/document/7807196/"
+          }
+        },
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "key": "gupta2018",
+    "kind": "doi",
+    "seed": "10.1016/j.jnca.2018.05.003",
+    "url": "https://api.crossref.org/works/10.1016/j.jnca.2018.05.003",
+    "status": 200,
+    "sha256": "83768480499a83e9bb2f84e16d8219bc0ac4728335567c8aea4780546a491105",
+    "bytes": 13690,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "Distributed learning of deep neural network over multiple agents"
+        ],
+        "DOI": "10.1016/j.jnca.2018.05.003",
+        "author": [
+          {
+            "given": "Otkrist",
+            "family": "Gupta",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Ramesh",
+            "family": "Raskar",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2018,
+              8
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2018,
+              8
+            ]
+          ]
+        },
+        "container-title": [
+          "Journal of Network and Computer Applications"
+        ],
+        "volume": "116",
+        "issue": null,
+        "page": "1-8",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1016/j.jnca.2018.05.003",
+        "resource": {
+          "primary": {
+            "URL": "https://linkinghub.elsevier.com/retrieve/pii/S1084804518301590"
+          }
+        },
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "key": "thapa2022",
+    "kind": "doi",
+    "seed": "10.1609/aaai.v36i8.20825",
+    "url": "https://api.crossref.org/works/10.1609/aaai.v36i8.20825",
+    "status": 200,
+    "sha256": "b56538c767fb32e1300a4c42cb98dda01e81c7bbe0f60dfecb20d6d455096eca",
+    "bytes": 3738,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "SplitFed: When Federated Learning Meets Split Learning"
+        ],
+        "DOI": "10.1609/aaai.v36i8.20825",
+        "author": [
+          {
+            "given": "Chandra",
+            "family": "Thapa",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Pathum Chamikara",
+            "family": "Mahawaga Arachchige",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Seyit",
+            "family": "Camtepe",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Lichao",
+            "family": "Sun",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2022,
+              6,
+              28
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2022,
+              6,
+              28
+            ]
+          ]
+        },
+        "container-title": [
+          "Proceedings of the AAAI Conference on Artificial Intelligence"
+        ],
+        "volume": "36",
+        "issue": "8",
+        "page": "8485-8493",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1609/aaai.v36i8.20825",
+        "resource": {
+          "primary": {
+            "URL": "https://ojs.aaai.org/index.php/AAAI/article/view/20825"
+          }
+        },
+        "abstract": "<jats:p>Federated learning (FL) and split learning (SL) are two popular distributed machine learning approaches. Both follow a model-to-data scenario; clients train and test machine learning models without sharing raw data. SL provides better model privacy than FL due to the machine learning model architecture split between clients and the server. Moreover, the split model makes SL a better option for resource-constrained environments. However, SL performs slower than FL due to the relay-based training across multiple clients. In this regard, this paper presents a novel approach, named splitfed learning (SFL), that amalgamates the two approaches eliminating their inherent drawbacks, along with a refined architectural configuration incorporating differential privacy and PixelDP to enhance data privacy and model robustness. Our analysis and empirical results demonstrate that (pure) SFL provides similar test accuracy and communication efficiency as SL while significantly decreasing its computation time per global epoch than in SL for multiple clients. Furthermore, as in SL, its communication efficiency over FL improves with the number of clients. Besides, the performance of SFL with privacy and robustness measures is further evaluated under extended experimental settings.</jats:p>"
+      }
+    ]
+  },
+  {
+    "key": "kairouz2021",
+    "kind": "doi",
+    "seed": "10.1561/2200000083",
+    "url": "https://api.crossref.org/works/10.1561/2200000083",
+    "status": 200,
+    "sha256": "817c7aa35dd7a1e2d8846a073963f5d20220da78c7c118460d057d8a93e75312",
+    "bytes": 97785,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "Advances and Open Problems in Federated Learning"
+        ],
+        "DOI": "10.1561/2200000083",
+        "author": [
+          {
+            "given": "Peter",
+            "family": "Kairouz",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Google Research, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "H. Brendan",
+            "family": "McMahan",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Google Research, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2021,
+              6,
+              23
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2021,
+              6,
+              23
+            ]
+          ]
+        },
+        "container-title": [
+          "Foundations and Trends® in Machine Learning"
+        ],
+        "volume": "14",
+        "issue": "1-2",
+        "page": "1-210",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1561/2200000083",
+        "resource": {
+          "primary": {
+            "URL": "https://www.emerald.com/ftmal/article/14/1-2/1/1332154/Advances-and-Open-Problems-in-Federated-Learning"
+          }
+        },
+        "abstract": "<jats:p>Federated learning (FL) is a machine learning setting where many clients (e.g., mobile devices or whole organizations) collaboratively train a model under the orchestration of a central server (e.g., service provider), while keeping the training data decentralized. FL embodies the principles of focused data collection and minimization, and can mitigate many of the systemic privacy risks and costs resulting from traditional, centralized machine learning and data science approaches. Motivated by the explosive growth in FL research, this monograph discusses recent advances and presents an extensive collection of open problems and challenges.</jats:p>"
+      }
+    ]
+  },
+  {
+    "key": "li2020survey",
+    "kind": "doi",
+    "seed": "10.1109/MSP.2020.2975749",
+    "url": "https://api.crossref.org/works/10.1109/MSP.2020.2975749",
+    "status": 200,
+    "sha256": "cd4012e4512b26714685438fda9ca95cd9b68d0fcd5682f97fef6e96d7db2629",
+    "bytes": 11088,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "Federated Learning: Challenges, Methods, and Future Directions"
+        ],
+        "DOI": "10.1109/msp.2020.2975749",
+        "author": [
+          {
+            "given": "Tian",
+            "family": "Li",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-4083-0418",
+            "authenticated-orcid": false,
+            "given": "Anit Kumar",
+            "family": "Sahu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Ameet",
+            "family": "Talwalkar",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Virginia",
+            "family": "Smith",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2020,
+              5
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2020,
+              5
+            ]
+          ]
+        },
+        "container-title": [
+          "IEEE Signal Processing Magazine"
+        ],
+        "volume": "37",
+        "issue": "3",
+        "page": "50-60",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1109/msp.2020.2975749",
+        "resource": {
+          "primary": {
+            "URL": "https://ieeexplore.ieee.org/document/9084352/"
+          }
+        },
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "key": "chen2016offloading",
+    "kind": "doi",
+    "seed": "10.1109/TNET.2015.2487344",
+    "url": "https://api.crossref.org/works/10.1109/TNET.2015.2487344",
+    "status": 200,
+    "sha256": "2a7dfd5eb861c2fa64ef7cb3dbf79639442157fedc2cf75d08b9f925f5721719",
+    "bytes": 6247,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "Efficient Multi-User Computation Offloading for Mobile-Edge Cloud Computing"
+        ],
+        "DOI": "10.1109/tnet.2015.2487344",
+        "author": [
+          {
+            "given": "Xu",
+            "family": "Chen",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Lei",
+            "family": "Jiao",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Wenzhong",
+            "family": "Li",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Xiaoming",
+            "family": "Fu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2016,
+              10
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2016,
+              10
+            ]
+          ]
+        },
+        "container-title": [
+          "IEEE/ACM Transactions on Networking"
+        ],
+        "volume": "24",
+        "issue": "5",
+        "page": "2795-2808",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1109/tnet.2015.2487344",
+        "resource": {
+          "primary": {
+            "URL": "http://ieeexplore.ieee.org/document/7307234/"
+          }
+        },
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "key": "mao2016offloading",
+    "kind": "doi",
+    "seed": "10.1109/JSAC.2016.2611964",
+    "url": "https://api.crossref.org/works/10.1109/JSAC.2016.2611964",
+    "status": 200,
+    "sha256": "b035fe0f14d0b8f556a834294a1f999f0d1d40328e98e5879f6519a5b7921ffd",
+    "bytes": 7207,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "Dynamic Computation Offloading for Mobile-Edge Computing With Energy Harvesting Devices"
+        ],
+        "DOI": "10.1109/jsac.2016.2611964",
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0002-5646-8679",
+            "authenticated-orcid": false,
+            "given": "Yuyi",
+            "family": "Mao",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Department of Electronic and Computer Engineering, Hong Kong University of Science and Technology, Hong Kong"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Jun",
+            "family": "Zhang",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Department of Electronic and Computer Engineering, Hong Kong University of Science and Technology, Hong Kong"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Khaled B.",
+            "family": "Letaief",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Department of Electronic and Computer Engineering, Hong Kong University of Science and Technology, Hong Kong"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2016,
+              12
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2016,
+              12
+            ]
+          ]
+        },
+        "container-title": [
+          "IEEE Journal on Selected Areas in Communications"
+        ],
+        "volume": "34",
+        "issue": "12",
+        "page": "3590-3605",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1109/jsac.2016.2611964",
+        "resource": {
+          "primary": {
+            "URL": "https://ieeexplore.ieee.org/document/7572018/"
+          }
+        },
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "key": "teerapittayanon2017",
+    "kind": "doi",
+    "seed": "10.1109/ICDCS.2017.226",
+    "url": "https://api.crossref.org/works/10.1109/ICDCS.2017.226",
+    "status": 200,
+    "sha256": "3cb112f7048842a5320a93972698d72df198e4923189a41de5aa473275e70539",
+    "bytes": 4830,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "Distributed Deep Neural Networks Over the Cloud, the Edge and End Devices"
+        ],
+        "DOI": "10.1109/icdcs.2017.226",
+        "author": [
+          {
+            "given": "Surat",
+            "family": "Teerapittayanon",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Bradley",
+            "family": "McDanel",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "H.T.",
+            "family": "Kung",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2017,
+              6
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2017,
+              6
+            ]
+          ]
+        },
+        "container-title": [
+          "2017 IEEE 37th International Conference on Distributed Computing Systems (ICDCS)"
+        ],
+        "volume": null,
+        "issue": null,
+        "page": "328-339",
+        "type": "proceedings-article",
+        "URL": "https://doi.org/10.1109/icdcs.2017.226",
+        "resource": {
+          "primary": {
+            "URL": "http://ieeexplore.ieee.org/document/7979979/"
+          }
+        },
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "key": "kang2017",
+    "kind": "doi",
+    "seed": "10.1145/3037697.3037698",
+    "url": "https://api.crossref.org/works/10.1145/3037697.3037698",
+    "status": 200,
+    "sha256": "cfd3c8033eefbc3d7e660a508a57499e8dfdc613ed15b9571158080486d26bfc",
+    "bytes": 22518,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "Neurosurgeon"
+        ],
+        "DOI": "10.1145/3037697.3037698",
+        "author": [
+          {
+            "given": "Yiping",
+            "family": "Kang",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "University of Michigan, Ann Arbor, MI, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Johann",
+            "family": "Hauswald",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Michigan, Ann Arbor, MI, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Cao",
+            "family": "Gao",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Michigan, Ann Arbor, MI, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Austin",
+            "family": "Rovinski",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Michigan, Ann Arbor, MI, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Trevor",
+            "family": "Mudge",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Michigan, Ann Arbor, MI, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Jason",
+            "family": "Mars",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Michigan, Ann Arbor, MI, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Lingjia",
+            "family": "Tang",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Michigan, Ann Arbor, MI, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2017,
+              4,
+              4
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2017,
+              4,
+              4
+            ]
+          ]
+        },
+        "container-title": [
+          "Proceedings of the Twenty-Second International Conference on Architectural Support for Programming Languages and Operating Systems"
+        ],
+        "volume": null,
+        "issue": null,
+        "page": "615-629",
+        "type": "proceedings-article",
+        "URL": "https://doi.org/10.1145/3037697.3037698",
+        "resource": {
+          "primary": {
+            "URL": "https://dl.acm.org/doi/10.1145/3037697.3037698"
+          }
+        },
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "key": "nishio2019",
+    "kind": "doi",
+    "seed": "10.1109/ICC.2019.8761315",
+    "url": "https://api.crossref.org/works/10.1109/ICC.2019.8761315",
+    "status": 200,
+    "sha256": "3c9d058fe2fd3d51b553be493e9f7cd6f961dd3a0e3ce51b9dc20d29a3b30060",
+    "bytes": 4860,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "Client Selection for Federated Learning with Heterogeneous Resources in Mobile Edge"
+        ],
+        "DOI": "10.1109/icc.2019.8761315",
+        "author": [
+          {
+            "given": "Takayuki",
+            "family": "Nishio",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Ryo",
+            "family": "Yonetani",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2019,
+              5
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2019,
+              5
+            ]
+          ]
+        },
+        "container-title": [
+          "ICC 2019 - 2019 IEEE International Conference on Communications (ICC)"
+        ],
+        "volume": null,
+        "issue": null,
+        "page": "1-7",
+        "type": "proceedings-article",
+        "URL": "https://doi.org/10.1109/icc.2019.8761315",
+        "resource": {
+          "primary": {
+            "URL": "https://ieeexplore.ieee.org/document/8761315/"
+          }
+        },
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "key": "mirjalili2014",
+    "kind": "doi",
+    "seed": "10.1016/j.advengsoft.2013.12.007",
+    "url": "https://api.crossref.org/works/10.1016/j.advengsoft.2013.12.007",
+    "status": 200,
+    "sha256": "d563d708b3b18add1dbd355074982bd91f691d545f2b511dc2b96b37a371c82e",
+    "bytes": 26698,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "Grey Wolf Optimizer"
+        ],
+        "DOI": "10.1016/j.advengsoft.2013.12.007",
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0002-1443-9458",
+            "authenticated-orcid": false,
+            "given": "Seyedali",
+            "family": "Mirjalili",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Seyed Mohammad",
+            "family": "Mirjalili",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-0122-2532",
+            "authenticated-orcid": false,
+            "given": "Andrew",
+            "family": "Lewis",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2014,
+              3
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2014,
+              3
+            ]
+          ]
+        },
+        "container-title": [
+          "Advances in Engineering Software"
+        ],
+        "volume": "69",
+        "issue": null,
+        "page": "46-61",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1016/j.advengsoft.2013.12.007",
+        "resource": {
+          "primary": {
+            "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0965997813001853"
+          }
+        },
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "key": "zhou2019",
+    "kind": "query",
+    "seed": "Edge Intelligence Paving the Last Mile of Artificial Intelligence with Edge Computing",
+    "url": "https://api.crossref.org/works?rows=3&query.title=Edge%20Intelligence%20Paving%20the%20Last%20Mile%20of%20Artificial%20Intelligence%20with%20Edge%20Computing",
+    "status": 200,
+    "sha256": "64d82a53df7d2d62ec1179db0641cb2f387b1d127a7d752b8ccfbf41d9dd3e86",
+    "bytes": 34784,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "Edge Intelligence: Paving the Last Mile of Artificial Intelligence With Edge Computing"
+        ],
+        "DOI": "10.1109/jproc.2019.2918951",
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0002-0987-9344",
+            "authenticated-orcid": false,
+            "given": "Zhi",
+            "family": "Zhou",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-9943-6020",
+            "authenticated-orcid": false,
+            "given": "Xu",
+            "family": "Chen",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-9928-5813",
+            "authenticated-orcid": false,
+            "given": "En",
+            "family": "Li",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-4800-8768",
+            "authenticated-orcid": false,
+            "given": "Liekang",
+            "family": "Zeng",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-0118-7236",
+            "authenticated-orcid": false,
+            "given": "Ke",
+            "family": "Luo",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-3840-1753",
+            "authenticated-orcid": false,
+            "given": "Junshan",
+            "family": "Zhang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2019,
+              8
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2019,
+              8
+            ]
+          ]
+        },
+        "container-title": [
+          "Proceedings of the IEEE"
+        ],
+        "volume": "107",
+        "issue": "8",
+        "page": "1738-1762",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1109/jproc.2019.2918951",
+        "resource": {
+          "primary": {
+            "URL": "https://ieeexplore.ieee.org/document/8736011/"
+          }
+        },
+        "abstract": null
+      },
+      {
+        "title": [
+          "Edge Intelligence: The Confluence of Edge Computing and Artificial Intelligence"
+        ],
+        "DOI": "10.1109/jiot.2020.2984887",
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0001-5015-6095",
+            "authenticated-orcid": false,
+            "given": "Shuiguang",
+            "family": "Deng",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-2850-6815",
+            "authenticated-orcid": false,
+            "given": "Hailiang",
+            "family": "Zhao",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-9849-347X",
+            "authenticated-orcid": false,
+            "given": "Weijia",
+            "family": "Fang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Jianwei",
+            "family": "Yin",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-6872-8821",
+            "authenticated-orcid": false,
+            "given": "Schahram",
+            "family": "Dustdar",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-3090-1059",
+            "authenticated-orcid": false,
+            "given": "Albert Y.",
+            "family": "Zomaya",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2020,
+              8
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2020,
+              8
+            ]
+          ]
+        },
+        "container-title": [
+          "IEEE Internet of Things Journal"
+        ],
+        "volume": "7",
+        "issue": "8",
+        "page": "7457-7469",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1109/jiot.2020.2984887",
+        "resource": {
+          "primary": {
+            "URL": "https://ieeexplore.ieee.org/document/9052677/"
+          }
+        },
+        "abstract": null
+      },
+      {
+        "title": [
+          "Artificial Intelligence for Edge Computing"
+        ],
+        "DOI": "10.1007/978-3-031-40787-1",
+        "author": null,
+        "published": {
+          "date-parts": [
+            [
+              2023
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2023
+            ]
+          ]
+        },
+        "container-title": null,
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "type": "book",
+        "URL": "https://doi.org/10.1007/978-3-031-40787-1",
+        "resource": {
+          "primary": {
+            "URL": "https://link.springer.com/10.1007/978-3-031-40787-1"
+          }
+        },
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "key": "deepthings2018",
+    "kind": "query",
+    "seed": "DeepThings Distributed Adaptive Deep Learning Inference on Resource-Constrained IoT Edge Clusters",
+    "url": "https://api.crossref.org/works?rows=3&query.title=DeepThings%20Distributed%20Adaptive%20Deep%20Learning%20Inference%20on%20Resource-Constrained%20IoT%20Edge%20Clusters",
+    "status": 200,
+    "sha256": "4fb2cd3f5544f18c5f1fd251958aaf245a04f631e82007b384ff3a05a8a2e963",
+    "bytes": 25200,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "DeepThings: Distributed Adaptive Deep Learning Inference on Resource-Constrained IoT Edge Clusters"
+        ],
+        "DOI": "10.1109/tcad.2018.2858384",
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0003-1603-2712",
+            "authenticated-orcid": false,
+            "given": "Zhuoran",
+            "family": "Zhao",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Department of Electrical and Computer Engineering, University of Texas at Austin, Austin, TX, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Kamyar Mirzazad",
+            "family": "Barijough",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Department of Electrical and Computer Engineering, University of Texas at Austin, Austin, TX, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Andreas",
+            "family": "Gerstlauer",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Department of Electrical and Computer Engineering, University of Texas at Austin, Austin, TX, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2018,
+              11
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2018,
+              11
+            ]
+          ]
+        },
+        "container-title": [
+          "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems"
+        ],
+        "volume": "37",
+        "issue": "11",
+        "page": "2348-2359",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1109/tcad.2018.2858384",
+        "resource": {
+          "primary": {
+            "URL": "https://ieeexplore.ieee.org/document/8493499/"
+          }
+        },
+        "abstract": null
+      },
+      {
+        "title": [
+          "Fully Distributed Deep Learning Inference on Resource-Constrained Edge Devices"
+        ],
+        "DOI": "10.1007/978-3-030-27562-4_6",
+        "author": [
+          {
+            "given": "Rafael",
+            "family": "Stahl",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Zhuoran",
+            "family": "Zhao",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Daniel",
+            "family": "Mueller-Gritschneder",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Andreas",
+            "family": "Gerstlauer",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Ulf",
+            "family": "Schlichtmann",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2019
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2019
+            ]
+          ]
+        },
+        "container-title": [
+          "Lecture Notes in Computer Science",
+          "Embedded Computer Systems: Architectures, Modeling, and Simulation"
+        ],
+        "volume": null,
+        "issue": null,
+        "page": "77-90",
+        "type": "book-chapter",
+        "URL": "https://doi.org/10.1007/978-3-030-27562-4_6",
+        "resource": {
+          "primary": {
+            "URL": "http://link.springer.com/10.1007/978-3-030-27562-4_6"
+          }
+        },
+        "abstract": null
+      },
+      {
+        "title": [
+          "Low Latency Deep Learning Inference Model for Distributed Intelligent IoT Edge Clusters"
+        ],
+        "DOI": "10.1109/access.2021.3131396",
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0001-9552-3047",
+            "authenticated-orcid": false,
+            "given": "Soumyalatha",
+            "family": "Naveen",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-2432-2552",
+            "authenticated-orcid": false,
+            "given": "Manjunath R.",
+            "family": "Kounte",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-6061-6937",
+            "authenticated-orcid": false,
+            "given": "Mohammed Riyaz",
+            "family": "Ahmed",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2021
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2021
+            ]
+          ]
+        },
+        "container-title": [
+          "IEEE Access"
+        ],
+        "volume": "9",
+        "issue": null,
+        "page": "160607-160621",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1109/access.2021.3131396",
+        "resource": {
+          "primary": {
+            "URL": "https://ieeexplore.ieee.org/document/9628063/"
+          }
+        },
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "key": "coedge2021",
+    "kind": "query",
+    "seed": "CoEdge Cooperative DNN Inference With Adaptive Workload Partitioning Over Heterogeneous Edge Devices",
+    "url": "https://api.crossref.org/works?rows=3&query.title=CoEdge%20Cooperative%20DNN%20Inference%20With%20Adaptive%20Workload%20Partitioning%20Over%20Heterogeneous%20Edge%20Devices",
+    "status": 200,
+    "sha256": "9d2fd7573a8e43d2ee431bd110ca67ba1cb200749057f13de83a91dd973bebdc",
+    "bytes": 19203,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "CoEdge: Cooperative DNN Inference With Adaptive Workload Partitioning Over Heterogeneous Edge Devices"
+        ],
+        "DOI": "10.1109/tnet.2020.3042320",
+        "author": [
+          {
+            "given": "Liekang",
+            "family": "Zeng",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Xu",
+            "family": "Chen",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Zhi",
+            "family": "Zhou",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Lei",
+            "family": "Yang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Junshan",
+            "family": "Zhang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2021,
+              4
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2021,
+              4
+            ]
+          ]
+        },
+        "container-title": [
+          "IEEE/ACM Transactions on Networking"
+        ],
+        "volume": "29",
+        "issue": "2",
+        "page": "595-608",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1109/tnet.2020.3042320",
+        "resource": {
+          "primary": {
+            "URL": "https://ieeexplore.ieee.org/document/9296560/"
+          }
+        },
+        "abstract": null
+      },
+      {
+        "title": [
+          "Cooperative Edge Model Inference over Heterogeneous Edge Devices"
+        ],
+        "DOI": "10.1007/978-3-031-84563-5_8",
+        "author": [
+          {
+            "given": "Sen",
+            "family": "Lin",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Zhi",
+            "family": "Zhou",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Zhaofeng",
+            "family": "Zhang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Xu",
+            "family": "Chen",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Junshan",
+            "family": "Zhang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2025
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2025
+            ]
+          ]
+        },
+        "container-title": [
+          "Synthesis Lectures on Learning, Networks, and Algorithms",
+          "Edge Intelligence in the Making"
+        ],
+        "volume": null,
+        "issue": null,
+        "page": "201-226",
+        "type": "book-chapter",
+        "URL": "https://doi.org/10.1007/978-3-031-84563-5_8",
+        "resource": {
+          "primary": {
+            "URL": "https://link.springer.com/10.1007/978-3-031-84563-5_8"
+          }
+        },
+        "abstract": null
+      },
+      {
+        "title": [
+          "HiDP:Hierarchical DNN Partitioning for Distributed Inference on Heterogeneous Edge Platforms"
+        ],
+        "DOI": "10.23919/date64628.2025.10992692",
+        "author": [
+          {
+            "given": "Zain",
+            "family": "Taufique",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "University of Turku,Turku,Finland"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Aman",
+            "family": "Vyas",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Turku,Turku,Finland"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Antonio",
+            "family": "Miele",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Politecnico di Milano,Milan,Italy"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Pasi",
+            "family": "Liljeberg",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Turku,Turku,Finland"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Anil",
+            "family": "Kanduri",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Turku,Turku,Finland"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2025,
+              3,
+              31
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2025,
+              3,
+              31
+            ]
+          ]
+        },
+        "container-title": [
+          "2025 Design, Automation &amp;amp; Test in Europe Conference (DATE)"
+        ],
+        "volume": null,
+        "issue": null,
+        "page": "1-7",
+        "type": "proceedings-article",
+        "URL": "https://doi.org/10.23919/date64628.2025.10992692",
+        "resource": {
+          "primary": {
+            "URL": "https://ieeexplore.ieee.org/document/10992692/"
+          }
+        },
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "key": "miao2024",
+    "kind": "query",
+    "seed": "SpecInfer Accelerating Large Language Model Serving with Tree-based Speculative Inference and Verification",
+    "url": "https://api.crossref.org/works?rows=3&query.title=SpecInfer%20Accelerating%20Large%20Language%20Model%20Serving%20with%20Tree-based%20Speculative%20Inference%20and%20Verification",
+    "status": 200,
+    "sha256": "596115818a62077339fce17b54e61749751beb0bef42554fadf3225d60e400d8",
+    "bytes": 51317,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "SpecInfer: Accelerating Large Language Model Serving with Tree-based Speculative Inference and Verification"
+        ],
+        "DOI": "10.1145/3620666.3651335",
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0002-9371-8358",
+            "authenticated-orcid": false,
+            "given": "Xupeng",
+            "family": "Miao",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Carnegie Mellon University, Pittsburgh, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-5406-0736",
+            "authenticated-orcid": false,
+            "given": "Gabriele",
+            "family": "Oliaro",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Carnegie Mellon University, Pittsburgh, United States of America"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0002-8409-2717",
+            "authenticated-orcid": false,
+            "given": "Zhihao",
+            "family": "Zhang",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Carnegie Mellon University, Pittsburgh, United States of America"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0009-3375-497X",
+            "authenticated-orcid": false,
+            "given": "Xinhao",
+            "family": "Cheng",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Carnegie Mellon University, Pittsburgh, United States of America"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0002-5756-2744",
+            "authenticated-orcid": false,
+            "given": "Zeyu",
+            "family": "Wang",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Carnegie Mellon University, Pittsburgh, United States of America"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-1578-2597",
+            "authenticated-orcid": false,
+            "given": "Zhengxin",
+            "family": "Zhang",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Tsinghua University, Beijing, China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0008-2677-0659",
+            "authenticated-orcid": false,
+            "given": "Rae Ying Yee",
+            "family": "Wong",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Stanford University, Stanford, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0001-8694-9246",
+            "authenticated-orcid": false,
+            "given": "Alan",
+            "family": "Zhu",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Carnegie Mellon University, Pittsburgh, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0004-7909-5416",
+            "authenticated-orcid": false,
+            "given": "Lijie",
+            "family": "Yang",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Carnegie Mellon University, Pittsburgh, United States of America"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0000-6840-4691",
+            "authenticated-orcid": false,
+            "given": "Xiaoxiang",
+            "family": "Shi",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Shanghai Jiao Tong University, Shanghai, China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0009-7197-4965",
+            "authenticated-orcid": false,
+            "given": "Chunan",
+            "family": "Shi",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Peking University, Beijing, China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0006-7797-573X",
+            "authenticated-orcid": false,
+            "given": "Zhuoming",
+            "family": "Chen",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Carnegie Mellon University, Pittsburgh, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0009-5626-4551",
+            "authenticated-orcid": false,
+            "given": "Daiyaan",
+            "family": "Arfeen",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Carnegie Mellon University, Pittsburgh, United States of America"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0005-6763-0108",
+            "authenticated-orcid": false,
+            "given": "Reyna",
+            "family": "Abhyankar",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of California San Diego, San Diego, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-1270-5185",
+            "authenticated-orcid": false,
+            "given": "Zhihao",
+            "family": "Jia",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Carnegie Mellon University, Pittsburgh, United States of America"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2024,
+              4,
+              27
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2024,
+              4,
+              27
+            ]
+          ]
+        },
+        "container-title": [
+          "Proceedings of the 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 3"
+        ],
+        "volume": null,
+        "issue": null,
+        "page": "932-949",
+        "type": "proceedings-article",
+        "URL": "https://doi.org/10.1145/3620666.3651335",
+        "resource": {
+          "primary": {
+            "URL": "https://dl.acm.org/doi/10.1145/3620666.3651335"
+          }
+        },
+        "abstract": null
+      },
+      {
+        "title": [
+          "ALISE: Accelerating Large Language Model Serving with Speculative Scheduling"
+        ],
+        "DOI": "10.1145/3676536.3676659",
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0009-0006-9437-9788",
+            "authenticated-orcid": false,
+            "given": "Youpeng",
+            "family": "Zhao",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "University of Central Florida, Orlando, United States"
+              }
+            ],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-0926-4761",
+            "authenticated-orcid": false,
+            "given": "Jun",
+            "family": "Wang",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Central Florida, Orlando, USA"
+              }
+            ],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2024,
+              10,
+              27
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2024,
+              10,
+              27
+            ]
+          ]
+        },
+        "container-title": [
+          "Proceedings of the 43rd IEEE/ACM International Conference on Computer-Aided Design"
+        ],
+        "volume": null,
+        "issue": null,
+        "page": "1-9",
+        "type": "proceedings-article",
+        "URL": "https://doi.org/10.1145/3676536.3676659",
+        "resource": {
+          "primary": {
+            "URL": "https://dl.acm.org/doi/10.1145/3676536.3676659"
+          }
+        },
+        "abstract": null
+      },
+      {
+        "title": [
+          "SPIN: Accelerating Large Language Model Inference with Heterogeneous Speculative Models"
+        ],
+        "DOI": "10.1109/infocom55648.2025.11044522",
+        "author": [
+          {
+            "given": "Fahao",
+            "family": "Chen",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "School of Computer Science and Engineering, The University of Aizu,Japan"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Peng",
+            "family": "Li",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "School of Cyber Science and Engineering, Xi&#x0027;an Jiaotong University,China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Tom H.",
+            "family": "Luan",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "School of Cyber Science and Engineering, Xi&#x0027;an Jiaotong University,China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Zhou",
+            "family": "Su",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "School of Cyber Science and Engineering, Xi&#x0027;an Jiaotong University,China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Jing",
+            "family": "Deng",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of North Carolina at Greensboro,Department of Computer Science,USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2025,
+              5,
+              19
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2025,
+              5,
+              19
+            ]
+          ]
+        },
+        "container-title": [
+          "IEEE INFOCOM 2025 - IEEE Conference on Computer Communications"
+        ],
+        "volume": null,
+        "issue": null,
+        "page": "1-10",
+        "type": "proceedings-article",
+        "URL": "https://doi.org/10.1109/infocom55648.2025.11044522",
+        "resource": {
+          "primary": {
+            "URL": "https://ieeexplore.ieee.org/document/11044522/"
+          }
+        },
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "key": "chen2024sequoia",
+    "kind": "query",
+    "seed": "Sequoia Scalable Robust and Hardware-aware Speculative Decoding",
+    "url": "https://api.crossref.org/works?rows=3&query.title=Sequoia%20Scalable%20Robust%20and%20Hardware-aware%20Speculative%20Decoding",
+    "status": 200,
+    "sha256": "74be45e3d5e2e6640474b161219277c2ec8ca5d21615d973f04c13554331d6c9",
+    "bytes": 6438,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "Sequoia: Scalable and Robust Speculative Decoding"
+        ],
+        "DOI": "10.52202/079017-4116",
+        "author": [
+          {
+            "given": "Zhuoming",
+            "family": "Chen",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Avner",
+            "family": "May",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Ruslan",
+            "family": "Svirschevski",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Yuhsun",
+            "family": "Huang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Max",
+            "family": "Ryabinin",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Zhihao",
+            "family": "Jia",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Beidi",
+            "family": "Chen",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2024
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2024
+            ]
+          ]
+        },
+        "container-title": [
+          "Advances in Neural Information Processing Systems 37"
+        ],
+        "volume": null,
+        "issue": null,
+        "page": "129531-129563",
+        "type": "proceedings-article",
+        "URL": "https://doi.org/10.52202/079017-4116",
+        "resource": {
+          "primary": {
+            "URL": "http://www.proceedings.com/079017-4116.html"
+          }
+        },
+        "abstract": null
+      },
+      {
+        "title": [
+          "Speculative Safety-Aware Decoding"
+        ],
+        "DOI": "10.18653/v1/2025.emnlp-main.648",
+        "author": [
+          {
+            "given": "Xuekang",
+            "family": "Wang",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Shengyu",
+            "family": "Zhu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Xueqi",
+            "family": "Cheng",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2025
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2025
+            ]
+          ]
+        },
+        "container-title": [
+          "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+        ],
+        "volume": null,
+        "issue": null,
+        "page": "12838-12852",
+        "type": "proceedings-article",
+        "URL": "https://doi.org/10.18653/v1/2025.emnlp-main.648",
+        "resource": {
+          "primary": {
+            "URL": "https://aclanthology.org/2025.emnlp-main.648"
+          }
+        },
+        "abstract": null
+      },
+      {
+        "title": [
+          "SSSD: Simply-Scalable Speculative Decoding"
+        ],
+        "DOI": "10.18653/v1/2026.acl-long.1530",
+        "author": [
+          {
+            "given": "Michele",
+            "family": "Marzollo",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Jiawei",
+            "family": "Zhuang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Niklas",
+            "family": "Roemer",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Niklas",
+            "family": "Zwingenberger",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Lorenz K",
+            "family": "Muller",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Lukas",
+            "family": "Cavigelli",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2026
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2026
+            ]
+          ]
+        },
+        "container-title": [
+          "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+        ],
+        "volume": null,
+        "issue": null,
+        "page": "33123-33139",
+        "type": "proceedings-article",
+        "URL": "https://doi.org/10.18653/v1/2026.acl-long.1530",
+        "resource": {
+          "primary": {
+            "URL": "https://aclanthology.org/2026.acl-long.1530"
+          }
+        },
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "key": "ouyang2018",
+    "kind": "doi",
+    "seed": "10.1109/JSAC.2018.2869954",
+    "url": "https://api.crossref.org/works/10.1109/JSAC.2018.2869954",
+    "status": 200,
+    "sha256": "5b2634d4be2e8686987b3188415762dc3c1033b3d914c90c4221d54143ece7bb",
+    "bytes": 7682,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "Follow Me at the Edge: Mobility-Aware Dynamic Service Placement for Mobile Edge Computing"
+        ],
+        "DOI": "10.1109/jsac.2018.2869954",
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0002-9380-7238",
+            "authenticated-orcid": false,
+            "given": "Tao",
+            "family": "Ouyang",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Zhi",
+            "family": "Zhou",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-9943-6020",
+            "authenticated-orcid": false,
+            "given": "Xu",
+            "family": "Chen",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2018,
+              10
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2018,
+              10
+            ]
+          ]
+        },
+        "container-title": [
+          "IEEE Journal on Selected Areas in Communications"
+        ],
+        "volume": "36",
+        "issue": "10",
+        "page": "2333-2345",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1109/jsac.2018.2869954",
+        "resource": {
+          "primary": {
+            "URL": "https://ieeexplore.ieee.org/document/8463562/"
+          }
+        },
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "key": "lecun1998",
+    "kind": "doi",
+    "seed": "10.1109/5.726791",
+    "url": "https://api.crossref.org/works/10.1109/5.726791",
+    "status": 200,
+    "sha256": "d58390a2dc42d3413ed540c6ec6a5b37e5c1fca9f23e315adc24d742d9653ff7",
+    "bytes": 16806,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "Gradient-based learning applied to document recognition"
+        ],
+        "DOI": "10.1109/5.726791",
+        "author": [
+          {
+            "given": "Y.",
+            "family": "Lecun",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "L.",
+            "family": "Bottou",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Y.",
+            "family": "Bengio",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "P.",
+            "family": "Haffner",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              1998
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              1998
+            ]
+          ]
+        },
+        "container-title": [
+          "Proceedings of the IEEE"
+        ],
+        "volume": "86",
+        "issue": "11",
+        "page": "2278-2324",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1109/5.726791",
+        "resource": {
+          "primary": {
+            "URL": "http://ieeexplore.ieee.org/document/726791/"
+          }
+        },
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "key": "krizhevsky2012",
+    "kind": "url",
+    "seed": "https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks",
+    "url": "https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks",
+    "status": 200,
+    "sha256": "4675f6b5d80a2604795817a56033b47b7dd2b5d22a93e52b8ec0658fc7c81bca",
+    "bytes": 8974,
+    "encoding": "utf-8",
+    "page_title": [
+      "ImageNet Classification with Deep Convolutional Neural Networks"
+    ],
+    "citation_meta": [
+      [
+        "citation_title",
+        "ImageNet Classification with Deep Convolutional Neural Networks"
+      ],
+      [
+        "citation_author",
+        "Krizhevsky, Alex"
+      ],
+      [
+        "citation_author",
+        "Sutskever, Ilya"
+      ],
+      [
+        "citation_author",
+        "Hinton, Geoffrey E."
+      ],
+      [
+        "citation_journal_title",
+        "Advances in Neural Information Processing Systems"
+      ],
+      [
+        "citation_volume",
+        "25"
+      ],
+      [
+        "citation_pdf_url",
+        "https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf"
+      ],
+      [
+        "citation_publication_date",
+        "2012"
+      ]
+    ]
+  },
+  {
+    "key": "mcmahan2017",
+    "kind": "url",
+    "seed": "https://proceedings.mlr.press/v54/mcmahan17a.html",
+    "url": "https://proceedings.mlr.press/v54/mcmahan17a.html",
+    "status": 200,
+    "sha256": "1297343d64424a8234d881d2afff34fe4b080bd44a8fc38945497d8fbb208caa",
+    "bytes": 16071,
+    "encoding": "utf-8",
+    "page_title": [
+      "Communication-Efficient Learning of Deep Networks from Decentralized Data"
+    ],
+    "citation_meta": [
+      [
+        "citation_publisher",
+        "PMLR"
+      ],
+      [
+        "citation_title",
+        "Communication-Efficient Learning of Deep Networks from Decentralized Data"
+      ],
+      [
+        "citation_language",
+        "en"
+      ],
+      [
+        "citation_abstract_html_url",
+        "https://proceedings.mlr.press/v54/mcmahan17a.html"
+      ],
+      [
+        "citation_pdf_url",
+        "http://proceedings.mlr.press/v54/mcmahan17a/mcmahan17a.pdf"
+      ],
+      [
+        "citation_firstpage",
+        "1273"
+      ],
+      [
+        "citation_lastpage",
+        "1282"
+      ],
+      [
+        "citation_author",
+        "Brendan McMahan"
+      ],
+      [
+        "citation_author",
+        "Eider Moore"
+      ],
+      [
+        "citation_author",
+        "Daniel Ramage"
+      ],
+      [
+        "citation_author",
+        "Seth Hampson"
+      ],
+      [
+        "citation_author",
+        "Blaise Aguera y Arcas"
+      ],
+      [
+        "citation_publication_date",
+        "2017/04/10"
+      ],
+      [
+        "citation_inbook_title",
+        "Artificial Intelligence and Statistics"
+      ],
+      [
+        "citation_conference_title",
+        "Artificial Intelligence and Statistics"
+      ],
+      [
+        "citation_issn",
+        "2640-3498"
+      ]
+    ]
+  },
+  {
+    "key": "karimireddy2020",
+    "kind": "url",
+    "seed": "https://proceedings.mlr.press/v119/karimireddy20a.html",
+    "url": "https://proceedings.mlr.press/v119/karimireddy20a.html",
+    "status": 200,
+    "sha256": "ab8c615349975a58a71f0fd28bca66aa5c4095914c1979ea6377a85a267b76b2",
+    "bytes": 15815,
+    "encoding": "utf-8",
+    "page_title": [
+      "SCAFFOLD: Stochastic Controlled Averaging for Federated Learning"
+    ],
+    "citation_meta": [
+      [
+        "citation_publisher",
+        "PMLR"
+      ],
+      [
+        "citation_title",
+        "SCAFFOLD: Stochastic Controlled Averaging for Federated Learning"
+      ],
+      [
+        "citation_language",
+        "en"
+      ],
+      [
+        "citation_abstract_html_url",
+        "https://proceedings.mlr.press/v119/karimireddy20a.html"
+      ],
+      [
+        "citation_pdf_url",
+        "http://proceedings.mlr.press/v119/karimireddy20a/karimireddy20a.pdf"
+      ],
+      [
+        "citation_firstpage",
+        "5132"
+      ],
+      [
+        "citation_lastpage",
+        "5143"
+      ],
+      [
+        "citation_author",
+        "Sai Praneeth Karimireddy"
+      ],
+      [
+        "citation_author",
+        "Satyen Kale"
+      ],
+      [
+        "citation_author",
+        "Mehryar Mohri"
+      ],
+      [
+        "citation_author",
+        "Sashank Reddi"
+      ],
+      [
+        "citation_author",
+        "Sebastian Stich"
+      ],
+      [
+        "citation_author",
+        "Ananda Theertha Suresh"
+      ],
+      [
+        "citation_publication_date",
+        "2020/11/21"
+      ],
+      [
+        "citation_inbook_title",
+        "International Conference on Machine Learning"
+      ],
+      [
+        "citation_conference_title",
+        "International Conference on Machine Learning"
+      ],
+      [
+        "citation_issn",
+        "2640-3498"
+      ]
+    ]
+  },
+  {
+    "key": "leviathan2023",
+    "kind": "url",
+    "seed": "https://proceedings.mlr.press/v202/leviathan23a.html",
+    "url": "https://proceedings.mlr.press/v202/leviathan23a.html",
+    "status": 200,
+    "sha256": "9b2d5cf4c7ad7e6010659509de3452487d413d8452b2922c54db6540c23f53de",
+    "bytes": 15133,
+    "encoding": "utf-8",
+    "page_title": [
+      "Fast Inference from Transformers via Speculative Decoding"
+    ],
+    "citation_meta": [
+      [
+        "citation_publisher",
+        "PMLR"
+      ],
+      [
+        "citation_title",
+        "Fast Inference from Transformers via Speculative Decoding"
+      ],
+      [
+        "citation_language",
+        "en"
+      ],
+      [
+        "citation_abstract_html_url",
+        "https://proceedings.mlr.press/v202/leviathan23a.html"
+      ],
+      [
+        "citation_pdf_url",
+        "https://proceedings.mlr.press/v202/leviathan23a/leviathan23a.pdf"
+      ],
+      [
+        "citation_firstpage",
+        "19274"
+      ],
+      [
+        "citation_lastpage",
+        "19286"
+      ],
+      [
+        "citation_author",
+        "Yaniv Leviathan"
+      ],
+      [
+        "citation_author",
+        "Matan Kalman"
+      ],
+      [
+        "citation_author",
+        "Yossi Matias"
+      ],
+      [
+        "citation_publication_date",
+        "2023/07/03"
+      ],
+      [
+        "citation_inbook_title",
+        "International Conference on Machine Learning"
+      ],
+      [
+        "citation_conference_title",
+        "International Conference on Machine Learning"
+      ],
+      [
+        "citation_issn",
+        "2640-3498"
+      ]
+    ]
+  },
+  {
+    "key": "li2020fedprox",
+    "kind": "url",
+    "seed": "https://proceedings.mlsys.org/paper_files/paper/2020/hash/1f5fe83998a09396ebe6477d9475ba0c-Abstract.html",
+    "url": "https://proceedings.mlsys.org/paper_files/paper/2020/hash/1f5fe83998a09396ebe6477d9475ba0c-Abstract.html",
+    "status": 200,
+    "sha256": "8249737ca434aed642ada5e644570fdd3d201ab1a9cf9835addd2699ded2707c",
+    "bytes": 9836,
+    "encoding": "utf-8",
+    "page_title": [
+      "Federated Optimization in Heterogeneous Networks"
+    ],
+    "citation_meta": [
+      [
+        "citation_title",
+        "Federated Optimization in Heterogeneous Networks"
+      ],
+      [
+        "citation_author",
+        "Li, Tian"
+      ],
+      [
+        "citation_author",
+        "Sahu, Anit Kumar"
+      ],
+      [
+        "citation_author",
+        "Zaheer, Manzil"
+      ],
+      [
+        "citation_author",
+        "Sanjabi, Maziar"
+      ],
+      [
+        "citation_author",
+        "Talwalkar, Ameet"
+      ],
+      [
+        "citation_author",
+        "Smith, Virginia"
+      ],
+      [
+        "citation_journal_title",
+        "Proceedings of Machine Learning and Systems"
+      ],
+      [
+        "citation_volume",
+        "2"
+      ],
+      [
+        "citation_firstpage",
+        "429"
+      ],
+      [
+        "citation_lastpage",
+        "450"
+      ],
+      [
+        "citation_pdf_url",
+        "https://proceedings.mlsys.org/paper_files/paper/2020/file/1f5fe83998a09396ebe6477d9475ba0c-Paper.pdf"
+      ],
+      [
+        "citation_publication_date",
+        "2020-03-15"
+      ]
+    ]
+  },
+  {
+    "key": "schulman2017",
+    "kind": "url",
+    "seed": "https://arxiv.org/abs/1707.06347",
+    "url": "https://arxiv.org/abs/1707.06347",
+    "status": 200,
+    "sha256": "3a19e2fe2f2886eaaccf759093f7a0eadefd632a33d824ff83b86ba8eb01c114",
+    "bytes": 42489,
+    "encoding": "utf-8",
+    "page_title": [
+      "[1707.06347] Proximal Policy Optimization Algorithms"
+    ],
+    "citation_meta": [
+      [
+        "citation_title",
+        "Proximal Policy Optimization Algorithms"
+      ],
+      [
+        "citation_author",
+        "Schulman, John"
+      ],
+      [
+        "citation_author",
+        "Wolski, Filip"
+      ],
+      [
+        "citation_author",
+        "Dhariwal, Prafulla"
+      ],
+      [
+        "citation_author",
+        "Radford, Alec"
+      ],
+      [
+        "citation_author",
+        "Klimov, Oleg"
+      ],
+      [
+        "citation_date",
+        "2017/07/20"
+      ],
+      [
+        "citation_online_date",
+        "2017/08/28"
+      ],
+      [
+        "citation_pdf_url",
+        "https://arxiv.org/pdf/1707.06347"
+      ],
+      [
+        "citation_arxiv_id",
+        "1707.06347"
+      ],
+      [
+        "citation_abstract",
+        "We propose a new family of policy gradient methods for reinforcement learning, which alternate between sampling data through interaction with the environment, and optimizing a &#34;surrogate&#34; objective function using stochastic gradient ascent. Whereas standard policy gradient methods perform one gradient update per data sample, we propose a novel objective function that enables multiple epochs of minibatch updates. The new methods, which we call proximal policy optimization (PPO), have some of the benefits of trust region policy optimization (TRPO), but they are much simpler to implement, more general, and have better sample complexity (empirically). Our experiments test PPO on a collection of benchmark tasks, including simulated robotic locomotion and Atari game playing, and we show that PPO outperforms other online policy gradient methods, and overall strikes a favorable balance between sample complexity, simplicity, and wall-time."
+      ]
+    ]
+  },
+  {
+    "key": "chen2023",
+    "kind": "url",
+    "seed": "https://arxiv.org/abs/2302.01318",
+    "url": "https://arxiv.org/abs/2302.01318",
+    "status": 200,
+    "sha256": "8c4a67f17eb231ded464995e862d11b90fca815996a57afdfbdf36307b77220c",
+    "bytes": 40250,
+    "encoding": "utf-8",
+    "page_title": [
+      "[2302.01318] Accelerating Large Language Model Decoding with Speculative Sampling"
+    ],
+    "citation_meta": [
+      [
+        "citation_title",
+        "Accelerating Large Language Model Decoding with Speculative Sampling"
+      ],
+      [
+        "citation_author",
+        "Chen, Charlie"
+      ],
+      [
+        "citation_author",
+        "Borgeaud, Sebastian"
+      ],
+      [
+        "citation_author",
+        "Irving, Geoffrey"
+      ],
+      [
+        "citation_author",
+        "Lespiau, Jean-Baptiste"
+      ],
+      [
+        "citation_author",
+        "Sifre, Laurent"
+      ],
+      [
+        "citation_author",
+        "Jumper, John"
+      ],
+      [
+        "citation_date",
+        "2023/02/02"
+      ],
+      [
+        "citation_online_date",
+        "2023/02/02"
+      ],
+      [
+        "citation_pdf_url",
+        "https://arxiv.org/pdf/2302.01318"
+      ],
+      [
+        "citation_arxiv_id",
+        "2302.01318"
+      ],
+      [
+        "citation_abstract",
+        "We present speculative sampling, an algorithm for accelerating transformer decoding by enabling the generation of multiple tokens from each transformer call. Our algorithm relies on the observation that the latency of parallel scoring of short continuations, generated by a faster but less powerful draft model, is comparable to that of sampling a single token from the larger target model. This is combined with a novel modified rejection sampling scheme which preserves the distribution of the target model within hardware numerics. We benchmark speculative sampling with Chinchilla, a 70 billion parameter language model, achieving a 2-2.5x decoding speedup in a distributed setup, without compromising the sample quality or making modifications to the model itself."
+      ]
+    ]
+  },
+  {
+    "key": "cai2024",
+    "kind": "url",
+    "seed": "https://arxiv.org/abs/2401.10774",
+    "url": "https://arxiv.org/abs/2401.10774",
+    "status": 200,
+    "sha256": "27b92967e1ea79a54815e0b0f595d3090e6b832b868a8344ef5214d6d38c4e2f",
+    "bytes": 45392,
+    "encoding": "utf-8",
+    "page_title": [
+      "[2401.10774] Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads"
+    ],
+    "citation_meta": [
+      [
+        "citation_title",
+        "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads"
+      ],
+      [
+        "citation_author",
+        "Cai, Tianle"
+      ],
+      [
+        "citation_author",
+        "Li, Yuhong"
+      ],
+      [
+        "citation_author",
+        "Geng, Zhengyang"
+      ],
+      [
+        "citation_author",
+        "Peng, Hongwu"
+      ],
+      [
+        "citation_author",
+        "Lee, Jason D."
+      ],
+      [
+        "citation_author",
+        "Chen, Deming"
+      ],
+      [
+        "citation_author",
+        "Dao, Tri"
+      ],
+      [
+        "citation_date",
+        "2024/01/19"
+      ],
+      [
+        "citation_online_date",
+        "2024/06/14"
+      ],
+      [
+        "citation_pdf_url",
+        "https://arxiv.org/pdf/2401.10774"
+      ],
+      [
+        "citation_arxiv_id",
+        "2401.10774"
+      ],
+      [
+        "citation_abstract",
+        "Large Language Models (LLMs) employ auto-regressive decoding that requires sequential computation, with each step reliant on the previous one&#39;s output. This creates a bottleneck as each step necessitates moving the full model parameters from High-Bandwidth Memory (HBM) to the accelerator&#39;s cache. While methods such as speculative decoding have been suggested to address this issue, their implementation is impeded by the challenges associated with acquiring and maintaining a separate draft model. In this paper, we present Medusa, an efficient method that augments LLM inference by adding extra decoding heads to predict multiple subsequent tokens in parallel. Using a tree-based attention mechanism, Medusa constructs multiple candidate continuations and verifies them simultaneously in each decoding step. By leveraging parallel processing, Medusa substantially reduces the number of decoding steps required. We present two levels of fine-tuning procedures for Medusa to meet the needs of different use cases: Medusa-1: Medusa is directly fine-tuned on top of a frozen backbone LLM, enabling lossless inference acceleration. Medusa-2: Medusa is fine-tuned together with the backbone LLM, enabling better prediction accuracy of Medusa heads and higher speedup but needing a special training recipe that preserves the backbone model&#39;s capabilities. Moreover, we propose several extensions that improve or expand the utility of Medusa, including a self-distillation to handle situations where no training data is available and a typical acceptance scheme to boost the acceptance rate while maintaining generation quality. We evaluate Medusa on models of various sizes and training procedures. Our experiments demonstrate that Medusa-1 can achieve over 2.2x speedup without compromising generation quality, while Medusa-2 further improves the speedup to 2.3-3.6x."
+      ]
+    ]
+  },
+  {
+    "key": "li2024",
+    "kind": "url",
+    "seed": "https://arxiv.org/abs/2401.15077",
+    "url": "https://arxiv.org/abs/2401.15077",
+    "status": 200,
+    "sha256": "3605a135fc153aa2dc3eba29d107fa4c990ce9d06251bbe1dfa00d699207a5e5",
+    "bytes": 42120,
+    "encoding": "utf-8",
+    "page_title": [
+      "[2401.15077] EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty"
+    ],
+    "citation_meta": [
+      [
+        "citation_title",
+        "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty"
+      ],
+      [
+        "citation_author",
+        "Li, Yuhui"
+      ],
+      [
+        "citation_author",
+        "Wei, Fangyun"
+      ],
+      [
+        "citation_author",
+        "Zhang, Chao"
+      ],
+      [
+        "citation_author",
+        "Zhang, Hongyang"
+      ],
+      [
+        "citation_date",
+        "2024/01/26"
+      ],
+      [
+        "citation_online_date",
+        "2025/03/04"
+      ],
+      [
+        "citation_pdf_url",
+        "https://arxiv.org/pdf/2401.15077"
+      ],
+      [
+        "citation_arxiv_id",
+        "2401.15077"
+      ],
+      [
+        "citation_abstract",
+        "Autoregressive decoding makes the inference of Large Language Models (LLMs) time-consuming. In this paper, we reconsider speculative sampling and derive two key observations. Firstly, autoregression at the feature (second-to-top-layer) level is more straightforward than at the token level. Secondly, the inherent uncertainty in feature (second-to-top-layer) level autoregression constrains its performance. Based on these insights, we introduce EAGLE (Extrapolation Algorithm for Greater Language-model Efficiency), a simple yet highly efficient speculative sampling framework. By incorporating a token sequence advanced by one time step, EAGLE effectively resolves the uncertainty, enabling precise second-to-top-layer feature prediction with minimal overhead. We conducted comprehensive evaluations of EAGLE, including all models from the Vicuna and LLaMA2-Chat series, the MoE model Mixtral 8x7B Instruct, and tasks in dialogue, code generation, mathematical reasoning, and instruction following. For LLaMA2-Chat 70B, EAGLE achieved a latency speedup ratio of 2.7x-3.5x, doubled throughput, while maintaining the distribution of the generated text."
+      ]
+    ]
+  },
+  {
+    "key": "li2024eagle2",
+    "kind": "url",
+    "seed": "https://aclanthology.org/2024.emnlp-main.422/",
+    "url": "https://aclanthology.org/2024.emnlp-main.422/",
+    "status": 200,
+    "sha256": "09d6ec0357043f13dd8dc89d75bc39b01d53aafe4046de861cb78327f97c1aa7",
+    "bytes": 42014,
+    "encoding": "utf-8",
+    "page_title": [
+      "EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees - ACL Anthology"
+    ],
+    "citation_meta": []
+  },
+  {
+    "key": "qwen2024",
+    "kind": "url",
+    "seed": "https://arxiv.org/abs/2412.15115",
+    "url": "https://arxiv.org/abs/2412.15115",
+    "status": 200,
+    "sha256": "0f8c331e73817eefeb222aa5be49c515aed4c3ab74829555f8e0b2cde03c5be1",
+    "bytes": 49064,
+    "encoding": "utf-8",
+    "page_title": [
+      "[2412.15115] Qwen2.5 Technical Report"
+    ],
+    "citation_meta": [
+      [
+        "citation_title",
+        "Qwen2.5 Technical Report"
+      ],
+      [
+        "citation_author",
+        "Qwen"
+      ],
+      [
+        "citation_author",
+        ":"
+      ],
+      [
+        "citation_author",
+        "Yang, An"
+      ],
+      [
+        "citation_author",
+        "Yang, Baosong"
+      ],
+      [
+        "citation_author",
+        "Zhang, Beichen"
+      ],
+      [
+        "citation_author",
+        "Hui, Binyuan"
+      ],
+      [
+        "citation_author",
+        "Zheng, Bo"
+      ],
+      [
+        "citation_author",
+        "Yu, Bowen"
+      ],
+      [
+        "citation_author",
+        "Li, Chengyuan"
+      ],
+      [
+        "citation_author",
+        "Liu, Dayiheng"
+      ],
+      [
+        "citation_author",
+        "Huang, Fei"
+      ],
+      [
+        "citation_author",
+        "Wei, Haoran"
+      ],
+      [
+        "citation_author",
+        "Lin, Huan"
+      ],
+      [
+        "citation_author",
+        "Yang, Jian"
+      ],
+      [
+        "citation_author",
+        "Tu, Jianhong"
+      ],
+      [
+        "citation_author",
+        "Zhang, Jianwei"
+      ],
+      [
+        "citation_author",
+        "Yang, Jianxin"
+      ],
+      [
+        "citation_author",
+        "Yang, Jiaxi"
+      ],
+      [
+        "citation_author",
+        "Zhou, Jingren"
+      ],
+      [
+        "citation_author",
+        "Lin, Junyang"
+      ],
+      [
+        "citation_author",
+        "Dang, Kai"
+      ],
+      [
+        "citation_author",
+        "Lu, Keming"
+      ],
+      [
+        "citation_author",
+        "Bao, Keqin"
+      ],
+      [
+        "citation_author",
+        "Yang, Kexin"
+      ],
+      [
+        "citation_author",
+        "Yu, Le"
+      ],
+      [
+        "citation_author",
+        "Li, Mei"
+      ],
+      [
+        "citation_author",
+        "Xue, Mingfeng"
+      ],
+      [
+        "citation_author",
+        "Zhang, Pei"
+      ],
+      [
+        "citation_author",
+        "Zhu, Qin"
+      ],
+      [
+        "citation_author",
+        "Men, Rui"
+      ],
+      [
+        "citation_author",
+        "Lin, Runji"
+      ],
+      [
+        "citation_author",
+        "Li, Tianhao"
+      ],
+      [
+        "citation_author",
+        "Tang, Tianyi"
+      ],
+      [
+        "citation_author",
+        "Xia, Tingyu"
+      ],
+      [
+        "citation_author",
+        "Ren, Xingzhang"
+      ],
+      [
+        "citation_author",
+        "Ren, Xuancheng"
+      ],
+      [
+        "citation_author",
+        "Fan, Yang"
+      ],
+      [
+        "citation_author",
+        "Su, Yang"
+      ],
+      [
+        "citation_author",
+        "Zhang, Yichang"
+      ],
+      [
+        "citation_author",
+        "Wan, Yu"
+      ],
+      [
+        "citation_author",
+        "Liu, Yuqiong"
+      ],
+      [
+        "citation_author",
+        "Cui, Zeyu"
+      ],
+      [
+        "citation_author",
+        "Zhang, Zhenru"
+      ],
+      [
+        "citation_author",
+        "Qiu, Zihan"
+      ],
+      [
+        "citation_date",
+        "2024/12/19"
+      ],
+      [
+        "citation_online_date",
+        "2025/01/03"
+      ],
+      [
+        "citation_pdf_url",
+        "https://arxiv.org/pdf/2412.15115"
+      ],
+      [
+        "citation_arxiv_id",
+        "2412.15115"
+      ],
+      [
+        "citation_abstract",
+        "In this report, we introduce Qwen2.5, a comprehensive series of large language models (LLMs) designed to meet diverse needs. Compared to previous iterations, Qwen 2.5 has been significantly improved during both the pre-training and post-training stages. In terms of pre-training, we have scaled the high-quality pre-training datasets from the previous 7 trillion tokens to 18 trillion tokens. This provides a strong foundation for common sense, expert knowledge, and reasoning capabilities. In terms of post-training, we implement intricate supervised finetuning with over 1 million samples, as well as multistage reinforcement learning. Post-training techniques enhance human preference, and notably improve long text generation, structural data analysis, and instruction following. To handle diverse and varied use cases effectively, we present Qwen2.5 LLM series in rich sizes. Open-weight offerings include base and instruction-tuned models, with quantized versions available. In addition, for hosted solutions, the proprietary models currently include two mixture-of-experts (MoE) variants: Qwen2.5-Turbo and Qwen2.5-Plus, both available from Alibaba Cloud Model Studio. Qwen2.5 has demonstrated top-tier performance on a wide range of benchmarks evaluating language understanding, reasoning, mathematics, coding, human preference alignment, etc. Specifically, the open-weight flagship Qwen2.5-72B-Instruct outperforms a number of open and proprietary models and demonstrates competitive performance to the state-of-the-art open-weight model, Llama-3-405B-Instruct, which is around 5 times larger. Qwen2.5-Turbo and Qwen2.5-Plus offer superior cost-effectiveness while performing competitively against GPT-4o-mini and GPT-4o respectively. Additionally, as the foundation, Qwen2.5 models have been instrumental in training specialized models such as Qwen2.5-Math, Qwen2.5-Coder, QwQ, and multimodal models."
+      ]
+    ]
+  },
+  {
+    "key": "cobbe2021",
+    "kind": "url",
+    "seed": "https://arxiv.org/abs/2110.14168",
+    "url": "https://arxiv.org/abs/2110.14168",
+    "status": 200,
+    "sha256": "ea9c1057f32796ff8181e23c8d06881d1afbfbbafca95b1b25a62491856e6e54",
+    "bytes": 43750,
+    "encoding": "utf-8",
+    "page_title": [
+      "[2110.14168] Training Verifiers to Solve Math Word Problems"
+    ],
+    "citation_meta": [
+      [
+        "citation_title",
+        "Training Verifiers to Solve Math Word Problems"
+      ],
+      [
+        "citation_author",
+        "Cobbe, Karl"
+      ],
+      [
+        "citation_author",
+        "Kosaraju, Vineet"
+      ],
+      [
+        "citation_author",
+        "Bavarian, Mohammad"
+      ],
+      [
+        "citation_author",
+        "Chen, Mark"
+      ],
+      [
+        "citation_author",
+        "Jun, Heewoo"
+      ],
+      [
+        "citation_author",
+        "Kaiser, Lukasz"
+      ],
+      [
+        "citation_author",
+        "Plappert, Matthias"
+      ],
+      [
+        "citation_author",
+        "Tworek, Jerry"
+      ],
+      [
+        "citation_author",
+        "Hilton, Jacob"
+      ],
+      [
+        "citation_author",
+        "Nakano, Reiichiro"
+      ],
+      [
+        "citation_author",
+        "Hesse, Christopher"
+      ],
+      [
+        "citation_author",
+        "Schulman, John"
+      ],
+      [
+        "citation_date",
+        "2021/10/27"
+      ],
+      [
+        "citation_online_date",
+        "2021/11/18"
+      ],
+      [
+        "citation_pdf_url",
+        "https://arxiv.org/pdf/2110.14168"
+      ],
+      [
+        "citation_arxiv_id",
+        "2110.14168"
+      ],
+      [
+        "citation_abstract",
+        "State-of-the-art language models can match human performance on many tasks, but they still struggle to robustly perform multi-step mathematical reasoning. To diagnose the failures of current models and support research, we introduce GSM8K, a dataset of 8.5K high quality linguistically diverse grade school math word problems. We find that even the largest transformer models fail to achieve high test performance, despite the conceptual simplicity of this problem distribution. To increase performance, we propose training verifiers to judge the correctness of model completions. At test time, we generate many candidate solutions and select the one ranked highest by the verifier. We demonstrate that verification significantly improves performance on GSM8K, and we provide strong empirical evidence that verification scales more effectively with increased data than a finetuning baseline."
+      ]
+    ]
+  },
+  {
+    "key": "chen2021code",
+    "kind": "url",
+    "seed": "https://arxiv.org/abs/2107.03374",
+    "url": "https://arxiv.org/abs/2107.03374",
+    "status": 200,
+    "sha256": "a3c4f548b0712ae6efeb3a4af3ebce52a8296274c35cf293fef8ca28d04fbd15",
+    "bytes": 51693,
+    "encoding": "utf-8",
+    "page_title": [
+      "[2107.03374] Evaluating Large Language Models Trained on Code"
+    ],
+    "citation_meta": [
+      [
+        "citation_title",
+        "Evaluating Large Language Models Trained on Code"
+      ],
+      [
+        "citation_author",
+        "Chen, Mark"
+      ],
+      [
+        "citation_author",
+        "Tworek, Jerry"
+      ],
+      [
+        "citation_author",
+        "Jun, Heewoo"
+      ],
+      [
+        "citation_author",
+        "Yuan, Qiming"
+      ],
+      [
+        "citation_author",
+        "Pinto, Henrique Ponde de Oliveira"
+      ],
+      [
+        "citation_author",
+        "Kaplan, Jared"
+      ],
+      [
+        "citation_author",
+        "Edwards, Harri"
+      ],
+      [
+        "citation_author",
+        "Burda, Yuri"
+      ],
+      [
+        "citation_author",
+        "Joseph, Nicholas"
+      ],
+      [
+        "citation_author",
+        "Brockman, Greg"
+      ],
+      [
+        "citation_author",
+        "Ray, Alex"
+      ],
+      [
+        "citation_author",
+        "Puri, Raul"
+      ],
+      [
+        "citation_author",
+        "Krueger, Gretchen"
+      ],
+      [
+        "citation_author",
+        "Petrov, Michael"
+      ],
+      [
+        "citation_author",
+        "Khlaaf, Heidy"
+      ],
+      [
+        "citation_author",
+        "Sastry, Girish"
+      ],
+      [
+        "citation_author",
+        "Mishkin, Pamela"
+      ],
+      [
+        "citation_author",
+        "Chan, Brooke"
+      ],
+      [
+        "citation_author",
+        "Gray, Scott"
+      ],
+      [
+        "citation_author",
+        "Ryder, Nick"
+      ],
+      [
+        "citation_author",
+        "Pavlov, Mikhail"
+      ],
+      [
+        "citation_author",
+        "Power, Alethea"
+      ],
+      [
+        "citation_author",
+        "Kaiser, Lukasz"
+      ],
+      [
+        "citation_author",
+        "Bavarian, Mohammad"
+      ],
+      [
+        "citation_author",
+        "Winter, Clemens"
+      ],
+      [
+        "citation_author",
+        "Tillet, Philippe"
+      ],
+      [
+        "citation_author",
+        "Such, Felipe Petroski"
+      ],
+      [
+        "citation_author",
+        "Cummings, Dave"
+      ],
+      [
+        "citation_author",
+        "Plappert, Matthias"
+      ],
+      [
+        "citation_author",
+        "Chantzis, Fotios"
+      ],
+      [
+        "citation_author",
+        "Barnes, Elizabeth"
+      ],
+      [
+        "citation_author",
+        "Herbert-Voss, Ariel"
+      ],
+      [
+        "citation_author",
+        "Guss, William Hebgen"
+      ],
+      [
+        "citation_author",
+        "Nichol, Alex"
+      ],
+      [
+        "citation_author",
+        "Paino, Alex"
+      ],
+      [
+        "citation_author",
+        "Tezak, Nikolas"
+      ],
+      [
+        "citation_author",
+        "Tang, Jie"
+      ],
+      [
+        "citation_author",
+        "Babuschkin, Igor"
+      ],
+      [
+        "citation_author",
+        "Balaji, Suchir"
+      ],
+      [
+        "citation_author",
+        "Jain, Shantanu"
+      ],
+      [
+        "citation_author",
+        "Saunders, William"
+      ],
+      [
+        "citation_author",
+        "Hesse, Christopher"
+      ],
+      [
+        "citation_author",
+        "Carr, Andrew N."
+      ],
+      [
+        "citation_author",
+        "Leike, Jan"
+      ],
+      [
+        "citation_author",
+        "Achiam, Josh"
+      ],
+      [
+        "citation_author",
+        "Misra, Vedant"
+      ],
+      [
+        "citation_author",
+        "Morikawa, Evan"
+      ],
+      [
+        "citation_author",
+        "Radford, Alec"
+      ],
+      [
+        "citation_author",
+        "Knight, Matthew"
+      ],
+      [
+        "citation_author",
+        "Brundage, Miles"
+      ],
+      [
+        "citation_author",
+        "Murati, Mira"
+      ],
+      [
+        "citation_author",
+        "Mayer, Katie"
+      ],
+      [
+        "citation_author",
+        "Welinder, Peter"
+      ],
+      [
+        "citation_author",
+        "McGrew, Bob"
+      ],
+      [
+        "citation_author",
+        "Amodei, Dario"
+      ],
+      [
+        "citation_author",
+        "McCandlish, Sam"
+      ],
+      [
+        "citation_author",
+        "Sutskever, Ilya"
+      ],
+      [
+        "citation_author",
+        "Zaremba, Wojciech"
+      ],
+      [
+        "citation_date",
+        "2021/07/07"
+      ],
+      [
+        "citation_online_date",
+        "2021/07/14"
+      ],
+      [
+        "citation_pdf_url",
+        "https://arxiv.org/pdf/2107.03374"
+      ],
+      [
+        "citation_arxiv_id",
+        "2107.03374"
+      ],
+      [
+        "citation_abstract",
+        "We introduce Codex, a GPT language model fine-tuned on publicly available code from GitHub, and study its Python code-writing capabilities. A distinct production version of Codex powers GitHub Copilot. On HumanEval, a new evaluation set we release to measure functional correctness for synthesizing programs from docstrings, our model solves 28.8% of the problems, while GPT-3 solves 0% and GPT-J solves 11.4%. Furthermore, we find that repeated sampling from the model is a surprisingly effective strategy for producing working solutions to difficult prompts. Using this method, we solve 70.2% of our problems with 100 samples per problem. Careful investigation of our model reveals its limitations, including difficulty with docstrings describing long chains of operations and with binding operations to variables. Finally, we discuss the potential broader impacts of deploying powerful code generation technologies, covering safety, security, and economics."
+      ]
+    ]
+  },
+  {
+    "key": "timor2025",
+    "kind": "query",
+    "seed": "Distributed Speculative Inference of Large Language Models is Provably Faster",
+    "url": "https://api.crossref.org/works?rows=3&query.title=Distributed%20Speculative%20Inference%20of%20Large%20Language%20Models%20is%20Provably%20Faster",
+    "status": 200,
+    "sha256": "d048ec44ad1e367d2b47b50f1833afa24fde139323c533e2410668461222e4cb",
+    "bytes": 12667,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "Communication-Efficient Speculative Decoding for Large Language Models Inference"
+        ],
+        "DOI": "10.1109/icct67417.2025.11374072",
+        "author": [
+          {
+            "given": "Yong",
+            "family": "Yang",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "University of Chinese Academy of Sciences,Beijing,China"
+              }
+            ],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Ting Ting",
+            "family": "Yang",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Pengcheng Laboratory,Shenzhen,China"
+              }
+            ],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Shao Shuai",
+            "family": "Gao",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Chinese Academy of Sciences,Beijing,China"
+              }
+            ],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2025,
+              10,
+              16
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2025,
+              10,
+              16
+            ]
+          ]
+        },
+        "container-title": [
+          "2025 IEEE 25th International Conference on Communication Technology (ICCT)"
+        ],
+        "volume": null,
+        "issue": null,
+        "page": "1-5",
+        "type": "proceedings-article",
+        "URL": "https://doi.org/10.1109/icct67417.2025.11374072",
+        "resource": {
+          "primary": {
+            "URL": "https://ieeexplore.ieee.org/document/11374072/"
+          }
+        },
+        "abstract": null
+      },
+      {
+        "title": [
+          "Distributed Inference Software for Large Language Models"
+        ],
+        "DOI": "10.1109/icancs65819.2025.11377729",
+        "author": [
+          {
+            "given": "Harshavardhan",
+            "family": "M G",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Artificial Intelligence and Machine Learning, Global Academy of Technology Autonomous, Affiliated to VTU,Bangalore,India"
+              }
+            ],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "P Praveen",
+            "family": "Raj",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Artificial Intelligence and Machine Learning, Global Academy of Technology Autonomous, Affiliated to VTU,Bangalore,India"
+              }
+            ],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Rishith",
+            "family": "P",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Artificial Intelligence and Machine Learning, Global Academy of Technology Autonomous, Affiliated to VTU,Bangalore,India"
+              }
+            ],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Vasugi",
+            "family": "I",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Artificial Intelligence and Machine Learning, Global Academy of Technology Autonomous, Affiliated to VTU,Bangalore,India"
+              }
+            ],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2025,
+              11,
+              14
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2025,
+              11,
+              14
+            ]
+          ]
+        },
+        "container-title": [
+          "2025 International Conference on Advances in Next-Gen Computer Science (ICANCS)"
+        ],
+        "volume": null,
+        "issue": null,
+        "page": "1-6",
+        "type": "proceedings-article",
+        "URL": "https://doi.org/10.1109/icancs65819.2025.11377729",
+        "resource": {
+          "primary": {
+            "URL": "https://ieeexplore.ieee.org/document/11377729/"
+          }
+        },
+        "abstract": null
+      },
+      {
+        "title": [
+          "SPIN: Accelerating Large Language Model Inference with Heterogeneous Speculative Models"
+        ],
+        "DOI": "10.1109/infocom55648.2025.11044522",
+        "author": [
+          {
+            "given": "Fahao",
+            "family": "Chen",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "School of Computer Science and Engineering, The University of Aizu,Japan"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Peng",
+            "family": "Li",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "School of Cyber Science and Engineering, Xi&#x0027;an Jiaotong University,China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Tom H.",
+            "family": "Luan",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "School of Cyber Science and Engineering, Xi&#x0027;an Jiaotong University,China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Zhou",
+            "family": "Su",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "School of Cyber Science and Engineering, Xi&#x0027;an Jiaotong University,China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Jing",
+            "family": "Deng",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of North Carolina at Greensboro,Department of Computer Science,USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2025,
+              5,
+              19
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2025,
+              5,
+              19
+            ]
+          ]
+        },
+        "container-title": [
+          "IEEE INFOCOM 2025 - IEEE Conference on Computer Communications"
+        ],
+        "volume": null,
+        "issue": null,
+        "page": "1-10",
+        "type": "proceedings-article",
+        "URL": "https://doi.org/10.1109/infocom55648.2025.11044522",
+        "resource": {
+          "primary": {
+            "URL": "https://ieeexplore.ieee.org/document/11044522/"
+          }
+        },
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "key": "zheng2009",
+    "kind": "query",
+    "seed": "Mining Interesting Locations and Travel Sequences From GPS Trajectories",
+    "url": "https://api.crossref.org/works?rows=3&query.title=Mining%20Interesting%20Locations%20and%20Travel%20Sequences%20From%20GPS%20Trajectories",
+    "status": 200,
+    "sha256": "c3d21065c7a3e5112b7f5b0a647cd5c1727c0d48a2a17cf4bc661fdc6fb0d869",
+    "bytes": 28391,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "Mining interesting locations and travel sequences from GPS trajectories"
+        ],
+        "DOI": "10.1145/1526709.1526816",
+        "author": [
+          {
+            "given": "Yu",
+            "family": "Zheng",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Microsoft Research Asia, Beijing, China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Lizhu",
+            "family": "Zhang",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Microsoft Research Asia, Beijing, China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Xing",
+            "family": "Xie",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Microsoft Research Asia, Beijing, China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Wei-Ying",
+            "family": "Ma",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Microsoft Research Asia, Beijing, China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2009,
+              4,
+              20
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2009,
+              4,
+              20
+            ]
+          ]
+        },
+        "container-title": [
+          "Proceedings of the 18th international conference on World wide web"
+        ],
+        "volume": null,
+        "issue": null,
+        "page": "791-800",
+        "type": "proceedings-article",
+        "URL": "https://doi.org/10.1145/1526709.1526816",
+        "resource": {
+          "primary": {
+            "URL": "https://dl.acm.org/doi/10.1145/1526709.1526816"
+          }
+        },
+        "abstract": null
+      },
+      {
+        "title": [
+          "Mining GPS data to determine interesting locations"
+        ],
+        "DOI": "10.1145/1982624.1982632",
+        "author": [
+          {
+            "given": "Sonia",
+            "family": "Khetarpaul",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "IIT Delhi, India"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Rashmi",
+            "family": "Chauhan",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Banasthali Vidyapeeth, India"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "S. K.",
+            "family": "Gupta",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "IIT Delhi, India"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "L. Venkata",
+            "family": "Subramaniam",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "IBM Research India, New Delhi"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Ullas",
+            "family": "Nambiar",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "IBM Research India, New Delhi"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2011,
+              3,
+              28
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2011,
+              3,
+              28
+            ]
+          ]
+        },
+        "container-title": [
+          "Proceedings of the 8th International Workshop on Information Integration on the Web: in conjunction with WWW 2011"
+        ],
+        "volume": null,
+        "issue": null,
+        "page": "1-6",
+        "type": "proceedings-article",
+        "URL": "https://doi.org/10.1145/1982624.1982632",
+        "resource": {
+          "primary": {
+            "URL": "https://dl.acm.org/doi/10.1145/1982624.1982632"
+          }
+        },
+        "abstract": null
+      },
+      {
+        "title": [
+          "A system for mining interesting tourist locations and travel sequences from public geo-tagged photos"
+        ],
+        "DOI": "10.1016/j.datak.2014.11.001",
+        "author": [
+          {
+            "given": "Abdul",
+            "family": "Majid",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Ling",
+            "family": "Chen",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Hamid Turab",
+            "family": "Mirza",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Ibrar",
+            "family": "Hussain",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Gencai",
+            "family": "Chen",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2015,
+              1
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2015,
+              1
+            ]
+          ]
+        },
+        "container-title": [
+          "Data &amp; Knowledge Engineering"
+        ],
+        "volume": "95",
+        "issue": null,
+        "page": "66-86",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1016/j.datak.2014.11.001",
+        "resource": {
+          "primary": {
+            "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0169023X14000962"
+          }
+        },
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "key": "zheng2010geolife",
+    "kind": "url",
+    "seed": "https://www.microsoft.com/en-us/research/publication/geolife-building-social-networks-using-human-location-history/",
+    "url": "https://www.microsoft.com/en-us/research/publication/geolife-building-social-networks-using-human-location-history/",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "key": "he2016",
+    "kind": "doi",
+    "seed": "10.1109/CVPR.2016.90",
+    "url": "https://api.crossref.org/works/10.1109/CVPR.2016.90",
+    "status": 200,
+    "sha256": "a2a31f05faeb52d41a543fa3b146de9b5759817e325a0543ab566784feff96da",
+    "bytes": 7768,
+    "encoding": null,
+    "candidates": [
+      {
+        "title": [
+          "Deep Residual Learning for Image Recognition"
+        ],
+        "DOI": "10.1109/cvpr.2016.90",
+        "author": [
+          {
+            "given": "Kaiming",
+            "family": "He",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Xiangyu",
+            "family": "Zhang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Shaoqing",
+            "family": "Ren",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Jian",
+            "family": "Sun",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2016,
+              6
+            ]
+          ]
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2016,
+              6
+            ]
+          ]
+        },
+        "container-title": [
+          "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)"
+        ],
+        "volume": null,
+        "issue": null,
+        "page": "770-778",
+        "type": "proceedings-article",
+        "URL": "https://doi.org/10.1109/cvpr.2016.90",
+        "resource": {
+          "primary": {
+            "URL": "http://ieeexplore.ieee.org/document/7780459/"
+          }
+        },
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "key": "vaswani2017",
+    "kind": "url",
+    "seed": "https://papers.nips.cc/paper/7181-attention-is-all-you-need",
+    "url": "https://papers.nips.cc/paper/7181-attention-is-all-you-need",
+    "status": 200,
+    "sha256": "dc95eb2d83d2019425a4f4886eb47f467eb56fe1facc65d14cf6b7e3f7065312",
+    "bytes": 9309,
+    "encoding": "utf-8",
+    "page_title": [
+      "Attention is All you Need"
+    ],
+    "citation_meta": [
+      [
+        "citation_title",
+        "Attention is All you Need"
+      ],
+      [
+        "citation_author",
+        "Vaswani, Ashish"
+      ],
+      [
+        "citation_author",
+        "Shazeer, Noam"
+      ],
+      [
+        "citation_author",
+        "Parmar, Niki"
+      ],
+      [
+        "citation_author",
+        "Uszkoreit, Jakob"
+      ],
+      [
+        "citation_author",
+        "Jones, Llion"
+      ],
+      [
+        "citation_author",
+        "Gomez, Aidan N."
+      ],
+      [
+        "citation_author",
+        "Kaiser, Łukasz"
+      ],
+      [
+        "citation_author",
+        "Polosukhin, Illia"
+      ],
+      [
+        "citation_journal_title",
+        "Advances in Neural Information Processing Systems"
+      ],
+      [
+        "citation_volume",
+        "30"
+      ],
+      [
+        "citation_pdf_url",
+        "https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf"
+      ],
+      [
+        "citation_publication_date",
+        "2017"
+      ]
+    ]
+  },
+  {
+    "key": "abadi2016",
+    "kind": "url",
+    "seed": "https://www.usenix.org/conference/osdi16/technical-sessions/presentation/abadi",
+    "url": "https://www.usenix.org/conference/osdi16/technical-sessions/presentation/abadi",
+    "status": 200,
+    "sha256": "8c212840ba65259668c7bd90c029af7e469df431f8d4bcdda5a885dfd67668a8",
+    "bytes": 41393,
+    "encoding": "utf-8",
+    "page_title": [
+      "TensorFlow: A System for Large-Scale Machine Learning | USENIX"
+    ],
+    "citation_meta": [
+      [
+        "citation_title",
+        "{TensorFlow}: A System for {Large-Scale} Machine Learning"
+      ],
+      [
+        "citation_author",
+        "Martin Abadi"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "abadi@google.com"
+      ],
+      [
+        "citation_author",
+        "Paul Barham"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "pbar@google.com"
+      ],
+      [
+        "citation_author",
+        "Jianmin Chen"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "jmchen@google.com"
+      ],
+      [
+        "citation_author",
+        "Zhifeng Chen"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "zhifengc@google.com"
+      ],
+      [
+        "citation_author",
+        "Andy Davis"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "andydavis@google.com"
+      ],
+      [
+        "citation_author",
+        "Jeffrey Dean"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "jeff@google.com"
+      ],
+      [
+        "citation_author",
+        "Matthieu Devin"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "mdevin@google.com"
+      ],
+      [
+        "citation_author",
+        "Sanjay Ghemawat"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "sanjay@google.com"
+      ],
+      [
+        "citation_author",
+        "Geoffrey Irving"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "geoffreyi@google.com"
+      ],
+      [
+        "citation_author",
+        "Michael Isard"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "misard@google.com"
+      ],
+      [
+        "citation_author",
+        "Manjunath Kudlur"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "keveman@google.com"
+      ],
+      [
+        "citation_author",
+        "Josh Levenberg"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "joshl@google.com"
+      ],
+      [
+        "citation_author",
+        "Rajat Monga"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "rajatmonga@google.com"
+      ],
+      [
+        "citation_author",
+        "Sherry Moore"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "sherrym@google.com"
+      ],
+      [
+        "citation_author",
+        "Derek G. Murray"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "mrry@google.com"
+      ],
+      [
+        "citation_author",
+        "Benoit Steiner"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "bsteiner@google.com"
+      ],
+      [
+        "citation_author",
+        "Paul Tucker"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "tucker@google.com"
+      ],
+      [
+        "citation_author",
+        "Vijay Vasudevan"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "vrv@google.com"
+      ],
+      [
+        "citation_author",
+        "Pete Warden"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "petewarden@google.com"
+      ],
+      [
+        "citation_author",
+        "Martin Wicke"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "wicke@google.com"
+      ],
+      [
+        "citation_author",
+        "Yuan Yu"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "yuanbyu@google.com"
+      ],
+      [
+        "citation_author",
+        "Xiaoqiang Zheng"
+      ],
+      [
+        "citation_author_institution",
+        "Google Brain"
+      ],
+      [
+        "citation_author_email",
+        "zhengxq@google.com"
+      ],
+      [
+        "citation_publication_date",
+        "2016"
+      ],
+      [
+        "citation_conference_title",
+        "12th USENIX Symposium on Operating Systems Design and Implementation (OSDI 16)"
+      ],
+      [
+        "citation_firstpage",
+        "265"
+      ],
+      [
+        "citation_lastpage",
+        "283"
+      ],
+      [
+        "citation_isbn",
+        "978-1-931971-33-1"
+      ],
+      [
+        "citation_pdf_url",
+        "https://www.usenix.org/system/files/conference/osdi16/osdi16-abadi.pdf"
+      ]
+    ]
+  },
+  {
+    "key": "cnki-zhou2021",
+    "kind": "url",
+    "seed": "https://cdmd.cnki.com.cn/Article/CDMD-10486-1021659291.htm",
+    "url": "https://cdmd.cnki.com.cn/Article/CDMD-10486-1021659291.htm",
+    "status": 200,
+    "sha256": "d0914546e6dc011ddef8e95a7f223ab89b56eb2a17313bc1ac5fbf788faae82c",
+    "bytes": 126061,
+    "encoding": "utf-8",
+    "page_title": [
+      "面向边缘计算的分布式深度学习优化方法研究与实现--《武汉大学》2021年硕士论文\r\n    "
+    ],
+    "citation_meta": []
+  },
+  {
+    "key": "cnki-shu2021",
+    "kind": "url",
+    "seed": "https://cdmd.cnki.com.cn/Article/CDMD-10614-1021744218.htm",
+    "url": "https://cdmd.cnki.com.cn/Article/CDMD-10614-1021744218.htm",
+    "status": 200,
+    "sha256": "318c969438eeaaeafc0c34314d4ef4fe9b7f908020bfa893525a0f6cbce8366c",
+    "bytes": 125982,
+    "encoding": "utf-8",
+    "page_title": [
+      "移动边缘计算中的任务卸载及部署策略研究--《电子科技大学》2021年博士论文\r\n    "
+    ],
+    "citation_meta": []
+  },
+  {
+    "key": "cnki-liang2024",
+    "kind": "url",
+    "seed": "https://cdmd.cnki.com.cn/Article/CDMD-11414-1025307367.htm",
+    "url": "https://cdmd.cnki.com.cn/Article/CDMD-11414-1025307367.htm",
+    "status": 200,
+    "sha256": "3997f7cbff861274332f5621862eeaf6096e5fd39bba13d7f6fd04970c698afe",
+    "bytes": 126048,
+    "encoding": "utf-8",
+    "page_title": [
+      "可靠性感知的边缘计算系统性能建模和优化方法研究--《中国石油大学(北京)》2024年博士论文\r\n    "
+    ],
+    "citation_meta": []
+  },
+  {
+    "key": "cnki-zhang2024",
+    "kind": "url",
+    "seed": "https://cdmd.cnki.com.cn/Article/CDMD-10335-1026281103.htm",
+    "url": "https://cdmd.cnki.com.cn/Article/CDMD-10335-1026281103.htm",
+    "status": 200,
+    "sha256": "f99bf8cb66c5a7c77f63f6ad9c7692c3a3d3048bbf00786a57d58050a4798937",
+    "bytes": 126000,
+    "encoding": "utf-8",
+    "page_title": [
+      "面向边缘协作网络的智能化计算卸载方法研究--《浙江大学》2024年博士论文\r\n    "
+    ],
+    "citation_meta": []
+  },
+  {
+    "key": "cnki-jiang2021",
+    "kind": "url",
+    "seed": "https://cdmd.cnki.com.cn/Article/CDMD-10614-1021746055.htm",
+    "url": "https://cdmd.cnki.com.cn/Article/CDMD-10614-1021746055.htm",
+    "status": 200,
+    "sha256": "62b40acbc7ebe8876ac4b48eca743fc79be07062326b78b39d0f8e58e2bd504f",
+    "bytes": 126020,
+    "encoding": "utf-8",
+    "page_title": [
+      "边缘计算中高效的自适应联邦学习方法研究与实现--《电子科技大学》2021年硕士论文\r\n    "
+    ],
+    "citation_meta": []
+  },
+  {
+    "key": "cnki-wang2021",
+    "kind": "url",
+    "seed": "https://cdmd.cnki.com.cn/Article/CDMD-10213-1021900353.htm",
+    "url": "https://cdmd.cnki.com.cn/Article/CDMD-10213-1021900353.htm",
+    "status": 200,
+    "sha256": "350c1dda355ce09fad2935114a6f4036a536640d95067fae61a8e0bef77d88ea",
+    "bytes": 126024,
+    "encoding": "utf-8",
+    "page_title": [
+      "多业务边缘网络计算卸载策略研究--《哈尔滨工业大学》2021年硕士论文\r\n    "
+    ],
+    "citation_meta": []
+  }
+]

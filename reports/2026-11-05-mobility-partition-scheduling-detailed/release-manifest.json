@@ -1,0 +1,129 @@
+{
+  "released_at": "2026-11-05T16:43:48.271340+08:00",
+  "title": "考虑节点移动性的任务分割与并行调度",
+  "status": "released",
+  "server_root": "/root/projects/master-thesis/reports/2026-11-05-mobility-partition-scheduling-detailed",
+  "outputs": [
+    {
+      "path": "/root/projects/master-thesis/reports/2026-11-05-mobility-partition-scheduling-detailed/exports/考虑节点移动性的任务分割与并行调度_建模与算法详解版.pptx",
+      "sha256": "972eee3a9e1a749d5969d585d7aaf2962b793ef526b9c08b1b9d04b74dcc5af8",
+      "bytes": 1060258
+    },
+    {
+      "path": "/root/projects/master-thesis/reports/2026-11-05-mobility-partition-scheduling-detailed/exports/考虑节点移动性的任务分割与并行调度_技术说明详解版.pdf",
+      "sha256": "6a2bc5a4af7f1ed8e2473cfbac989f6817536a9a7404a7835639227b74ee8a38",
+      "bytes": 410240
+    }
+  ],
+  "sources_manifest": "sources/current-manifest.json",
+  "source_snapshot_checks": [
+    {
+      "path": "/root/projects/mfed/code/src/mfedflas/simulation/tasks.py",
+      "sha256": "c9d85b4ff9259986dc7965f229589845bdf1255afd409d4d29fd7f7c161b90e1",
+      "unchanged": true
+    },
+    {
+      "path": "/root/projects/mfed/code/src/mfedflas/simulation/engine.py",
+      "sha256": "a62e4ee427b0098bda5c2b15776cb93615fef11f60372799995fb4a6356225ac",
+      "unchanged": true
+    },
+    {
+      "path": "/root/projects/mfed/code/src/mfedflas/simulation/scoring.py",
+      "sha256": "caf430aa117b5fe9d6c87afea9dba61141e867739982d04c5fa34e00cb62bef4",
+      "unchanged": true
+    },
+    {
+      "path": "/root/projects/mfed/code/src/mfedflas/policies/window.py",
+      "sha256": "08ec7df59285f65053f95bdd65e4c86f296b9df39c3d9b0acb10d447e50991c1",
+      "unchanged": true
+    },
+    {
+      "path": "/root/projects/mfed/code/src/mfedflas/policies/candidates.py",
+      "sha256": "e8c2d2ae564c4578dc57846e3dc5e9137df81e6c276c2f2a23c70e9b020564d9",
+      "unchanged": true
+    },
+    {
+      "path": "/root/projects/mfed/code/src/mfedflas/prediction/kinematic.py",
+      "sha256": "784f09334f98a76997b7537b8fe3c1f4ab4dfd3018e01e236c185d514bd4600f",
+      "unchanged": true
+    },
+    {
+      "path": "/root/projects/mfed/code/src/mfedflas/profiling/lenet.py",
+      "sha256": "d85571a75f77e65f1d0491c087ff55caa70afdaedfc58e7de590e07f77ff0a61",
+      "unchanged": true
+    },
+    {
+      "path": "/root/projects/mfed/code/src/mfedflas/mobility/access.py",
+      "sha256": "cd4f67a2285130e2f639685f4b53b750a1f077fb89e28a871d149ead4d21604f",
+      "unchanged": true
+    },
+    {
+      "path": "/root/projects/master-thesis/latex/content/thesis/graduate/chapters.tex",
+      "sha256": "8dd40258a5847a1b37e25f287d96dee26af7e2c3fe0e690933865d4edbccbce1",
+      "unchanged": true
+    }
+  ],
+  "qa": [
+    {
+      "path": "qa/final-review.json",
+      "sha256": "4d70592057416deae85bd304a0bd375c1efb088fc95b955cf49092d291a575a4"
+    },
+    {
+      "path": "qa/presentation-validation-final.json",
+      "sha256": "4bb1d36a79778eace83acc30a0dbfce13c160774e3b7b6ea5f8aa6ad4e91f486"
+    },
+    {
+      "path": "qa/arithmetic-check.json",
+      "sha256": "d71c5a3935219872057b195832c44f9537a6389a8a808585d5add871c356f5a6"
+    },
+    {
+      "path": "qa/final-render-comparison.json",
+      "sha256": "7c57a83700c6195de0f30346c6473c718bb7f2ebcf333bf38ce5c05bbd4d4f31"
+    },
+    {
+      "path": "build/report-pass4.log",
+      "sha256": "e86c7b8b20c8e2f510e562415b5e214d28fa32a3d1435bb3179e4fbae00133f1"
+    }
+  ],
+  "authoring_sources": [
+    {
+      "path": "report.tex",
+      "sha256": "2cdd135f89dae51e423811831e0007a389caa4a5b5f7aacaf850b83b849bfe34"
+    },
+    {
+      "path": "build_slides.mjs",
+      "sha256": "baaac5ec484faad7b137b517870a955817c9d1f6d242c39982b7209c8bef1ceb"
+    },
+    {
+      "path": "assets/equations.json",
+      "sha256": "1affd62618db49d2a42a1308fe305cf4e7d77aefd78d7cc25950db4d1ddcc69c"
+    },
+    {
+      "path": "assets/equations.tex",
+      "sha256": "4c554fffda1cd7dfdced49777910aac2c850ad8921bc733d54f879fe425ca999"
+    },
+    {
+      "path": "assets/case-timeline.json",
+      "sha256": "ee612ebfa76ad4bc3ebd3cfb89896cec9742bc65556b20a065ad8b827a913416"
+    }
+  ],
+  "plan_updates": [
+    {
+      "path": "/root/projects/master-thesis/plan/写作计划.md",
+      "backup": "/root/projects/master-thesis/reports/2026-11-05-mobility-partition-scheduling-detailed/sources/plan-backups/thesis-writing-plan-before.md",
+      "before_sha256": "dfdd3ad26fae88aea7012a6d881f661e33e18b2c53f4ed097757ca4c3ff573e1",
+      "after_sha256": "505939dadb91d326042eb26e619c7e30b27e54ad79784fa7b8615a5029c767ba"
+    },
+    {
+      "path": "/root/projects/mfed/code/docs/开发计划.md",
+      "backup": "/root/projects/master-thesis/reports/2026-11-05-mobility-partition-scheduling-detailed/sources/plan-backups/mfed-development-plan-before.md",
+      "before_sha256": "ee51ab6dc6a45c4a4b151fb0f6bd94c1fac57c169a1d25b1ca888ab279d24742",
+      "after_sha256": "4be7f1f72dc0dc70520b41fbc87e919b522535e6f8e87345334cb8a24d4f047a"
+    }
+  ],
+  "previous_versions_preserved": [
+    "/root/projects/master-thesis/reports/2026-11-05-mobility-discussion",
+    "/root/projects/master-thesis/reports/2026-11-05-mobility-partition-scheduling"
+  ],
+  "experiments_rerun": false
+}

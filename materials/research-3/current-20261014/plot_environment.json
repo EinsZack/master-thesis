@@ -1,0 +1,7 @@
+{
+  "matplotlib": "3.10.6",
+  "numpy": "2.3.5",
+  "font": "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+  "bootstrap_seed": 613,
+  "bootstrap_replicates": 2000
+}

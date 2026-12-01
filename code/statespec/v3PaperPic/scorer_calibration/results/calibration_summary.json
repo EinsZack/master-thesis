@@ -1,0 +1,193 @@
+{
+  "probability_definition": {
+    "training_loss": "weighted binary cross-entropy",
+    "positive_weight": 2.0,
+    "raw_output": "q = sigmoid(MLP logit)",
+    "reported_probability": "p = q / (w - (w - 1) * q)",
+    "rationale": "Analytic inverse of the posterior shift induced by positive-class weighting; the transform is monotonic and does not change node ranking or AUROC."
+  },
+  "metrics": {
+    "heldout_nodes": 2789,
+    "positive_nodes": 2100,
+    "positive_rate": 0.7529580494801004,
+    "brier_score": 0.13137371708008122,
+    "ece_equal_frequency_10_bins": 0.05501351222759296,
+    "auroc": 0.8637566521528786,
+    "mean_score_positive": 0.854271865800212,
+    "mean_score_negative": 0.516399425699152
+  },
+  "raw_weighted_output_metrics": {
+    "heldout_nodes": 2789,
+    "positive_nodes": 2100,
+    "positive_rate": 0.7529580494801004,
+    "brier_score": 0.14129097459598422,
+    "ece_equal_frequency_10_bins": 0.09068058954211879,
+    "auroc": 0.8637566521528786,
+    "mean_score_positive": 0.9037846080533096,
+    "mean_score_negative": 0.6400749516634187
+  },
+  "bins": [
+    {
+      "bin": 1,
+      "count": 279,
+      "score_min": 0.09696291416343017,
+      "score_max": 0.29588119849045724,
+      "mean_predicted_score": 0.20336044546446289,
+      "empirical_acceptance": 0.3225806451612903
+    },
+    {
+      "bin": 2,
+      "count": 279,
+      "score_min": 0.29624321650689667,
+      "score_max": 0.5090546385068242,
+      "mean_predicted_score": 0.4055329942193496,
+      "empirical_acceptance": 0.4121863799283154
+    },
+    {
+      "bin": 3,
+      "count": 279,
+      "score_min": 0.5091818323905004,
+      "score_max": 0.6859765627453419,
+      "mean_predicted_score": 0.5981543633733566,
+      "empirical_acceptance": 0.5232974910394266
+    },
+    {
+      "bin": 4,
+      "count": 279,
+      "score_min": 0.6867122824792994,
+      "score_max": 0.8416792095623821,
+      "mean_predicted_score": 0.7704053368554858,
+      "empirical_acceptance": 0.6917562724014337
+    },
+    {
+      "bin": 5,
+      "count": 279,
+      "score_min": 0.8422816590248156,
+      "score_max": 0.9258542460366792,
+      "mean_predicted_score": 0.8878629336545468,
+      "empirical_acceptance": 0.7849462365591398
+    },
+    {
+      "bin": 6,
+      "count": 279,
+      "score_min": 0.9263317619106641,
+      "score_max": 0.9603935950394513,
+      "mean_predicted_score": 0.9463242442808573,
+      "empirical_acceptance": 0.8602150537634409
+    },
+    {
+      "bin": 7,
+      "count": 279,
+      "score_min": 0.9603964584083357,
+      "score_max": 0.9723949382863004,
+      "mean_predicted_score": 0.9678674732513766,
+      "empirical_acceptance": 0.946236559139785
+    },
+    {
+      "bin": 8,
+      "count": 279,
+      "score_min": 0.9724100107601181,
+      "score_max": 0.9760959891845561,
+      "mean_predicted_score": 0.9743994088297475,
+      "empirical_acceptance": 0.989247311827957
+    },
+    {
+      "bin": 9,
+      "count": 279,
+      "score_min": 0.9760991313614921,
+      "score_max": 0.977697116468204,
+      "mean_predicted_score": 0.9769626572468375,
+      "empirical_acceptance": 1.0
+    },
+    {
+      "bin": 10,
+      "count": 278,
+      "score_min": 0.9776975827299255,
+      "score_max": 0.9783237374213212,
+      "mean_predicted_score": 0.9779044328598963,
+      "empirical_acceptance": 1.0
+    }
+  ],
+  "raw_weighted_output_bins": [
+    {
+      "bin": 1,
+      "count": 279,
+      "score_min": 0.17678430676460266,
+      "score_max": 0.45664864778518677,
+      "mean_predicted_score": 0.33520195176524503,
+      "empirical_acceptance": 0.3225806451612903
+    },
+    {
+      "bin": 2,
+      "count": 279,
+      "score_min": 0.45707967877388,
+      "score_max": 0.6746669411659241,
+      "mean_predicted_score": 0.5742959526490994,
+      "empirical_acceptance": 0.4121863799283154
+    },
+    {
+      "bin": 3,
+      "count": 279,
+      "score_min": 0.6747786402702332,
+      "score_max": 0.8137438893318176,
+      "mean_predicted_score": 0.7471864798163,
+      "empirical_acceptance": 0.5232974910394266
+    },
+    {
+      "bin": 4,
+      "count": 279,
+      "score_min": 0.8142613172531128,
+      "score_max": 0.9140345454216003,
+      "mean_predicted_score": 0.8695296903664921,
+      "empirical_acceptance": 0.6917562724014337
+    },
+    {
+      "bin": 5,
+      "count": 279,
+      "score_min": 0.9143896698951721,
+      "score_max": 0.961499810218811,
+      "mean_predicted_score": 0.940425495947561,
+      "empirical_acceptance": 0.7849462365591398
+    },
+    {
+      "bin": 6,
+      "count": 279,
+      "score_min": 0.961757242679596,
+      "score_max": 0.9797967076301575,
+      "mean_predicted_score": 0.9723936223214672,
+      "empirical_acceptance": 0.8602150537634409
+    },
+    {
+      "bin": 7,
+      "count": 279,
+      "score_min": 0.9797981977462769,
+      "score_max": 0.9860042929649353,
+      "mean_predicted_score": 0.9836683892861917,
+      "empirical_acceptance": 0.946236559139785
+    },
+    {
+      "bin": 8,
+      "count": 279,
+      "score_min": 0.9860120415687561,
+      "score_max": 0.9879034161567688,
+      "mean_predicted_score": 0.9870334908526431,
+      "empirical_acceptance": 0.989247311827957
+    },
+    {
+      "bin": 9,
+      "count": 279,
+      "score_min": 0.9879050254821777,
+      "score_max": 0.9887228012084961,
+      "mean_predicted_score": 0.9883470518187383,
+      "empirical_acceptance": 1.0
+    },
+    {
+      "bin": 10,
+      "count": 278,
+      "score_min": 0.9887230396270752,
+      "score_max": 0.989043116569519,
+      "mean_predicted_score": 0.9888287977777797,
+      "empirical_acceptance": 1.0
+    }
+  ]
+}

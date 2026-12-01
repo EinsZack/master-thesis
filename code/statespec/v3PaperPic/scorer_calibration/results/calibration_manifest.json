@@ -1,0 +1,96 @@
+{
+  "experiment": "scorer_calibration",
+  "generated_at_utc": "2026-07-26T18:10:50.841350+00:00",
+  "train_split": "v3PaperPic/configs/samples/calibration_train_64_4d.json",
+  "heldout_split": "v3PaperPic/configs/samples/calibration_eval_32_4d.json",
+  "checkpoint": "v3PaperPic/scorer_calibration/results/statespec_v3_online_checkpoint.pt",
+  "checkpoint_hash": "009606ff06e55f1035e28c19b10ae1f81acb944a9aefc295ee2c363c65990e71",
+  "evaluation_hash": "009606ff06e55f1035e28c19b10ae1f81acb944a9aefc295ee2c363c65990e71",
+  "frozen_evaluation": true,
+  "heldout_nodes": 2789,
+  "heldout_positive_nodes": 2100,
+  "heldout_feedback_rounds": 281,
+  "gpu_preflight": {
+    "selected_by_preflight": {
+      "index": 1,
+      "name": "NVIDIA GeForce RTX 5090",
+      "memory_used_mb": 6076,
+      "memory_free_mb": 26037,
+      "memory_total_mb": 32607,
+      "utilization_percent": 100
+    },
+    "all_gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 5090",
+        "memory_used_mb": 17084,
+        "memory_free_mb": 15028,
+        "memory_total_mb": 32607,
+        "utilization_percent": 100
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 5090",
+        "memory_used_mb": 6076,
+        "memory_free_mb": 26037,
+        "memory_total_mb": 32607,
+        "utilization_percent": 100
+      },
+      {
+        "index": 2,
+        "name": "NVIDIA GeForce RTX 5090",
+        "memory_used_mb": 18003,
+        "memory_free_mb": 14109,
+        "memory_total_mb": 32607,
+        "utilization_percent": 100
+      },
+      {
+        "index": 3,
+        "name": "NVIDIA GeForce RTX 5090",
+        "memory_used_mb": 16873,
+        "memory_free_mb": 15239,
+        "memory_total_mb": 32607,
+        "utilization_percent": 99
+      },
+      {
+        "index": 4,
+        "name": "NVIDIA GeForce RTX 5090",
+        "memory_used_mb": 25638,
+        "memory_free_mb": 6474,
+        "memory_total_mb": 32607,
+        "utilization_percent": 99
+      },
+      {
+        "index": 5,
+        "name": "NVIDIA GeForce RTX 5090",
+        "memory_used_mb": 7315,
+        "memory_free_mb": 24797,
+        "memory_total_mb": 32607,
+        "utilization_percent": 100
+      },
+      {
+        "index": 6,
+        "name": "NVIDIA GeForce RTX 5090",
+        "memory_used_mb": 7313,
+        "memory_free_mb": 24799,
+        "memory_total_mb": 32607,
+        "utilization_percent": 100
+      },
+      {
+        "index": 7,
+        "name": "NVIDIA GeForce RTX 5090",
+        "memory_used_mb": 12940,
+        "memory_free_mb": 19172,
+        "memory_total_mb": 32607,
+        "utilization_percent": 100
+      }
+    ],
+    "torch_cuda_device_count": 8,
+    "torch_version": "2.11.0+cu130"
+  },
+  "model_pair": "Qwen2.5-0.5B-Instruct+Qwen2.5-1.5B-Instruct",
+  "max_new_tokens": 96,
+  "budget": 40,
+  "seed": 42,
+  "online_positive_weight": 2.0
+}

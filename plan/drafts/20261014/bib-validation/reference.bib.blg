@@ -1,0 +1,16 @@
+[0] Config.pm:329> INFO - This is Biber 2.22 running in TOOL mode
+[0] Config.pm:332> INFO - Logfile is 'plan/drafts/20261014/bib-validation/reference.bib.blg'
+[60] biber:342> INFO - === Wed Oct 14, 2026, 16:21:24
+[82] Biber.pm:4676> INFO - Looking for bibtex file 'plan/drafts/20261014/reference.bib'
+[84] bibtex.pm:1713> INFO - LaTeX decoding ...
+[122] bibtex.pm:1519> INFO - Found BibTeX data source 'plan/drafts/20261014/reference.bib'
+[530] Biber.pm:1709> INFO - Datamodel validation starting
+[537] Biber.pm:1759> INFO - Datamodel validation complete
+[546] UCollate.pm:68> INFO - Overriding locale 'en_US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[546] UCollate.pm:68> INFO - Overriding locale 'en_US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[546] Biber.pm:4307> INFO - Sorting list 'tool/global//global/global/global' of type 'entry' with template 'tool' and locale 'en_US'
+[546] Biber.pm:4313> INFO - No sort tailoring available for locale 'en_US'
+[571] bibtex.pm:440> INFO - Writing 'plan/drafts/20261014/bib-validation/reference_bibertool.bib' with encoding 'UTF-8'
+[572] bibtex.pm:481> INFO - Output to plan/drafts/20261014/bib-validation/reference_bibertool.bib
+[573] Biber.pm:132> WARN - Datamodel: misc entry 'fedflas2026' (plan/drafts/20261014/reference.bib): Missing mandatory field - one of 'date, year' must be defined
+[573] Biber.pm:134> INFO - WARNINGS: 1

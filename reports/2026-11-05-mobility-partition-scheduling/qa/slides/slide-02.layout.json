@@ -1,0 +1,10 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/0prls6","index":1,"layout":{"id":"ly/3ydcv2h4","name":"Blank"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/3210napo","kind":"textbox","position":{"left":60,"top":34,"width":1150,"height":65},"text":"研究背景与动机","style":{"fontSize":44,"typeface":"Noto Sans CJK SC","color":"#17364A","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/43a1wfq9","kind":"shape","position":{"left":60,"top":112,"width":1160,"height":2},"geometry":"rect","fillColor":"#C9D7DF","lineWidth":0},
+{"id":"sh/54jip07e","kind":"textbox","position":{"left":60,"top":669,"width":1100,"height":25},"text":"依据：FedFlas 原稿第2–8页；当前初稿第3–4章","style":{"fontSize":16,"typeface":"Noto Sans CJK SC","color":"#607383","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/ud8zql8r","kind":"textbox","position":{"left":1178,"top":669,"width":40,"height":25},"text":"02","style":{"fontSize":16,"typeface":"Noto Sans CJK SC","color":"#607383","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/veh0jqpc","kind":"textbox","position":{"left":65,"top":150,"width":1140,"height":110},"text":"FedFlas：将模型中段分成空间路径，分配到本地或多个 ES\n利用前向 / 反向并行、输出融合与梯度重构降低训练时延","style":{"fontSize":30,"typeface":"Noto Sans CJK SC","color":"#25394A","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"tb/lsryl8f2","kind":"table","position":{"left":60,"top":292,"width":1160,"height":250},"text":"引入移动性\t对分割与调度的影响\n位置持续变化\t上传与回传处于不同链路条件，当前最快配置未必持续最快\n接入点切换\t无线暂停可能阻塞某条路径，延长同步等待\n离开服务域\t部分路径完成仍不能形成完整训练结果","rows":4,"cols":2},
+{"id":"sh/hgzil07i","kind":"textbox","position":{"left":65,"top":582,"width":1140,"height":65},"text":"核心问题：如何依据移动信息，联合选择路径数与节点分配？","style":{"fontSize":31,"typeface":"Noto Sans CJK SC","color":"#167D8D","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

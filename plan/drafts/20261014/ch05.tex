@@ -1,0 +1,423 @@
+\chapter{系统与语义状态协同的边端推测解码优化方法}
+\label{chap:statespec}
+
+\section{研究动机与问题定位}
+前两章研究协同训练中必须完整执行的工作：空间路径的贡献需要重构为完整梯度，移动服务窗口内还需要完成同步和参数更新。生成式推理提供了另一种有效性结构。推测解码先生成尚未确认的候选 token，再由目标模型决定哪些候选能够推进输出。候选计算具有不同的接受价值，增加并行设备或候选数量并不必然增加有效输出。本章将协同执行的分析从“必需任务能否完整完成”扩展到“有限候选预算如何产生更多有效进展”。
+
+标准推测解码利用较小的草稿模型预测多个未来 token，再由较大的目标模型一次性验证，从而减少逐 token 调用目标模型的次数\cite{leviathan2023,chen2023}。端侧运行草稿模型、边缘服务器运行目标模型，使该机制能够利用端边异构资源。然而，草稿生成、上传与批量验证共同决定每轮耗时。一台低速设备可能拖延其他设备；一棵包含大量低接受概率分支的树则可能占用验证容量而没有带来输出推进。因此，单独提高生成吞吐量或单独提高候选接受率，都不足以保证系统有效吞吐量提高。
+
+已有树形推测方法通过多分支候选和动态树结构改善接受深度\cite{specinfer2024,eagle22024,sequoia2024}；分布式推测方法则通过设备协作、流水线和候选长度控制改善执行效率\cite{dssd,goodspeed}。本章关注两类决策之间的耦合：服务器分给某台设备多少验证预算，决定其能够搜索的树空间；设备如何构造树，又决定该预算产生多少有效候选以及需要多少准备时间。服务器在分配预算时尚未看到当前轮的候选，设备在建树时也不掌握完整的跨设备状态，因而需要依据分阶段可观察的信息组织在线决策。
+
+为此，本章提出 StateSpec，通过系统感知预算调度器和语义感知草稿树构建器共同优化被接受候选的有效吞吐量。前者结合设备单位准备成本与历史接受收益分配预算，后者根据本地解码状态和验证反馈选择节点扩展顺序。两个模块以同一个有效产出目标相联系，但分别在各自的信息边界内决策。本章先建立时延和树效用模型，再推导预算代理问题与在线建树过程，最后基于模型参与实验和标定回放分析性能、模块作用及适用边界。
+
+\section{系统模型与联合优化问题}
+
+\subsection{系统组成与轮次流程}
+考虑一个目标服务器和 $K$ 个异构草稿设备。每个设备 $i$ 服务一个独立生成请求，维护其已经提交的上下文前缀 $h_{i,t}$。所有设备运行同一种较小的草稿模型，服务器运行目标模型。不同请求之间不共享候选 token；它们共享的是目标端批量验证容量和轮次同步过程。这一区别使系统目标能够对多个请求的有效进展求和，而不将它们误解为对同一个回答进行投票。
+
+服务器在轮次 $t$ 开始时分配整数预算
+\begin{equation}
+ \mathcal{N}_t=\{N_{i,t}\}_{i=1}^{K},\qquad
+ N_{i,t}\geq 0,\qquad \sum_{i=1}^{K}N_{i,t}\leq N^{\max},
+ \label{eq:ss-budget}
+\end{equation}
+其中 $N^{\max}$ 为目标端本轮最多可以验证的候选节点数。设备在预算内构造草稿树 $\tau_{i,t}$，上传后由服务器将各棵树组织到同一验证批次。目标验证沿合法路径提交被接受的连续前缀，并处理拒绝位置。令 $A_{i,t}$ 表示该轮被接受的草稿 token 数，验证结果同时用于下一轮预算收益估计和本地节点评分器更新。
+
+预算是节点数量上限，树深度则是单条分支可以推进的长度，两者不能互换。具有 $N$ 个节点的宽树不一定能接受 $N$ 个 token，具有较长深度的链也可能在早期拒绝后失去后续效用。每个非根候选的祖先都必须包含在树中，即树满足前缀闭合约束；根表示已经提交的上下文，不占用本轮候选预算。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.96\textwidth]{content/figures/draft-ch05/method.pdf}
+ \caption{StateSpec 的两阶段决策与验证反馈流程}
+ \label{fig:ss-method}
+\end{figure}
+
+如图\ref{fig:ss-method}所示，系统状态在预算分配前可观测，当前轮候选的语义信号则在本地生成过程中逐步出现。本文中的语义状态特指草稿置信度、路径置信度、深度及相关解码上下文的局部特征，不表示系统能够直接判断答案是否正确，也不需要额外构造自然语言语义标签。
+
+\subsection{候选准备与批量验证时延}
+令 $F_{i,t}$ 和 $B_{i,t}$ 分别表示设备有效计算能力与上行带宽，$\delta_{i,t}$ 表示一次上传的固定传播时延。草稿模型生成一个候选的计算量用 $\alpha$ 表示，平均传输负载用 $s$ 表示。按候选数量建立线性成本近似：
+\begin{align}
+ T_{i,t}^{\mathrm{draft}}&=\frac{\alpha|\tau_{i,t}|}{F_{i,t}},\\
+ T_{i,t}^{\mathrm{tx}}&=\delta_{i,t}+\frac{s|\tau_{i,t}|}{B_{i,t}},\\
+ T_{i,t}^{\mathrm{ready}}&=\delta_{i,t}+\kappa_{i,t}|\tau_{i,t}|,\qquad
+ \kappa_{i,t}=\frac{\alpha}{F_{i,t}}+\frac{s}{B_{i,t}}.
+ \label{eq:ss-ready}
+\end{align}
+当带宽采用 bit/s 时，$s$ 应统一换算为 bit；采用 byte/s 时则使用字节负载，保证 $\kappa_{i,t}$ 的单位是秒/候选。$\kappa_{i,t}$ 概括每增加一个候选所需的计算和上传时间，但不包含与节点数量无关的固定时延。
+
+令 $\beta$ 表示目标端验证一个候选的计算量，$F_T$ 表示目标服务器的有效计算能力，则
+\begin{equation}
+ T_t^{\mathrm{verify}}=\frac{\beta}{F_T}\sum_{i=1}^{K}|\tau_{i,t}|,
+ \qquad
+ T_t^{\mathrm{round}}=
+ \max_{i\in\mathcal{I}_t}T_{i,t}^{\mathrm{ready}}+T_t^{\mathrm{verify}},
+ \label{eq:ss-round}
+\end{equation}
+其中 $\mathcal{I}_t$ 为本轮实际上传非空树的设备集合。该模型对应同步批量验证：服务器等待参与设备准备完毕后执行目标验证，因此轮次成本包含最慢设备的准备时间。空预算设备不应产生虚假的上传等待项。
+
+上述模型用于统一比较给定候选工作的系统成本，并不声称覆盖真实部署的全部耗时。实际目标执行还可能受上下文长度、注意力掩码、批内布局、缓存、显存带宽和并发请求影响；终稿实验中的计算时延来自分析模型，不能将 $F_T$ 的标称数值视为实机测得的持续吞吐能力。这些限制将在实验解释中保留。
+
+\subsection{前缀闭合草稿树的接受效用}
+对设备 $i$ 的节点 $v$，令 $E_v$ 表示“从当前前缀到 $v$ 的路径被目标验证接受”的事件。若其父节点为 $\operatorname{pa}(v)$，定义
+\begin{equation}
+ p_{i,t}(v)=\Pr(E_v\mid E_{\operatorname{pa}(v)}),\qquad
+ P_{i,t}(v)=P_{i,t}(\operatorname{pa}(v))p_{i,t}(v),
+ \label{eq:ss-pathprob}
+\end{equation}
+且上下文根的路径接受概率为 1。这里的 $p_{i,t}(v)$ 是理想化的目标验证条件概率，与草稿模型输出的局部 token 概率不同。拒绝祖先后，其后代无法形成该轮有效输出，因此路径概率需要包含祖先接受条件。
+
+一次验证只提交一条连续路径，同一深度上的不同候选接受事件互斥。因此，接受深度达到 $d$ 的概率为
+\begin{equation}
+ \Pr(A_{i,t}\geq d)
+ =\sum_{\substack{v\in\tau_{i,t}\\\operatorname{depth}(v)=d}}P_{i,t}(v).
+ \label{eq:ss-depth}
+\end{equation}
+利用非负整数变量的尾和公式，最大树深度记为 $D(\tau_{i,t})$，得到
+\begin{align}
+ U_{i,t}(\tau_{i,t})
+ &=\mathbb{E}[A_{i,t}]
+ =\sum_{d=1}^{D(\tau_{i,t})}\Pr(A_{i,t}\geq d) \notag\\
+ &=\sum_{v\in\tau_{i,t}}P_{i,t}(v).
+ \label{eq:ss-utility}
+\end{align}
+该表达式将树的效用解释为节点路径贡献之和。扩展兄弟节点增加对下一位置的候选覆盖，扩展较深节点增加可能的接受长度，两者竞争有限预算。效用既不是树的总节点数，也不是独立节点置信度简单累加。
+
+式\eqref{eq:ss-utility}还给出了学习标签的含义：若节点在实际接受路径上，则它贡献一个单位的接受深度；否则贡献为零。因此，“是否位于接受路径”能够作为在线评分的监督信号。不过，历史标签由当时选择的候选和上下文共同产生，未展开分支缺乏验证标签，模型学习仍存在选择性观测边界。
+
+\subsection{联合目标及其信息约束}
+本章以每秒被接受草稿 token 数为有效吞吐量，建立轮级联合问题：
+\begin{equation}
+ \begin{aligned}
+ \max_{\mathcal{N}_t,\{\tau_{i,t}\}}\quad&
+ \frac{\sum_{i=1}^{K}U_{i,t}(\tau_{i,t})}{T_t^{\mathrm{round}}}\\
+ \mathrm{s.t.}\quad&
+ N_{i,t}\in\mathbb{Z}_{\geq0},\quad
+ \sum_iN_{i,t}\leq N^{\max},\\
+ &|\tau_{i,t}|\leq N_{i,t},\quad \tau_{i,t}\text{ 满足前缀闭合},\\
+ &\sum_i|\tau_{i,t}|\geq1.
+ \end{aligned}
+ \label{eq:ss-joint}
+\end{equation}
+正常解码轮至少包含一个候选，全部请求已经结束时不启动验证轮；因此非空上传集合及比值均有定义。目标的分子描述有效进展，分母描述为该进展支付的准备与验证时间。候选树同时影响两者，跨设备预算又通过可行树空间影响目标，因而不能把预算调度和树构建完全割裂。
+
+若一次可行扩展将总效用由 $U$ 增加为 $U+\Delta U$，将总时间由 $T$ 增加为 $T+\Delta T$，且 $\Delta T>0$，则该扩展提高比值的充要条件是
+\begin{equation}
+ \frac{\Delta U}{\Delta T}>\frac{U}{T}.
+ \label{eq:ss-marginal}
+\end{equation}
+这说明增加候选只有在边际接受收益足以抵消新增时间时才有利。对于没有改变最慢准备设备的扩展，准备成本可能暂不增加，但验证成本仍需计入；对于增加当前慢设备工作的扩展，轮次等待可能明显上升。由于实际边际效用未知，该关系用于解释问题结构，而不是构成已知概率下的实际最优算法。
+
+直接求解还面临两个障碍。第一，预算内可行树形和候选内容数量迅速增长，完整枚举需要草稿模型对大量未选分支进行计算。第二，预算在当前轮树生成之前分配，服务器不能提前获得所有候选的目标接受价值；本地设备又只能看到自身生成状态。因此 StateSpec 采用分阶段在线近似，通过验证反馈把跨设备收益估计和设备内节点排序连接起来，而不声称每轮求得式\eqref{eq:ss-joint}的全局最优解。
+
+\section{系统感知预算调度}
+
+\subsection{历史收益与单位准备成本}
+服务器使用上一轮接受结果估计设备的单位预算收益：
+\begin{equation}
+ \rho_{i,t}=(1-\mu)\rho_{i,t-1}
+ +\mu\frac{A_{i,t-1}}{N_{i,t-1}},\qquad 0<\mu<1.
+ \label{eq:ss-yield}
+\end{equation}
+分母是分配预算而非实际生成节点数，因此该量同时反映接受能力与预算利用程度。某设备即使生成的少量节点接受率较高，若长期没有利用其分配预算，也不会自动获得较高单位预算收益。指数平滑保留历史稳定性并响应上下文变化，但在突发变化后仍会存在反馈滞后。
+
+结合当前成本，构造
+\begin{equation}
+ u_{i,t}=\frac{\rho_{i,t}}{\kappa_{i,t}}.
+ \label{eq:ss-score}
+\end{equation}
+该分数表示依据历史收益估计的单位准备时间有效产出，能够同时降低慢设备与低收益设备的预算。固定传播时延未直接进入这个边际分数，而原目标包含 $\delta_{i,t}$ 和同步最大值，因此这是计算方便的代理量，不能与原始 goodput 目标完全等同。
+
+当无历史反馈时采用均分作为冷启动。当上一轮 $N_{i,t-1}=0$ 时，式\eqref{eq:ss-yield}不适用，应保留已有估计并等待新的有效观测；若所有分数均为零，则需要回到均分等明确的退化规则。当前理论问题允许零预算，回放实现则为活动设备保留至少一个 token，两者属于不同的可行域约定。后者适用于 $N^{\max}\geq K$，若预算不足则还需要活动集选择。现有实验不包含预算小于设备数的独立评价，本章不将该边界处理写作新增性能结果。
+
+\subsection{对数代理问题与整数分配}
+在正收益设备集合上，考虑连续代理问题
+\begin{equation}
+ \max_{\widetilde N_{i,t}>0}\ \sum_i u_{i,t}\log \widetilde N_{i,t},
+ \qquad \sum_i\widetilde N_{i,t}\leq N^{\max}.
+ \label{eq:ss-surrogate}
+\end{equation}
+对数函数的边际收益随预算增加而下降，从而缓和根据瞬时反馈过度集中预算的问题。当 $u_{i,t}>0$ 时目标严格凹，其拉格朗日函数为
+\begin{equation}
+ \mathcal{L}=\sum_i u_{i,t}\log\widetilde N_{i,t}
+ -\lambda\left(\sum_i\widetilde N_{i,t}-N^{\max}\right).
+\end{equation}
+驻点条件给出 $u_{i,t}/\widetilde N_{i,t}=\lambda$；正收益下总预算约束取等号，因此
+\begin{equation}
+ \lambda=\frac{\sum_j u_{j,t}}{N^{\max}},\qquad
+ \widetilde N_{i,t}=N^{\max}\frac{u_{i,t}}{\sum_j u_{j,t}}.
+ \label{eq:ss-proportional}
+\end{equation}
+这里证明的是代理问题的连续最优分配。它既没有显式求解树，也没有保留原目标中的最大准备时间和全部固定成本，因此不能据此推出原联合问题的全局最优性。
+
+实际预算先向下取整，再将剩余单位分给小数部分最大的设备：
+\begin{equation}
+ N_{i,t}=\lfloor\widetilde N_{i,t}\rfloor,\qquad
+ R=N^{\max}-\sum_iN_{i,t}.
+\end{equation}
+最多分配 $R$ 个额外单位后，整数预算满足总量约束。由于连续份额总和为整数总预算，$R<K$。计算分数需要 $O(K)$，排序余数需要 $O(K\log K)$。设备状态与历史收益的低维表示，使调度器不需要读取完整本轮候选树。
+
+\begin{algorithm}[htbp]
+ \caption{系统感知验证预算分配}
+ \label{alg:ss-budget}
+ \begin{algorithmic}[1]
+ \Require 总预算 $N^{\max}$，活动设备状态 $(F_{i,t},B_{i,t})$，历史收益 $\rho_{i,t}$
+ \Ensure 满足总量约束的整数预算 $\{N_{i,t}\}$
+ \If{历史收益不可用或全部分数为零}
+ \State 均分预算并按固定顺序分配余数；返回预算
+ \EndIf
+ \For{每个活动设备 $i$}
+ \State 计算 $\kappa_{i,t}$ 和 $u_{i,t}$，见式\eqref{eq:ss-ready}与\eqref{eq:ss-score}
+ \EndFor
+ \State 按式\eqref{eq:ss-proportional}计算连续份额并向下取整
+ \State 按份额的小数部分降序分配剩余 $R$ 个预算单位
+ \State 收到验证反馈后，对具有有效预算观测的设备更新 $\rho_{i,t+1}$
+ \end{algorithmic}
+\end{algorithm}
+
+\section{语义感知草稿树构建}
+
+\subsection{局部特征与节点评分}
+在预算 $N_{i,t}$ 给定后，设备需要判断哪个可扩展节点更值得使用下一个预算单位。对候选 $v$，构造
+\begin{equation}
+ \mathbf{z}(v)=
+ \left[q_v,\ Q_v^{D},\ d_v,\ \frac{n_v}{N_{i,t}}\right],\qquad
+ Q_v^{D}=\prod_{u\in\operatorname{path}(v)}q_u,
+ \label{eq:ss-feature}
+\end{equation}
+其中 $q_v$ 为草稿模型的局部置信度，$Q_v^{D}$ 为草稿路径置信度，$d_v$ 为深度，$n_v$ 为节点被评分时已经使用的预算。局部置信度描述该位置的草稿偏好，路径置信度反映到达该节点所依赖的连续草稿选择，深度描述潜在推进位置，预算使用比例则提供当前扩展阶段的信息。
+
+轻量多层感知机 $f_{\theta_i}$ 包含两个 ReLU 隐藏层并输出标量优先级：
+\begin{equation}
+ r_{i,t}(v)=f_{\theta_i}(\mathbf{z}(v)).
+ \label{eq:ss-node-score}
+\end{equation}
+使用 $q_v$ 和 $Q_v^{D}$ 而不是目标概率，是因为设备能够获取前者，却无法提前计算后者。评分器学习的是这些局部信号与目标验证结果的关系，分数作为排序代理使用。较高草稿置信度不能独立证明目标接受，评分器也不能提供答案内容正确性的保证。
+
+\subsection{优先队列驱动的前缀闭合扩展}
+构建器维护候选前沿的最大优先队列 $\mathcal{Q}$。首先从已提交前缀生成 top-$k$ 候选，计算分数并入队。之后反复取出最大分数节点，把它加入树；仅在节点被加入后生成其子节点，并将子节点评分入队。达到预算、候选队列为空或有效分支终止时结束。
+
+\begin{algorithm}[htbp]
+ \caption{节点评分驱动的在线草稿树构建}
+ \label{alg:ss-tree}
+ \begin{algorithmic}[1]
+ \Require 已提交前缀 $h_{i,t}$，预算 $N_{i,t}$，草稿模型，评分器 $f_{\theta_i}$，分支数 $k$
+ \Ensure 前缀闭合树 $\tau_{i,t}$
+ \State 初始化 $\tau_{i,t}=\varnothing$，$\mathcal{Q}=\varnothing$
+ \If{$N_{i,t}=0$}
+ \State 返回空树
+ \EndIf
+ \State 生成前缀的 top-$k$ 子节点，评分并加入 $\mathcal{Q}$
+ \While{$|\tau_{i,t}|<N_{i,t}$ 且 $\mathcal{Q}$ 非空}
+ \State $v\leftarrow\operatorname{PopMax}(\mathcal{Q})$；将 $v$ 加入树
+ \If{$v$ 不是 EOS 且预算尚未用完}
+ \State 生成 $v$ 的 top-$k$ 子节点，按式\eqref{eq:ss-node-score}评分并入队
+ \EndIf
+ \EndWhile
+ \State 上传树并接收验证结果，更新本地评分器
+ \end{algorithmic}
+\end{algorithm}
+
+该过程保持前缀闭合不变量。初始队列的节点以已经提交的根为父节点；每个后续子节点仅在父节点已经加入树后才进入队列，因此任意取出节点的祖先都已在树中。由归纳可知，最终结果满足式\eqref{eq:ss-joint}的结构约束。该结论依赖节点进入队列的规则，而不依赖评分器是否准确。
+
+若每个选中节点最多生成 $k$ 个子节点，前沿大小为 $O(kN_{i,t})$，优先队列操作的数量级为 $O(kN_{i,t}\log(kN_{i,t}))$。这只是数据结构操作成本；实际草稿模型调用通常是主要计算来源，不能用队列复杂度替代完整端侧时延。与先生成大量完整树再比较相比，该方法把候选生成限制在单棵逐步扩展的树周围，也允许宽度和深度随局部评分变化。
+
+\subsection{验证反馈与在线学习}
+令 $y(v)=1$ 表示节点处于本轮目标接受路径，否则 $y(v)=0$。祖先拒绝导致后代未能推进输出时，该后代也作为零贡献节点标注，而不是仅根据其局部置信度标为正例。令$z_v=r_{i,t}(v)$为评分器输出的logit，$q_{\theta_i}(v)=\sigma(z_v)$为其sigmoid输出。采用带权二元交叉熵：
+\begin{equation}
+ \begin{aligned}
+ \mathcal{L}_{i,t}(\theta_i)
+ &=-\sum_{v\in\tau_{i,t}}\left[
+ w y(v)\log q_{\theta_i}(v)
+ +(1-y(v))\log(1-q_{\theta_i}(v))\right],\\
+ \theta_i&\leftarrow\theta_i-\eta\nabla_{\theta_i}\mathcal{L}_{i,t}.
+ \end{aligned}
+ \label{eq:ss-learning}
+\end{equation}
+其中$w=2$为实验实现的正类权重；以logit直接实现BCE时需使用等价的带权logit损失。sigmoid为单调函数，使用logit或其sigmoid值排序不改变队列顺序。每轮仅更新轻量评分器，草稿模型和目标模型参数保持不变。收益平滑根据整棵树的接受结果更新预算调度，节点监督则更新下一轮扩展顺序，从而在不同粒度上使用同一验证反馈。
+
+终稿配套实验采用正类权重 $w=2$ 的 BCE。其 sigmoid 输出 $q$ 在理想条件下对应加权后验，不能直接解释为未加权接受概率。用于可靠性评价的反变换为
+\begin{equation}
+ \widehat p=\frac{q}{w-(w-1)q},\qquad w=2.
+ \label{eq:ss-correction}
+\end{equation}
+该变换单调递增，不改变节点排序和 AUROC，因此不改变基于相同分数顺序的扩展选择，但会影响概率校准指标。分类排序能力和概率校准质量在评价中分别报告。
+
+StateSpec 调整候选内容与预算，输出分布保持仍依赖底层目标验证、拒绝校正及树验证协议的正确实现。已有推测采样方法在对应条件下能够保持目标模型分布\cite{leviathan2023,chen2023}，本章不将评分器训练解释为独立的分布保持证明，也不据此声称提升数学解题准确率或程序通过率。
+
+\section{实验设置与评价口径}
+
+\subsection{模型、数据与系统参数}
+本章使用 2026 年 7 月 27 日 StateSpec 终稿及其配套实验说明中的结果。主实验运行实际草稿与目标模型进行生成和验证，并根据候选工作量计算分析时延。两组模型对为 Qwen2.5-0.5B/1.5B 和 Qwen2.5-1.5B/7B\cite{qwen2025}；GSM8K 使用 100 条提示，HumanEval 使用全部 164 个问题，每个请求最多生成 128 个 token\cite{gsm8k2021,humaneval2021}。这些数据集分别代表数学问题与代码生成上下文，当前提供结果评价系统效率，不报告 GSM8K 任务准确率或 HumanEval 的 pass@1。
+
+\begin{table}[htbp]
+ \centering
+ \caption{StateSpec 默认端边系统设置}
+ \label{tab:ss-settings}
+ \begin{tabular}{ll}
+ \toprule
+ 参数 & 设置\\
+ \midrule
+ 目标端计算能力、验证预算 & 100 TFLOPS，40 节点/轮\\
+ 草稿设备数、计算能力 & 4，1.3--2.8 TFLOPS\\
+ 上行带宽、单向固定时延 & 0.22--0.55 Gbps，8--24 ms\\
+ 候选平均传输负载 & 6 byte/token\\
+ 每轮高斯扰动 & 算力标准差 5\%，带宽标准差 10\%\\
+ 周期变化 & 算力与带宽 $\pm10\%$\\
+ 带宽突发事件 & 8\% 事件概率，$2.0\times$ 或 $0.2\times$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+分析模型以 $2\times$模型参数量$\times$序列长度$\times$候选数量除以有效 FLOPS 估计计算项，传输项按统一的 6 byte/token 负载计费。该负载是实验协议的简化，不能替代真实传输树拓扑、概率、掩码及控制消息的全面测量。
+
+\subsection{对照方法与公平比较}
+Vanilla SD 为标准链式推测的分布式适配：均分预算，各设备生成固定长度链，服务器同步验证。DSSD 保留单个草稿设备与目标服务器协同、上传 token 和草稿概率并返回拒绝校正的核心机制\cite{dssd}。DSI 以持续生成固定前瞻链和多个验证工作单元体现推测并行流水线思想。GoodSpeed 使用接受收益反馈进行候选长度分配，保留链式候选构造\cite{goodspeed}。
+
+这些比较是统一实验协议中的机制实现，各方法保留其定义性执行架构，但不意味着重建了原论文全部部署、工程优化和实验环境。各方法使用相同提示、模型对、生成上限及成对运行状态；可调推测参数使用所报告的最佳设置。模块消融进一步提供同系统内控制：移除调度器采用静态分配，移除构建器采用既定成本感知静态链；Equal-Budget Tree 保留同类树构建器并均分预算，用于隔离调度作用。
+
+\subsection{指标与证据分层}
+主指标为累计接受的草稿 token 数除以累计轮次时延：
+\begin{equation}
+ G_{\mathrm{acc}}=\frac{\sum_t\sum_i A_{i,t}}{\sum_t T_t^{\mathrm{round}}}.
+ \label{eq:ss-metric}
+\end{equation}
+接受率采用终稿定义的设备任务接受比例均值，即各任务先计算接受候选数与该任务候选数之比，再对任务平均；它与将全部接受量除以全部候选量的加权比例不同。总生成时间为所报告生成过程的累计时间。相对 goodput 为 $G_{\mathrm{acc}}$ 与同设置 Vanilla SD 的比值。由于候选数量、接受计数和逐轮路径不同，不能把接受率与总时间两个比值机械相乘来推导 goodput，也不能将 goodput 比值直接等同为总生成时间加速比。被目标校正或额外产生的输出 token 不应未经口径确认并入接受候选计数。式\eqref{eq:ss-metric}用本章同步流程说明累计口径，不能直接用于把DSI的重叠阶段串行求和。主表沿用终稿报告的时间，跨架构重叠与设备任务聚合的具体处理仍需结合原实现及日志核对。
+
+主结果、消融、预算和评分器评价属于实际模型生成与验证加分析时延。网络压力、慢设备压力和扩展性属于模型标定的系统轨迹回放：每种方法先在四设备、预算 40、无附加慢设备的标准条件下，以主实验行标定平均轮次时延和有效工作量，再固定标定因子，运行 1200 轮、5 组成对种子的动态轨迹。固定网络传播和 6 byte/token 通信负载不随序列长度标定因子放大。曲线均值与区间描述成对回放种子间变化，不能作为物理设备测量的不确定性范围。
+
+Equal-Budget Tree 回放还将控制消融中与 StateSpec 的指标比值转移到主实验标准行，以避免混合不同提示数的绝对结果。该协议支持对共同成本模型中的系统响应进行比较，但回放曲线不构成在各压力点重新运行全部语言模型的独立语义证据。
+
+\section{实验结果与分析}
+
+\subsection{整体有效吞吐量与生成时间}
+表\ref{tab:ss-main-small}和表\ref{tab:ss-main-large}列出两组模型配置的完整主结果。在四个设置中，StateSpec 的 goodput 均最高；相对各设置最强基线，提升约 45.2\%--63.3\%。相对 Vanilla SD，goodput 为 1.67--2.16 倍。采用逐设置最强基线作为参照，避免只选择较弱基线解释收益。
+
+\begin{table}[htbp]
+ \centering
+ \caption{Qwen2.5-0.5B/1.5B 主实验结果}
+ \label{tab:ss-main-small}
+ \small
+ \begin{tabular}{llrrr}
+ \toprule
+ 数据集 & 方法 & Goodput (tok/s) & 接受率 (\%) & 总时间 (s)\\
+ \midrule
+ GSM8K & Vanilla SD & 12.74 & 60.76 & 910.12\\
+ & DSSD & 11.93 & 58.60 & 899.58\\
+ & DSI & 13.94 & 63.72 & 749.51\\
+ & GoodSpeed & 13.54 & 59.98 & 812.93\\
+ & StateSpec & \textbf{22.77} & \textbf{77.55} & \textbf{380.61}\\
+ \midrule
+ HumanEval & Vanilla SD & 7.58 & 61.77 & 2267.57\\
+ & DSSD & 7.39 & 55.37 & 1961.75\\
+ & DSI & 9.20 & 64.82 & 1507.72\\
+ & GoodSpeed & 7.76 & 60.95 & 2090.53\\
+ & StateSpec & \textbf{13.36} & \textbf{82.81} & \textbf{996.33}\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+ \centering
+ \caption{Qwen2.5-1.5B/7B 主实验结果}
+ \label{tab:ss-main-large}
+ \small
+ \begin{tabular}{llrrr}
+ \toprule
+ 数据集 & 方法 & Goodput (tok/s) & 接受率 (\%) & 总时间 (s)\\
+ \midrule
+ GSM8K & Vanilla SD & 4.54 & 69.99 & 2625.33\\
+ & DSSD & 4.26 & 68.14 & 2589.38\\
+ & DSI & 4.84 & 71.35 & 2103.25\\
+ & GoodSpeed & 4.62 & 68.89 & 2440.40\\
+ & StateSpec & \textbf{7.58} & \textbf{83.34} & \textbf{1179.22}\\
+ \midrule
+ HumanEval & Vanilla SD & 2.09 & 64.78 & 8514.72\\
+ & DSSD & 2.43 & 62.09 & 6901.31\\
+ & DSI & 3.08 & 68.10 & 3937.97\\
+ & GoodSpeed & 2.21 & 65.22 & 7656.52\\
+ & StateSpec & \textbf{4.51} & \textbf{84.93} & \textbf{2969.09}\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+接受率达到 77.55\%--84.93\%，说明更多被验证候选参与了有效路径；总生成时间相对 Vanilla SD 降低约 55.1\%--65.1\%。例如，在较大模型对的 HumanEval 设置中，goodput 从 2.09 提高到 4.51 tok/s，总时间从 8514.72 s 降为 2969.09 s。这两个变化分别从有效接受工作和累计代价解释收益，但不构成答案准确率变化的证据。
+
+主表中的模型规模差异也显示，目标与草稿能力变化会改变接受比例及成本尺度。较大模型对仍取得收益，说明方法不只作用于单一成本配置；但仅两组模型对、两类任务不足以证明对所有大语言模型和长上下文服务普遍有效。
+
+\subsection{模块消融与预算敏感性}
+图\ref{fig:ss-ablation}将各变体归一化到关闭两模块的设置。仅启用预算调度时，goodput 为 1.22 倍、总时延为 0.82 倍、接受率为 1.02 倍，表明系统分配主要改变成本，不能单独消除链式候选的回滚浪费。仅启用树构建器时，接受率为 1.16 倍、时延为 0.56 倍，说明预算内选取候选有助于提高语义利用；静态跨设备分配仍保留慢设备等待。完整方法得到 1.83 倍 goodput、0.41 倍时延和 1.33 倍接受率，支持两模块互补的解释。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.79\textwidth]{content/figures/draft-ch05/ablation.png}
+ \caption{系统预算调度与语义树构建的消融结果（相对关闭两模块归一化）}
+ \label{fig:ss-ablation}
+\end{figure}
+
+上述消融使用其特定控制设置，不将归一化值当作主表四种配置的逐一复现。特别是“关闭树构建器”沿用成本感知静态链方案，当前材料不能据此额外推断其他链长收益模型的效果。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.77\textwidth]{content/figures/draft-ch05/budget.png}
+ \caption{验证预算增加时的有效吞吐量与轮次时延}
+ \label{fig:ss-budget}
+\end{figure}
+
+图\ref{fig:ss-budget}中，验证预算从 20 增加到 80，goodput 约由 18.1 增加到 20.4 tok/s，而轮次时延约由 0.31 增加到 1.10 s。四倍预算带来的有效吞吐量增长有限，说明新增候选的边际收益递减。较大预算减少部分目标调用次数，但每轮需要更多生成和验证工作，也可能扩展到低贡献分支。预算选择因此需要同时考虑吞吐量和交互时延目标，不能把“预算越大越好”作为部署规则。该预算曲线的实验条件与主表标准行应分别保留，不强制把其预算 40 的值等同于所有主实验行。
+
+\subsection{网络时延与慢设备压力}
+图\ref{fig:ss-network}为固定模型标定因子的网络压力回放。随着固定时延倍数提高，各方法的 goodput 下降；StateSpec 在倍数 12 时为 13.70 tok/s，约比 GoodSpeed 高 20.0\%。在倍数 20 时，两者均为 10.25 tok/s，StateSpec 不再保持严格优势。此时它的轮次时延为 0.75 s，GoodSpeed 为 1.89 s，而 DSSD 为 0.61 s、goodput 为 8.90 tok/s。这体现短轮次与高有效吞吐量之间的差别：单设备可能缩短等待，但无法获得同等的多请求有效进展。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.48\textwidth]{content/figures/draft-ch05/network-goodput.pdf}\hfill
+ \includegraphics[width=0.48\textwidth]{content/figures/draft-ch05/network-latency.pdf}
+ \caption{网络时延压力下的有效吞吐量（左）和轮次时延（右）：模型标定轨迹回放}
+ \label{fig:ss-network}
+\end{figure}
+
+慢设备实验同时降低一台设备的算力与上行能力，并提高其固定时延。图\ref{fig:ss-straggler}在相同树构建器下比较 StateSpec 与 Equal-Budget Tree。压力倍数 8 时，StateSpec 的 goodput 为 6.00 tok/s，均分树为 3.09 tok/s；其最慢与平均准备时间之差为 0.76 s，均分树为 4.29 s。慢设备平均分配量由 6.64 降到 2.35 个候选，与减轻批量等待的机制一致。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.48\textwidth]{content/figures/draft-ch05/straggler-goodput.pdf}\hfill
+ \includegraphics[width=0.48\textwidth]{content/figures/draft-ch05/straggler-tail-gap.pdf}
+ \caption{慢设备压力下的有效吞吐量（左）和准备时间尾部差距（右）：模型标定轨迹回放}
+ \label{fig:ss-straggler}
+\end{figure}
+
+这两组结果支持系统状态和语义候选的互补作用，也揭示固定传播成本的边界。若网络往返时间占据主要成本，仅根据单位候选成本分配并不能完全消除传播等待，联合目标中的固定时延及参与集决策可能需要更直接地处理。五组成对回放提供了共同动态轨迹下的比较，尚不能替代无线环境中的真实端到端测试。
+
+\subsection{节点评分器的排序与校准}
+评分器在线使用 64 条 GSM8K 提示训练后冻结，在不相交的 32 条提示上评价。留出流包含 281 轮、2789 个节点，其中接受路径节点 2100 个、拒绝或未贡献节点 689 个。评价前后检查冻结参数不变，使结果反映对新上下文的泛化，而不是测试阶段继续适配。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.88\textwidth]{content/figures/draft-ch05/scorer.pdf}
+ \caption{留出上下文中的节点评分分布与接受概率校准}
+ \label{fig:ss-scorer}
+\end{figure}
+
+图\ref{fig:ss-scorer}中，接受与拒绝组的报告平均概率分别为 0.854 和 0.516，AUROC 为 0.864。按十个等频分位区间分组，实际接受比例由 32.3\% 增至 100\%，ECE 为 5.50\%。分组的单调变化支持“高分节点更可能产生路径贡献”的排序依据；概率校准采用式\eqref{eq:ss-correction}，不能把加权 BCE 原始输出直接等同为目标接受概率。
+
+两组分布仍存在重叠，且同一提示内节点共享祖先和上下文。2789 个节点不是 2789 个相互独立的任务样本，现有评价也没有报告所有跨模型和跨任务的校准稳定性。因此，本实验支撑所给留出设置中的排序与可靠性，不将评分器视为无误的效用估计器。
+
+\subsection{扩展性与容量解释}
+图\ref{fig:ss-scale}把草稿设备从 4 增加到 20，同时按每设备 10 个 token 将总验证预算从 40 扩到 200。StateSpec 的 goodput 从 22.77 增至 55.33 tok/s；20 设备时均分树、GoodSpeed 和静态链分别为 39.72、28.63 和 26.73 tok/s。共同构建器下的分配差距随规模增加，表明在该回放模型中，越来越大的候选批次仍需要根据设备效率分配。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.78\textwidth]{content/figures/draft-ch05/scalability.pdf}
+ \caption{设备数与验证预算共同增加时的有效吞吐量扩展性：模型标定轨迹回放}
+ \label{fig:ss-scale}
+\end{figure}
+
+这一实验同时扩大草稿资源与验证容量，不能解释为固定目标端容量下设备数增加的纯扩展性。设备数量增长五倍而 goodput 增长约 2.43 倍，也说明同步、验证和动态异构限制了线性增长。更大设备池由标准配置复制并叠加独立运行扰动形成，当前证据不能支持真实 20 台终端部署的资源利用率结论。
+
+\section{方法边界与本章小结}
+本章面向候选具有差异化接受价值的端边推测推理，将预算、树结构、接受效用与轮次时延放到同一问题中。比例分配来自一个可求解的对数代理问题；本地优先队列利用评分反馈构造前缀闭合树；目标验证在系统收益和节点排序两个层面提供更新信号。实际模型参与实验支持四种配置中相对最强基线 45.2\%--63.3\% 的 goodput 提升，系统回放进一步解释了网络与慢设备条件下的行为。
+
+现有结果仍有明确范围。时延由简化分析模型和标定回放产生，未给出完整无线实机部署；没有报告任务准确率、长期公平性和严格的原联合目标最优性；在线评分可能受到历史反馈滞后及未展开分支缺乏标签的影响。为进一步走向实际服务，需要补充真实消息负载、评分和控制开销、上下文变化下目标验证成本，以及异步请求与公平性约束。
+
+与训练两章相比，本章不要求把所有候选作为必需工作完成，而是让有限预算更多地进入被接受的连续路径。三项研究因此在任务依赖、异构资源、同步等待和有效输出上形成共同视角，同时保留各自的正确性与评价判据，为全文总结提供了从完整训练计算到有效候选推理的拓展。
+

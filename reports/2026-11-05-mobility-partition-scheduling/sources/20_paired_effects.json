@@ -1,0 +1,3242 @@
+[
+  {
+    "condition": "lenet-n16-b16",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.006125503592860525,
+    "capped_difference_ci": [
+      -0.008273080498493155,
+      -0.004878355977364918
+    ],
+    "decision_changed_fraction": 0.3434343434343434
+  },
+  {
+    "condition": "lenet-n16-b16",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.0023350823043486414,
+    "capped_difference_ci": [
+      -0.0037170296488900434,
+      -0.0007103917517472415
+    ],
+    "decision_changed_fraction": 0.16666666666666666
+  },
+  {
+    "condition": "lenet-n16-b16",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 198,
+    "completion_difference": 0.005050505050505051,
+    "completion_difference_ci": [
+      0.0,
+      0.017857142857142856
+    ],
+    "capped_difference_s": -0.04323825340403714,
+    "capped_difference_ci": [
+      -0.15240098915096872,
+      0.0
+    ],
+    "decision_changed_fraction": 0.05555555555555555
+  },
+  {
+    "condition": "lenet-n16-b16",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "lenet-n16-b2",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "lenet-n16-b2",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "lenet-n16-b2",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "lenet-n16-b2",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "lenet-n16-b4",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "lenet-n16-b4",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "lenet-n16-b4",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "lenet-n16-b4",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "lenet-n16-b8",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.023727032247413713,
+    "capped_difference_ci": [
+      -0.025913990780135718,
+      -0.021490446424929324
+    ],
+    "decision_changed_fraction": 0.8131313131313131
+  },
+  {
+    "condition": "lenet-n16-b8",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.0023350823043486414,
+    "capped_difference_ci": [
+      -0.0037170296488900434,
+      -0.0007103917517472415
+    ],
+    "decision_changed_fraction": 0.16666666666666666
+  },
+  {
+    "condition": "lenet-n16-b8",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 198,
+    "completion_difference": 0.005050505050505051,
+    "completion_difference_ci": [
+      0.0,
+      0.017857142857142856
+    ],
+    "capped_difference_s": -0.002834212999996732,
+    "capped_difference_ci": [
+      -0.00954384629382586,
+      0.0
+    ],
+    "decision_changed_fraction": 0.05555555555555555
+  },
+  {
+    "condition": "lenet-n16-b8",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "lenet-n4-b16",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.0019578769576355654,
+    "capped_difference_ci": [
+      -0.002392337814748448,
+      -0.0016566619363129484
+    ],
+    "decision_changed_fraction": 0.35858585858585856
+  },
+  {
+    "condition": "lenet-n4-b16",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -5.5628881466261985e-05,
+    "capped_difference_ci": [
+      -0.00012830824436554862,
+      -1.2995230773822886e-05
+    ],
+    "decision_changed_fraction": 0.045454545454545456
+  },
+  {
+    "condition": "lenet-n4-b16",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -6.7485912727719e-05,
+    "capped_difference_ci": [
+      -0.0001839048185131174,
+      0.0
+    ],
+    "decision_changed_fraction": 0.005050505050505051
+  },
+  {
+    "condition": "lenet-n4-b16",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "lenet-n4-b2",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.006337771964115057,
+    "capped_difference_ci": [
+      -0.0068547774970550025,
+      -0.005803108603074417
+    ],
+    "decision_changed_fraction": 0.8535353535353535
+  },
+  {
+    "condition": "lenet-n4-b2",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 198,
+    "completion_difference": 0.010101010101010102,
+    "completion_difference_ci": [
+      0.0,
+      0.02752610662495242
+    ],
+    "capped_difference_s": -0.00013924809241180975,
+    "capped_difference_ci": [
+      -0.00026639671625780444,
+      -1.8415856773146305e-05
+    ],
+    "decision_changed_fraction": 0.06565656565656566
+  },
+  {
+    "condition": "lenet-n4-b2",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.005050505050505051
+  },
+  {
+    "condition": "lenet-n4-b2",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "lenet-n4-b4",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.0019578769576355654,
+    "capped_difference_ci": [
+      -0.002392337814748448,
+      -0.0016566619363129484
+    ],
+    "decision_changed_fraction": 0.35858585858585856
+  },
+  {
+    "condition": "lenet-n4-b4",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -5.5628881466261985e-05,
+    "capped_difference_ci": [
+      -0.00012830824436554862,
+      -1.2995230773822886e-05
+    ],
+    "decision_changed_fraction": 0.045454545454545456
+  },
+  {
+    "condition": "lenet-n4-b4",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -6.7485912727719e-05,
+    "capped_difference_ci": [
+      -0.0001839048185131174,
+      0.0
+    ],
+    "decision_changed_fraction": 0.005050505050505051
+  },
+  {
+    "condition": "lenet-n4-b4",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "lenet-n4-b8",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.0019578769576355654,
+    "capped_difference_ci": [
+      -0.002392337814748448,
+      -0.0016566619363129484
+    ],
+    "decision_changed_fraction": 0.35858585858585856
+  },
+  {
+    "condition": "lenet-n4-b8",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -5.5628881466261985e-05,
+    "capped_difference_ci": [
+      -0.00012830824436554862,
+      -1.2995230773822886e-05
+    ],
+    "decision_changed_fraction": 0.045454545454545456
+  },
+  {
+    "condition": "lenet-n4-b8",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -6.7485912727719e-05,
+    "capped_difference_ci": [
+      -0.0001839048185131174,
+      0.0
+    ],
+    "decision_changed_fraction": 0.005050505050505051
+  },
+  {
+    "condition": "lenet-n4-b8",
+    "panel": "core",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-alexnet-b0.25",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-alexnet-b0.25",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-alexnet-b0.25",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-alexnet-b0.25",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-alexnet-b0.5",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-alexnet-b0.5",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-alexnet-b0.5",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-alexnet-b0.5",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-alexnet-b1.0",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.5505050505050505
+  },
+  {
+    "condition": "proxy-alexnet-b1.0",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 198,
+    "completion_difference": 0.010101010101010102,
+    "completion_difference_ci": [
+      0.0,
+      0.0199203187250996
+    ],
+    "capped_difference_s": -4.0571086378058936e-05,
+    "capped_difference_ci": [
+      -8.14469991717902e-05,
+      0.0
+    ],
+    "decision_changed_fraction": 0.030303030303030304
+  },
+  {
+    "condition": "proxy-alexnet-b1.0",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.015151515151515152
+  },
+  {
+    "condition": "proxy-alexnet-b1.0",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-alexnet-b2.0",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-alexnet-b2.0",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-alexnet-b2.0",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-alexnet-b2.0",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-lenet-b0.05",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.23232323232323232
+  },
+  {
+    "condition": "proxy-lenet-b0.05",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-lenet-b0.05",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-lenet-b0.05",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-lenet-b0.2",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 1.8573806914499147e-18,
+    "capped_difference_ci": [
+      1.5506840701392949e-18,
+      2.3352573529893043e-18
+    ],
+    "decision_changed_fraction": 1.0
+  },
+  {
+    "condition": "proxy-lenet-b0.2",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-lenet-b0.2",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-lenet-b0.2",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-lenet-b2.0",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 1.8573806914499147e-18,
+    "capped_difference_ci": [
+      1.5506840701392949e-18,
+      2.3352573529893043e-18
+    ],
+    "decision_changed_fraction": 1.0
+  },
+  {
+    "condition": "proxy-lenet-b2.0",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-lenet-b2.0",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "proxy-lenet-b2.0",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "slowclient-alexnet-b16",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "slowclient-alexnet-b16",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "slowclient-alexnet-b16",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "slowclient-alexnet-b16",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "slowclient-alexnet-b2",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "slowclient-alexnet-b2",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "slowclient-alexnet-b2",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "slowclient-alexnet-b2",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "slowclient-alexnet-b8",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "slowclient-alexnet-b8",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "slowclient-alexnet-b8",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "slowclient-alexnet-b8",
+    "panel": "proxy",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 198,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-candidate_limit-15",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.00040424084421539566,
+    "capped_difference_ci": [
+      -0.0005812676647836169,
+      -0.00021291471389036097
+    ],
+    "decision_changed_fraction": 0.359375
+  },
+  {
+    "condition": "scan-candidate_limit-15",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-candidate_limit-15",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-candidate_limit-15",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-candidate_limit-30",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.00040424084421539566,
+    "capped_difference_ci": [
+      -0.0005812676647836169,
+      -0.00021291471389036097
+    ],
+    "decision_changed_fraction": 0.359375
+  },
+  {
+    "condition": "scan-candidate_limit-30",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-candidate_limit-30",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-candidate_limit-30",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-cell_m-100",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.002542942740599012,
+    "capped_difference_ci": [
+      -0.0031204416677441268,
+      -0.0017597258961967036
+    ],
+    "decision_changed_fraction": 0.390625
+  },
+  {
+    "condition": "scan-cell_m-100",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.00016409504382252846,
+    "capped_difference_ci": [
+      -0.0003747880203230488,
+      -2.9416589426626828e-05
+    ],
+    "decision_changed_fraction": 0.078125
+  },
+  {
+    "condition": "scan-cell_m-100",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 5.646490721416403e-06,
+    "capped_difference_ci": [
+      0.0,
+      2.0945871484231066e-05
+    ],
+    "decision_changed_fraction": 0.03125
+  },
+  {
+    "condition": "scan-cell_m-100",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-cell_m-500",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.0016708049989184355,
+    "capped_difference_ci": [
+      -0.002957050366741404,
+      -0.00047522495665235564
+    ],
+    "decision_changed_fraction": 0.296875
+  },
+  {
+    "condition": "scan-cell_m-500",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-cell_m-500",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-cell_m-500",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-cold",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.0015836613261752952,
+    "capped_difference_ci": [
+      -0.002737714869016773,
+      -0.0007629777582410242
+    ],
+    "decision_changed_fraction": 0.1875
+  },
+  {
+    "condition": "scan-cold",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-cold",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-cold",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-compute_scale-0.5",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.007859658642191618,
+    "capped_difference_ci": [
+      -0.00979237826570881,
+      -0.006350931584183665
+    ],
+    "decision_changed_fraction": 0.65625
+  },
+  {
+    "condition": "scan-compute_scale-0.5",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 4.265334099182866e-05,
+    "capped_difference_ci": [
+      2.0656435035046158e-06,
+      0.00010016074031005694
+    ],
+    "decision_changed_fraction": 0.0625
+  },
+  {
+    "condition": "scan-compute_scale-0.5",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 2.292369223236279e-06,
+    "capped_difference_ci": [
+      0.0,
+      7.100392728588964e-06
+    ],
+    "decision_changed_fraction": 0.03125
+  },
+  {
+    "condition": "scan-compute_scale-0.5",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-compute_scale-2.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -7.52270910077367e-05,
+    "capped_difference_ci": [
+      -0.00013989337885266182,
+      -2.5507862538379186e-05
+    ],
+    "decision_changed_fraction": 0.078125
+  },
+  {
+    "condition": "scan-compute_scale-2.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-compute_scale-2.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-compute_scale-2.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-handover-0.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.0019807834773085536,
+    "capped_difference_ci": [
+      -0.003020499852377418,
+      -0.0012188340569718949
+    ],
+    "decision_changed_fraction": 0.328125
+  },
+  {
+    "condition": "scan-handover-0.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-handover-0.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-handover-0.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-handover-0.1",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.0020321141058659772,
+    "capped_difference_ci": [
+      -0.003057516074614798,
+      -0.0012495804064678777
+    ],
+    "decision_changed_fraction": 0.328125
+  },
+  {
+    "condition": "scan-handover-0.1",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-handover-0.1",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-handover-0.1",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-handover-1.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.0020220690631307797,
+    "capped_difference_ci": [
+      -0.0030492916677152715,
+      -0.0012408715764830587
+    ],
+    "decision_changed_fraction": 0.328125
+  },
+  {
+    "condition": "scan-handover-1.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-handover-1.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-handover-1.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-noise_m-15.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.0009775969393058213,
+    "capped_difference_ci": [
+      -0.0022072494446013515,
+      0.000166210123943062
+    ],
+    "decision_changed_fraction": 0.265625
+  },
+  {
+    "condition": "scan-noise_m-15.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0001535779320310203,
+    "capped_difference_ci": [
+      0.0,
+      0.000457162216278386
+    ],
+    "decision_changed_fraction": 0.015625
+  },
+  {
+    "condition": "scan-noise_m-15.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-noise_m-15.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-noise_m-5.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.00181255727489062,
+    "capped_difference_ci": [
+      -0.0029331634062461347,
+      -0.0009901474819947118
+    ],
+    "decision_changed_fraction": 0.328125
+  },
+  {
+    "condition": "scan-noise_m-5.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.00020414348473254615,
+    "capped_difference_ci": [
+      0.0,
+      0.0006223389675701982
+    ],
+    "decision_changed_fraction": 0.03125
+  },
+  {
+    "condition": "scan-noise_m-5.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-noise_m-5.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-observation_interval_s-2.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.002029735668186129,
+    "capped_difference_ci": [
+      -0.00305710134871579,
+      -0.0012469169079956095
+    ],
+    "decision_changed_fraction": 0.328125
+  },
+  {
+    "condition": "scan-observation_interval_s-2.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-observation_interval_s-2.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-observation_interval_s-2.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-observation_interval_s-5.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.002029735668186129,
+    "capped_difference_ci": [
+      -0.00305710134871579,
+      -0.0012469169079956095
+    ],
+    "decision_changed_fraction": 0.328125
+  },
+  {
+    "condition": "scan-observation_interval_s-5.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.00025190121595260184,
+    "capped_difference_ci": [
+      -0.0007124913998543109,
+      0.0
+    ],
+    "decision_changed_fraction": 0.03125
+  },
+  {
+    "condition": "scan-observation_interval_s-5.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.00013302040453604114,
+    "capped_difference_ci": [
+      -0.000412017882437047,
+      0.0
+    ],
+    "decision_changed_fraction": 0.015625
+  },
+  {
+    "condition": "scan-observation_interval_s-5.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-radio_scale-0.5",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.000153234079403642,
+    "capped_difference_ci": [
+      -0.00027879453388418866,
+      -5.37417423836201e-05
+    ],
+    "decision_changed_fraction": 0.078125
+  },
+  {
+    "condition": "scan-radio_scale-0.5",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-radio_scale-0.5",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-radio_scale-0.5",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-radio_scale-2.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.0038147239942140677,
+    "capped_difference_ci": [
+      -0.004774870229464328,
+      -0.0030998839465000722
+    ],
+    "decision_changed_fraction": 0.96875
+  },
+  {
+    "condition": "scan-radio_scale-2.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 8.975722969942201e-07,
+    "capped_difference_ci": [
+      0.0,
+      2.4300083237107045e-06
+    ],
+    "decision_changed_fraction": 0.03125
+  },
+  {
+    "condition": "scan-radio_scale-2.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 1.1921025580563516e-07,
+    "capped_difference_ci": [
+      0.0,
+      3.692422777778316e-07
+    ],
+    "decision_changed_fraction": 0.015625
+  },
+  {
+    "condition": "scan-radio_scale-2.0",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-scenario_k-1",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.002029735668186129,
+    "capped_difference_ci": [
+      -0.00305710134871579,
+      -0.0012469169079956095
+    ],
+    "decision_changed_fraction": 0.328125
+  },
+  {
+    "condition": "scan-scenario_k-1",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-scenario_k-1",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-scenario_k-1",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-scenario_k-3",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.002029735668186129,
+    "capped_difference_ci": [
+      -0.00305710134871579,
+      -0.0012469169079956095
+    ],
+    "decision_changed_fraction": 0.328125
+  },
+  {
+    "condition": "scan-scenario_k-3",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-scenario_k-3",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-scenario_k-3",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-scenario_k-5",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.002029735668186129,
+    "capped_difference_ci": [
+      -0.00305710134871579,
+      -0.0012469169079956095
+    ],
+    "decision_changed_fraction": 0.328125
+  },
+  {
+    "condition": "scan-scenario_k-5",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-scenario_k-5",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scan-scenario_k-5",
+    "panel": "sensitivity",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 64,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "cv-lenet-n16-b8",
+    "panel": "cv",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 590,
+    "completion_difference": 0.001694915254237288,
+    "completion_difference_ci": [
+      0.0,
+      0.005329550040194837
+    ],
+    "capped_difference_s": -0.010147794702342299,
+    "capped_difference_ci": [
+      -0.012038811018974728,
+      -0.008506735158747256
+    ],
+    "decision_changed_fraction": 0.4559322033898305
+  },
+  {
+    "condition": "cv-lenet-n16-b8",
+    "panel": "cv",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 590,
+    "completion_difference": 0.001694915254237288,
+    "completion_difference_ci": [
+      0.0,
+      0.005329550040194837
+    ],
+    "capped_difference_s": -0.0022161082580364993,
+    "capped_difference_ci": [
+      -0.003025668672212466,
+      -0.001458422202805958
+    ],
+    "decision_changed_fraction": 0.17796610169491525
+  },
+  {
+    "condition": "cv-lenet-n16-b8",
+    "panel": "cv",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 590,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.0010634473241690335,
+    "capped_difference_ci": [
+      -0.0018986431921044049,
+      -0.00032806279369123725
+    ],
+    "decision_changed_fraction": 0.059322033898305086
+  },
+  {
+    "condition": "cv-lenet-n16-b8",
+    "panel": "cv",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 590,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": 3.918620214909868e-05,
+    "capped_difference_ci": [
+      0.0,
+      0.00011847632780248177
+    ],
+    "decision_changed_fraction": 0.003389830508474576
+  },
+  {
+    "condition": "cv-lenet-n4-b2",
+    "panel": "cv",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 590,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -0.006204327842315029,
+    "capped_difference_ci": [
+      -0.006576545663936954,
+      -0.00584009562544823
+    ],
+    "decision_changed_fraction": 0.8372881355932204
+  },
+  {
+    "condition": "cv-lenet-n4-b2",
+    "panel": "cv",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 590,
+    "completion_difference": 0.015254237288135594,
+    "completion_difference_ci": [
+      0.004909783062161035,
+      0.028962053246972222
+    ],
+    "capped_difference_s": -0.000160430093327641,
+    "capped_difference_ci": [
+      -0.000272994761062674,
+      -6.187284130921142e-05
+    ],
+    "decision_changed_fraction": 0.06440677966101695
+  },
+  {
+    "condition": "cv-lenet-n4-b2",
+    "panel": "cv",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 590,
+    "completion_difference": 0.005084745762711864,
+    "completion_difference_ci": [
+      0.0,
+      0.011945392491467578
+    ],
+    "capped_difference_s": -0.00010249166621426402,
+    "capped_difference_ci": [
+      -0.00022530837007526838,
+      -1.4400021532399798e-05
+    ],
+    "decision_changed_fraction": 0.020338983050847456
+  },
+  {
+    "condition": "cv-lenet-n4-b2",
+    "panel": "cv",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 590,
+    "completion_difference": 0,
+    "completion_difference_ci": [
+      0.0,
+      0.0
+    ],
+    "capped_difference_s": -1.6986464157139468e-05,
+    "capped_difference_ci": [
+      -5.247127671577113e-05,
+      0.0
+    ],
+    "decision_changed_fraction": 0.001694915254237288
+  },
+  {
+    "condition": "scale-c2-b16",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": -0.0003606687162149476,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.16666666666666666
+  },
+  {
+    "condition": "scale-c2-b16",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c2-b16",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c2-b16",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c2-b4",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": -0.0003606687162149476,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.16666666666666666
+  },
+  {
+    "condition": "scale-c2-b4",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c2-b4",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c2-b4",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c2-b8",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": -0.0003606687162149476,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.16666666666666666
+  },
+  {
+    "condition": "scale-c2-b8",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c2-b8",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c2-b8",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c4-b16",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": -0.0013888268215327404,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.8333333333333334
+  },
+  {
+    "condition": "scale-c4-b16",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": -3.6666202846517373e-06,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.08333333333333333
+  },
+  {
+    "condition": "scale-c4-b16",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": -0.000316461153305488,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.16666666666666666
+  },
+  {
+    "condition": "scale-c4-b16",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c4-b4",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": -0.0013888268215327404,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.8333333333333334
+  },
+  {
+    "condition": "scale-c4-b4",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": -3.6666202846517373e-06,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.08333333333333333
+  },
+  {
+    "condition": "scale-c4-b4",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": -0.000316461153305488,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.16666666666666666
+  },
+  {
+    "condition": "scale-c4-b4",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c4-b8",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": -0.0013888268215327404,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.8333333333333334
+  },
+  {
+    "condition": "scale-c4-b8",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": -3.6666202846517373e-06,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.08333333333333333
+  },
+  {
+    "condition": "scale-c4-b8",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": -0.000316461153305488,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.16666666666666666
+  },
+  {
+    "condition": "scale-c4-b8",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c8-b16",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c8-b16",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c8-b16",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c8-b16",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c8-b4",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c8-b4",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c8-b4",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c8-b4",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c8-b8",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "best_static",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c8-b8",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "persistence",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c8-b8",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "constant_velocity",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  },
+  {
+    "condition": "scale-c8-b8",
+    "panel": "scale",
+    "method": "risk",
+    "baseline": "expected",
+    "pairs": 12,
+    "completion_difference": 0,
+    "completion_difference_ci": null,
+    "capped_difference_s": 0.0,
+    "capped_difference_ci": null,
+    "decision_changed_fraction": 0.0
+  }
+]

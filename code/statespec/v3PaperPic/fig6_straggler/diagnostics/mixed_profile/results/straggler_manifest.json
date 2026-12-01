@@ -1,0 +1,105 @@
+{
+  "experiment": "fig6_straggler_robustness",
+  "generated_at_utc": "2026-07-26T18:05:46.869726+00:00",
+  "mode": "model-calibrated system trace replay",
+  "methods": [
+    "static_chain",
+    "goodspeed",
+    "equal_tree",
+    "statespec"
+  ],
+  "straggler_scales": [
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0,
+    2.5,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    8.0
+  ],
+  "straggler_device_id": 3,
+  "paired_seeds": [
+    42,
+    142,
+    242,
+    342,
+    442
+  ],
+  "rounds_per_repeat": 1200,
+  "calibrations": {
+    "static_chain": {
+      "method": "static_chain",
+      "seq_len_factor": 0.6890138816833498,
+      "accepted_factor": 0.8876847639496439,
+      "target_goodput": 12.735655226699055,
+      "target_avg_round_latency": 1.679191881015727,
+      "raw_goodput_mean": 14.347047222071637,
+      "raw_avg_round_latency_mean": 1.6791958320841656,
+      "seeds": [
+        42,
+        142,
+        242,
+        342,
+        442
+      ]
+    },
+    "goodspeed": {
+      "method": "goodspeed",
+      "seq_len_factor": 0.6777313423156739,
+      "accepted_factor": 0.9413149000407323,
+      "target_goodput": 13.544835927382922,
+      "target_avg_round_latency": 1.4337385251865475,
+      "raw_goodput_mean": 14.389271780141602,
+      "raw_avg_round_latency_mean": 1.4337344130285419,
+      "seeds": [
+        42,
+        142,
+        242,
+        342,
+        442
+      ]
+    },
+    "equal_tree": {
+      "method": "equal_tree",
+      "seq_len_factor": 0.2782840156555176,
+      "accepted_factor": 0.9815039597638353,
+      "target_goodput": 28.913304570294915,
+      "target_avg_round_latency": 0.6139577598851617,
+      "raw_goodput_mean": 29.458163956110674,
+      "raw_avg_round_latency_mean": 0.6139636686922552,
+      "seeds": [
+        42,
+        142,
+        242,
+        342,
+        442
+      ]
+    },
+    "statespec": {
+      "method": "statespec",
+      "seq_len_factor": 0.6605576515197755,
+      "accepted_factor": 0.9928027948515572,
+      "target_goodput": 22.768516673964733,
+      "target_avg_round_latency": 0.33534210419072313,
+      "raw_goodput_mean": 22.93357431308305,
+      "raw_avg_round_latency_mean": 0.33534345616159167,
+      "seeds": [
+        42,
+        142,
+        242,
+        342,
+        442
+      ]
+    }
+  },
+  "notes": [
+    "Stress divides d3 compute and bandwidth and multiplies its fixed latency.",
+    "All active StateSpec devices receive at least one token.",
+    "GoodSpeed follows its semantic marginal-gain scheduler and does not read system cost.",
+    "Equal-Budget Tree uses the Fig. 3 v3 equal-budget/no-pruning profile."
+  ]
+}

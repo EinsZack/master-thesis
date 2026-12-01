@@ -1,0 +1,105 @@
+{
+  "experiment": "fig5_network_robustness",
+  "generated_at_utc": "2026-07-26T18:04:10.758237+00:00",
+  "mode": "model-calibrated system trace replay",
+  "methods": [
+    "static_chain",
+    "goodspeed",
+    "dssd",
+    "statespec"
+  ],
+  "network_latency_scales": [
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    4.0,
+    6.0,
+    8.0,
+    10.0,
+    12.0,
+    16.0,
+    20.0
+  ],
+  "paired_seeds": [
+    42,
+    142,
+    242,
+    342,
+    442
+  ],
+  "rounds_per_repeat": 1200,
+  "calibrations": {
+    "static_chain": {
+      "method": "static_chain",
+      "seq_len_factor": 0.6890138816833498,
+      "accepted_factor": 0.8876847639496439,
+      "target_goodput": 12.735655226699055,
+      "target_avg_round_latency": 1.679191881015727,
+      "raw_goodput_mean": 14.347047222071637,
+      "raw_avg_round_latency_mean": 1.6791958320841656,
+      "seeds": [
+        42,
+        142,
+        242,
+        342,
+        442
+      ]
+    },
+    "goodspeed": {
+      "method": "goodspeed",
+      "seq_len_factor": 0.6777313423156739,
+      "accepted_factor": 0.9413149000407323,
+      "target_goodput": 13.544835927382922,
+      "target_avg_round_latency": 1.4337385251865475,
+      "raw_goodput_mean": 14.389271780141602,
+      "raw_avg_round_latency_mean": 1.4337344130285419,
+      "seeds": [
+        42,
+        142,
+        242,
+        342,
+        442
+      ]
+    },
+    "dssd": {
+      "method": "dssd",
+      "seq_len_factor": 0.44599252700805664,
+      "accepted_factor": 0.9592072451351468,
+      "target_goodput": 11.925563673410435,
+      "target_avg_round_latency": 0.4561765314234001,
+      "raw_goodput_mean": 12.432728937248793,
+      "raw_avg_round_latency_mean": 0.4561811303601727,
+      "seeds": [
+        42,
+        142,
+        242,
+        342,
+        442
+      ]
+    },
+    "statespec": {
+      "method": "statespec",
+      "seq_len_factor": 0.6605576515197755,
+      "accepted_factor": 0.9928027948515572,
+      "target_goodput": 22.768516673964733,
+      "target_avg_round_latency": 0.33534210419072313,
+      "raw_goodput_mean": 22.93357431308305,
+      "raw_avg_round_latency_mean": 0.33534345616159167,
+      "seeds": [
+        42,
+        142,
+        242,
+        342,
+        442
+      ]
+    }
+  },
+  "notes": [
+    "Only device fixed latency_ms is scaled.",
+    "Compute and bandwidth drop/burst traces are paired by seed.",
+    "DSSD uses one strongest draft device and gamma=10.",
+    "GoodSpeed scheduling does not consume system latency.",
+    "StateSpec guarantees at least one token per active device."
+  ]
+}

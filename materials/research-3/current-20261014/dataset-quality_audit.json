@@ -1,0 +1,208 @@
+{
+  "counts": {
+    "rows": 24876978,
+    "in_bbox_valid_rows": 19595070,
+    "sampling_gap": 653602,
+    "discarded_single_points": 904081,
+    "segments": 468922,
+    "retained_points": 18690989,
+    "implausible_speed": 8509,
+    "outside_bbox": 5281907,
+    "nonincreasing_time": 693116,
+    "invalid_row": 1
+  },
+  "training_tiles": [
+    {
+      "tile": [
+        2,
+        8
+      ],
+      "users": 65,
+      "releases": 8273
+    },
+    {
+      "tile": [
+        2,
+        9
+      ],
+      "users": 57,
+      "releases": 2927
+    },
+    {
+      "tile": [
+        0,
+        8
+      ],
+      "users": 53,
+      "releases": 1557
+    },
+    {
+      "tile": [
+        2,
+        10
+      ],
+      "users": 52,
+      "releases": 3602
+    },
+    {
+      "tile": [
+        4,
+        9
+      ],
+      "users": 51,
+      "releases": 2398
+    },
+    {
+      "tile": [
+        0,
+        9
+      ],
+      "users": 51,
+      "releases": 2104
+    },
+    {
+      "tile": [
+        1,
+        8
+      ],
+      "users": 48,
+      "releases": 1431
+    },
+    {
+      "tile": [
+        3,
+        9
+      ],
+      "users": 46,
+      "releases": 1011
+    },
+    {
+      "tile": [
+        3,
+        7
+      ],
+      "users": 46,
+      "releases": 429
+    },
+    {
+      "tile": [
+        1,
+        7
+      ],
+      "users": 45,
+      "releases": 807
+    },
+    {
+      "tile": [
+        3,
+        8
+      ],
+      "users": 44,
+      "releases": 2248
+    },
+    {
+      "tile": [
+        2,
+        7
+      ],
+      "users": 44,
+      "releases": 741
+    },
+    {
+      "tile": [
+        6,
+        9
+      ],
+      "users": 43,
+      "releases": 774
+    },
+    {
+      "tile": [
+        4,
+        7
+      ],
+      "users": 41,
+      "releases": 419
+    },
+    {
+      "tile": [
+        5,
+        9
+      ],
+      "users": 40,
+      "releases": 739
+    },
+    {
+      "tile": [
+        4,
+        8
+      ],
+      "users": 40,
+      "releases": 572
+    },
+    {
+      "tile": [
+        1,
+        9
+      ],
+      "users": 39,
+      "releases": 715
+    },
+    {
+      "tile": [
+        4,
+        4
+      ],
+      "users": 39,
+      "releases": 383
+    },
+    {
+      "tile": [
+        7,
+        9
+      ],
+      "users": 37,
+      "releases": 577
+    },
+    {
+      "tile": [
+        2,
+        11
+      ],
+      "users": 36,
+      "releases": 2522
+    },
+    {
+      "tile": [
+        0,
+        10
+      ],
+      "users": 36,
+      "releases": 770
+    },
+    {
+      "tile": [
+        -1,
+        9
+      ],
+      "users": 36,
+      "releases": 622
+    },
+    {
+      "tile": [
+        8,
+        9
+      ],
+      "users": 36,
+      "releases": 564
+    },
+    {
+      "tile": [
+        5,
+        7
+      ],
+      "users": 35,
+      "releases": 323
+    }
+  ]
+}

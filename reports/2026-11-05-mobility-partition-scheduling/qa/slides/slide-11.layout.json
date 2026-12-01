@@ -1,0 +1,9 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/4tfc7i","index":10,"layout":{"id":"ly/3ydcv2h4","name":"Blank"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/futofu1g","kind":"textbox","position":{"left":60,"top":34,"width":1150,"height":65},"text":"实验设计与评价指标","style":{"fontSize":44,"typeface":"Noto Sans CJK SC","color":"#17364A","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/gv2p8z2l","kind":"shape","position":{"left":60,"top":112,"width":1160,"height":2},"geometry":"rect","fillColor":"#C9D7DF","lineWidth":0},
+{"id":"sh/hwb6h4j6","kind":"textbox","position":{"left":60,"top":669,"width":1100,"height":25},"text":"依据：最终研究报告、两模型数值验收与实验协议","style":{"fontSize":16,"typeface":"Noto Sans CJK SC","color":"#607383","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/2xk7a9kr","kind":"textbox","position":{"left":1178,"top":669,"width":40,"height":25},"text":"11","style":{"fontSize":16,"typeface":"Noto Sans CJK SC","color":"#607383","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"tb/idkbixsn","kind":"table","position":{"left":60,"top":158,"width":1160,"height":276},"text":"验证问题\t实验内容\t主要指标\n分割是否正确\tLeNet / AlexNet，一步与两步\t前向、梯度、共享更新误差\n移动下能否完成\t198窗 / 9新用户；CV590窗 / 113用户\t完成率、耗时、失败成本\n调度是否有净收益\t强静态、持留、恒速、风险、真实未来\t统一10ms\n及实测开销对照","rows":4,"cols":3},
+{"id":"sh/4z2pcj2x","kind":"textbox","position":{"left":65,"top":472,"width":1140,"height":154},"text":"主LeNet：ED 2.4，ES 60 / 90 MFLOP/s；AP 10 / 7 Mbps\n公开GPS驱动仿真；AP部署与网络为声明的模型参数\n48条件的6,068条记录复用窗口；多终端为构造并发","style":{"fontSize":28,"typeface":"Noto Sans CJK SC","color":"#25394A","alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

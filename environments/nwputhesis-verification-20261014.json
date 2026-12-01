@@ -1,0 +1,60 @@
+{
+  "verified_at_utc": "2026-10-14T03:00:50.459178+00:00",
+  "task": "Clone upstream thesis template, initialize font submodule and validate original graduate example.",
+  "source_manifest": "template/source-manifest-20261014.json",
+  "upstream_commit": "edb917ab21d11e63e50d055658a1473e4349a079",
+  "font_submodule_commit": "669b397d7e410871c88a4826df4598a749a5c1b9",
+  "font_files_validated": 6,
+  "original_repository_clean": true,
+  "font_submodule_clean": true,
+  "compile": {
+    "command": "bash scripts/build.sh template",
+    "result": "success",
+    "shell_escape": false,
+    "entry": "template/original/nwputhesis/graduate.tex",
+    "run_id": "20261014T025536Z-2586945-template",
+    "xelatex_runs": 4,
+    "biber_runs": 1,
+    "final_missing_characters": false,
+    "final_undefined_references_or_citations": false,
+    "final_overfull_or_underfull_boxes": false,
+    "biber_warnings_or_errors": false,
+    "informational_note": "fontspec reports Script CJK not explicitly supported within times; this is Info, English title page visually checked and readable. Upstream source unchanged."
+  },
+  "pdf": {
+    "path": "output/current/nwputhesis-template.pdf",
+    "pages": 36,
+    "bytes": 1600697,
+    "sha256": "78e36f53f18d4061623bef5e2440cfb8880aae66a64861a6758daf70457d0944",
+    "embedded_font_resource_variants": 17,
+    "all_fonts_embedded": true,
+    "required_font_families_seen": [
+      "SimSun",
+      "SimHei",
+      "TimesNewRomanPSMT",
+      "TimesNewRomanPS-BoldMT"
+    ]
+  },
+  "visual_review": {
+    "renderer": "PDFium",
+    "all_pages_overview_checked": 36,
+    "detailed_pages": [
+      1,
+      5,
+      13,
+      17,
+      18,
+      19,
+      27,
+      35
+    ],
+    "result": "Chinese and English text, contents, figures, tables, equations, algorithms, references and declarations readable; no visible clipping or overlaps.",
+    "local_preview": "/Users/eins/研三上/硕士毕业论文/preview/nwputhesis-template.pdf"
+  },
+  "scope": "Original template validation complete. Existing six-chapter manuscript remains ctexbook; template integration is pending.",
+  "versions": {
+    "xelatex": "XeTeX 3.141592653-2.6-0.999998 (TeX Live 2026)",
+    "latexmk": "Latexmk, John Collins, 9 March 2026. Version 4.88",
+    "biber": "biber version: 2.22"
+  }
+}

@@ -1,0 +1,9 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/scwuoc","index":3,"layout":{"id":"ly/3ydcv2h4","name":"Blank"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/qd4fe5k3","kind":"textbox","position":{"left":60,"top":34,"width":1150,"height":65},"text":"Fused-Layer 任务分割与计算模型","style":{"fontSize":44,"typeface":"Noto Sans CJK SC","color":"#17364A","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/dgvy903u","kind":"shape","position":{"left":60,"top":112,"width":1160,"height":2},"geometry":"rect","fillColor":"#C9D7DF","lineWidth":0},
+{"id":"sh/cfmhgv29","kind":"textbox","position":{"left":60,"top":669,"width":1100,"height":25},"text":"依据：FedFlas；LeNet / AlexNet 模型验收与 profile","style":{"fontSize":16,"typeface":"Noto Sans CJK SC","color":"#607383","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/3qtg3qls","kind":"textbox","position":{"left":1178,"top":669,"width":40,"height":25},"text":"04","style":{"fontSize":16,"typeface":"Noto Sans CJK SC","color":"#607383","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"tb/n6dwj2xg","kind":"table","position":{"left":60,"top":153,"width":1160,"height":325},"text":"任务结构\tLeNet / MNIST\tAlexNet / CIFAR-10 变体\nCut 张量\tN × 6 × 14 × 14\tN × 192 × 13 × 13\n模型中段\tConv + Tanh + AvgPool\tconv3–conv5 + ReLU\nFusion 张量\tN × 16 × 5 × 5\tN × 256 × 13 × 13\n空间路径\t按5行输出分成1–5条\t最多5条；保留3行halo","rows":5,"cols":3},
+{"id":"sh/5svy503i","kind":"textbox","position":{"left":65,"top":520,"width":1140,"height":100},"text":"输出互不重叠；输入保留完整感受野\n前向拼接输出；路径参数梯度求和，Cut重叠区域梯度累加","style":{"fontSize":29,"typeface":"Noto Sans CJK SC","color":"#167D8D","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="500" viewBox="0 0 1240 500">
+<rect width="100%" height="100%" fill="#ffffff" />
+<text x="620.0" y="38.0" font-family="Times New Roman, Times, serif" font-size="24" text-anchor="middle" fill="#1f2937">GSM8K Ablation: Qwen2.5-0.5B + Qwen2.5-1.5B</text>
+<rect x="350.0" y="58.0" width="18.0" height="18.0" fill="#2563eb" rx="2" />
+<text x="378.0" y="73.0" font-family="Times New Roman, Times, serif" font-size="15" text-anchor="start" fill="#1f2937">Goodput (tok/s)</text>
+<rect x="530.0" y="58.0" width="18.0" height="18.0" fill="#16a34a" rx="2" />
+<text x="558.0" y="73.0" font-family="Times New Roman, Times, serif" font-size="15" text-anchor="start" fill="#1f2937">Round Latency (s)</text>
+<rect x="710.0" y="58.0" width="18.0" height="18.0" fill="#f59e0b" rx="2" />
+<text x="738.0" y="73.0" font-family="Times New Roman, Times, serif" font-size="15" text-anchor="start" fill="#1f2937">Acceptance Rate (%)</text>
+<line x1="70" y1="342" x2="1195" y2="342" stroke="#9ca3af" stroke-width="1" />
+<rect x="105.0" y="115.9" width="54.0" height="226.1" fill="#2563eb" rx="2" />
+<text x="132.0" y="107.9" font-family="Times New Roman, Times, serif" font-size="14" text-anchor="middle" fill="#1f2937">23.31</text>
+<rect x="177.0" y="297.1" width="54.0" height="44.9" fill="#16a34a" rx="2" />
+<text x="204.0" y="289.1" font-family="Times New Roman, Times, serif" font-size="14" text-anchor="middle" fill="#1f2937">0.33</text>
+<rect x="249.0" y="115.9" width="54.0" height="226.1" fill="#f59e0b" rx="2" />
+<text x="276.0" y="107.9" font-family="Times New Roman, Times, serif" font-size="14" text-anchor="middle" fill="#1f2937">80.81</text>
+<text x="197.0" y="374.0" font-family="Times New Roman, Times, serif" font-size="15" text-anchor="middle" fill="#1f2937">StateSpec</text>
+<rect x="375.0" y="254.3" width="54.0" height="87.7" fill="#2563eb" rx="2" />
+<text x="402.0" y="246.3" font-family="Times New Roman, Times, serif" font-size="14" text-anchor="middle" fill="#1f2937">9.04</text>
+<rect x="447.0" y="193.6" width="54.0" height="148.4" fill="#16a34a" rx="2" />
+<text x="474.0" y="185.6" font-family="Times New Roman, Times, serif" font-size="14" text-anchor="middle" fill="#1f2937">1.10</text>
+<rect x="519.0" y="264.5" width="54.0" height="77.5" fill="#f59e0b" rx="2" />
+<text x="546.0" y="256.5" font-family="Times New Roman, Times, serif" font-size="14" text-anchor="middle" fill="#1f2937">27.69</text>
+<text x="467.0" y="374.0" font-family="Times New Roman, Times, serif" font-size="15" text-anchor="middle" fill="#1f2937">w/o Budget</text>
+<text x="467.0" y="394.0" font-family="Times New Roman, Times, serif" font-size="15" text-anchor="middle" fill="#1f2937">Scheduler</text>
+<rect x="645.0" y="213.1" width="54.0" height="128.9" fill="#2563eb" rx="2" />
+<text x="672.0" y="205.1" font-family="Times New Roman, Times, serif" font-size="14" text-anchor="middle" fill="#1f2937">13.29</text>
+<rect x="717.0" y="128.5" width="54.0" height="213.5" fill="#16a34a" rx="2" />
+<text x="744.0" y="120.5" font-family="Times New Roman, Times, serif" font-size="14" text-anchor="middle" fill="#1f2937">1.59</text>
+<rect x="789.0" y="175.8" width="54.0" height="166.2" fill="#f59e0b" rx="2" />
+<text x="816.0" y="167.8" font-family="Times New Roman, Times, serif" font-size="14" text-anchor="middle" fill="#1f2937">59.39</text>
+<text x="737.0" y="374.0" font-family="Times New Roman, Times, serif" font-size="15" text-anchor="middle" fill="#1f2937">w/o Tree</text>
+<text x="737.0" y="394.0" font-family="Times New Roman, Times, serif" font-size="15" text-anchor="middle" fill="#1f2937">Constructor</text>
+<rect x="915.0" y="218.5" width="54.0" height="123.5" fill="#2563eb" rx="2" />
+<text x="942.0" y="210.5" font-family="Times New Roman, Times, serif" font-size="14" text-anchor="middle" fill="#1f2937">12.74</text>
+<rect x="987.0" y="115.9" width="54.0" height="226.1" fill="#16a34a" rx="2" />
+<text x="1014.0" y="107.9" font-family="Times New Roman, Times, serif" font-size="14" text-anchor="middle" fill="#1f2937">1.68</text>
+<rect x="1059.0" y="172.0" width="54.0" height="170.0" fill="#f59e0b" rx="2" />
+<text x="1086.0" y="164.0" font-family="Times New Roman, Times, serif" font-size="14" text-anchor="middle" fill="#1f2937">60.76</text>
+<text x="1007.0" y="374.0" font-family="Times New Roman, Times, serif" font-size="15" text-anchor="middle" fill="#1f2937">w/o both</text>
+<text x="34.0" y="202.0" font-family="Times New Roman, Times, serif" font-size="14" text-anchor="middle" fill="#1f2937">Normalized per metric</text>
+<text x="34" y="220" font-family="Times New Roman, Times, serif" font-size="14" text-anchor="middle" fill="#1f2937" transform="rotate(-90 34 210)">Bar height scaled within each metric</text>
+</svg>

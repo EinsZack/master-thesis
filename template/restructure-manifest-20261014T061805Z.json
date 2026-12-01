@@ -1,0 +1,189 @@
+{
+  "created_at_utc": "2026-10-14T06:18:05.465213+00:00",
+  "request": "Use upstream template organization and combine all six body chapters into one writing file; preserve Mac build/download command.",
+  "upstream_commit": "edb917ab21d11e63e50d055658a1473e4349a079",
+  "font_commit": "669b397d7e410871c88a4826df4598a749a5c1b9",
+  "backup_directory": "output/snapshots/20261014T061805Z-before-template-restructure",
+  "previous_source_sha256": {
+    ".latexmkrc": "3572aec9fad574f5c14cd7fae2edf27eba4ef59b8e611fa101392965bcccbc00",
+    "nwputhesis.cls": "6b466927a8b370bdd87d7d72e0e73057d404f81f0d554564a57a2b92b906c361",
+    "main.tex": "a7056518584c601176e928e66409b80b222460825ebf84a50170993018ed463e",
+    "appendices/appendix-a.tex": "8daeb7b3e51f593e8da4e544b5b41c40dd2a598e079254282ca3e5d27c393f14",
+    "bibliography/references.bib": "05c570b583bbaff3afc1876a15c91ebf04fa0f0e6aa7ddac2e4ae63ef2a1958e",
+    "fonts/times.ttf": "fbb57cdb0079137adc0e478913ca134dfee02aa2ef443738ec5e839bf97a1f7f",
+    "fonts/simsun.ttc": "1526ac24375f51f6eb73bc2d3f8072dbe4a80a3a65217677c9d9a84f67dab2ab",
+    "fonts/timesbd.ttf": "e94ff9111656f17bd81e9f822f1e234edcd370bcbacfdebf998b8938f525ac77",
+    "fonts/simhei.ttf": "9b1959db3b3abeb7efdaec26edf7dfe871a6039de8d614af7248575207be629e",
+    "fonts/README.md": "a586b33a1c175aaae38895d6cd36cd42332001d8a311ee0e8b67cf6335fe5333",
+    "fonts/Arial Bold.ttf": "d72db21f9242aedd6b917d8549ad5921766b24d5f8d0becfda2ff4c620b3c2e0",
+    "fonts/Arial.ttf": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9",
+    "assets/研究生学位论文使用授权声明.pdf": "87a54a0593dea46d66213366144b512488257568b43faca056e352d485a3b235",
+    "vendor/nwputhesis-LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "frontmatter/committee.tex": "4809d44065409c829c496b560357fd67a689453b0bb6707ef9bf2703c7b244b1",
+    "frontmatter/accomplishments.tex": "6324842d58392e1655efb58cc3de6e98e0bccf4b1070519e7bb0a466b303ce3e",
+    "frontmatter/abstract-zh.tex": "4ea2244f4f04efa1598957655b0c963eb70ed907933f8ed9059fdfab78b0b49c",
+    "frontmatter/abstract-en.tex": "ad9125ad45b7b8f17246204c3676d2390c4efc873d3de71beffb46889d36a581",
+    "frontmatter/acknowledgements.tex": "f712d1bf5f35ed67b83803150f1ec1dc893d8b91ebaae0e93087599ae9764969",
+    "chapters/05-statespec.tex": "64e7ca659a8abaebe2d49be768bc892ea3a0b4e718c76c1eab192842431722e0",
+    "chapters/04-mobile-training.tex": "263c6fd2281755d15d540846b9b6a5d21997ad94291d20728552476de8a1bc23",
+    "chapters/02-background.tex": "629bcac81b8baf5da6962e5650aefd34e77a85f04b9bb5440d07da625cecd57e",
+    "chapters/01-introduction.tex": "22a19613b60c90e8ffcbad34c566a8d3a80c48ded17a953b999e6789def11a5e",
+    "chapters/03-fedflas.tex": "ba04564eb8c1d08217f49712f8c71ff6cc210a8e1b3b3a1afb1fc5b65d99df2a",
+    "chapters/06-conclusion.tex": "db7f085aefd8a803843aa5eb15a78f3ad977f94c3aba483b5ded9fc4e2180da4",
+    "tables/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "infra/backmatter.def": "3920c5e16ecac97b626f3d6cf443377841340e943bba3410c56da310fb70770d",
+    "infra/layout.def": "e5d853b2571c448954990e4dc7f39c1e9a42a8dc3bdfeb8b7ad094ea3efd0d99",
+    "infra/appendix.def": "1a09371349fe4f27f292bf71b9a2f6229f28341c2507e665d56ed22d336454d8",
+    "infra/metadata.def": "f97910eba06a10472a80df06f020198c01c5ec7d0d5ca7bc5b1b7ff23e0e1de4",
+    "infra/core.def": "98b046d2725442d7c0e887683b82ffcd0eeae1b93b603b4a188f79807e26449f",
+    "infra/localization.def": "662856a81d25cf1b510ab456eaeb1d9bda89e341e2b1a3892a74cccd13161f55",
+    "infra/format-constants.def": "9be6b7b34b98957e528604c105fd7c248fbfb71f29938e89fe2a65a35ed386a6",
+    "infra/abstract.def": "bde8cdf3469e9fdca85e005d71eaf27cb36fae4746be4018db3f68cc9a0bd400",
+    "infra/bibliography.def": "62797bada3020224b0e8cfdf248762e2c68b8354d062e69da4593a0ae7f2b61d",
+    "infra/fonts.def": "c1db15c06f434f6df9605297b711542d0fedc91ad327abdf27e4e3d123c2543b",
+    "infra/title.def": "ae8119e723255fb92b7c76641184d7a9cf371379854c89c1e728ed6331e9efdb",
+    "infra/options.def": "8c9a8e40eac571644e7d2588182fe163977596552412b9a64fef35abd6a68c29",
+    "config/metadata.tex": "18ec598371543e6891d9c7ff8e91cad60b03a5e2779fd856d646093fd573fe76",
+    "config/preamble.tex": "26ad97ea8ed3f1488bb458e9950e9d302a6e20d46154227e5b218f4e9f038f74",
+    "infra/assets/nwpu-logo.png": "a61bbe762a0fa2b977aeda0a3bb008d2853bbb1e74f947e2f48223c1e984cd9a",
+    "infra/assets/backcover-master-professional.jpg": "769cb4362cbbfa55a409829f41b869dffaa8b623e01b0f1aa79aff2059bafde6",
+    "infra/assets/cover-master-academic.jpg": "a75f077150bbb1e7218d587373805c3075ace73b9237b2c9372a267369b3711a",
+    "infra/assets/cover-master-professional.jpg": "37b3fc82793c12d017d5c1d62319153afcbf435614f17cfd60e9ad3fed6a8693",
+    "infra/assets/backcover-master-academic.jpg": "7fb7d4d5118635ef9fa98a3c36f5f452d2acd9ea78831fc8994d2b0dff96b57f",
+    "infra/assets/nwpu-name.png": "9e39dd299c9a6e312e2a264ec0bd0b7301407cfc2205f62d54017eb371fabf95",
+    "infra/assets/cover-phd.jpg": "bb7ee28a684823dfaee5b6b04e5b5ddcf4e748508a2334d2a14dfc06d30e48a5",
+    "infra/assets/backcover-phd.jpg": "0a83f6ad615da7fe138ee6acd8cf8e97f7f6cd69c9cbe9212172daa1d3d9a9db",
+    "infra/assets/example.png": "0861726e3da8d3271334c0a68acfde070472339d16d937bb4833aff6efe174ac",
+    "figures/ch04/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "figures/ch03/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "figures/ch05/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "entry": "latex/graduate.tex",
+  "body": "latex/content/thesis/graduate/chapters.tex",
+  "runtime_files": [
+    {
+      "path": "latex/fonts/Arial Bold.ttf",
+      "sha256": "d72db21f9242aedd6b917d8549ad5921766b24d5f8d0becfda2ff4c620b3c2e0"
+    },
+    {
+      "path": "latex/fonts/Arial.ttf",
+      "sha256": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9"
+    },
+    {
+      "path": "latex/fonts/README.md",
+      "sha256": "a586b33a1c175aaae38895d6cd36cd42332001d8a311ee0e8b67cf6335fe5333"
+    },
+    {
+      "path": "latex/fonts/simhei.ttf",
+      "sha256": "9b1959db3b3abeb7efdaec26edf7dfe871a6039de8d614af7248575207be629e"
+    },
+    {
+      "path": "latex/fonts/simsun.ttc",
+      "sha256": "1526ac24375f51f6eb73bc2d3f8072dbe4a80a3a65217677c9d9a84f67dab2ab"
+    },
+    {
+      "path": "latex/fonts/times.ttf",
+      "sha256": "fbb57cdb0079137adc0e478913ca134dfee02aa2ef443738ec5e839bf97a1f7f"
+    },
+    {
+      "path": "latex/fonts/timesbd.ttf",
+      "sha256": "e94ff9111656f17bd81e9f822f1e234edcd370bcbacfdebf998b8938f525ac77"
+    },
+    {
+      "path": "latex/infra/abstract.def",
+      "sha256": "bde8cdf3469e9fdca85e005d71eaf27cb36fae4746be4018db3f68cc9a0bd400"
+    },
+    {
+      "path": "latex/infra/appendix.def",
+      "sha256": "1a09371349fe4f27f292bf71b9a2f6229f28341c2507e665d56ed22d336454d8"
+    },
+    {
+      "path": "latex/infra/assets/backcover-master-academic.jpg",
+      "sha256": "7fb7d4d5118635ef9fa98a3c36f5f452d2acd9ea78831fc8994d2b0dff96b57f"
+    },
+    {
+      "path": "latex/infra/assets/backcover-master-professional.jpg",
+      "sha256": "769cb4362cbbfa55a409829f41b869dffaa8b623e01b0f1aa79aff2059bafde6"
+    },
+    {
+      "path": "latex/infra/assets/backcover-phd.jpg",
+      "sha256": "0a83f6ad615da7fe138ee6acd8cf8e97f7f6cd69c9cbe9212172daa1d3d9a9db"
+    },
+    {
+      "path": "latex/infra/assets/cover-master-academic.jpg",
+      "sha256": "a75f077150bbb1e7218d587373805c3075ace73b9237b2c9372a267369b3711a"
+    },
+    {
+      "path": "latex/infra/assets/cover-master-professional.jpg",
+      "sha256": "37b3fc82793c12d017d5c1d62319153afcbf435614f17cfd60e9ad3fed6a8693"
+    },
+    {
+      "path": "latex/infra/assets/cover-phd.jpg",
+      "sha256": "bb7ee28a684823dfaee5b6b04e5b5ddcf4e748508a2334d2a14dfc06d30e48a5"
+    },
+    {
+      "path": "latex/infra/assets/example.png",
+      "sha256": "0861726e3da8d3271334c0a68acfde070472339d16d937bb4833aff6efe174ac"
+    },
+    {
+      "path": "latex/infra/assets/nwpu-logo.png",
+      "sha256": "a61bbe762a0fa2b977aeda0a3bb008d2853bbb1e74f947e2f48223c1e984cd9a"
+    },
+    {
+      "path": "latex/infra/assets/nwpu-name.png",
+      "sha256": "9e39dd299c9a6e312e2a264ec0bd0b7301407cfc2205f62d54017eb371fabf95"
+    },
+    {
+      "path": "latex/infra/backmatter.def",
+      "sha256": "3920c5e16ecac97b626f3d6cf443377841340e943bba3410c56da310fb70770d"
+    },
+    {
+      "path": "latex/infra/bibliography.def",
+      "sha256": "62797bada3020224b0e8cfdf248762e2c68b8354d062e69da4593a0ae7f2b61d"
+    },
+    {
+      "path": "latex/infra/core.def",
+      "sha256": "98b046d2725442d7c0e887683b82ffcd0eeae1b93b603b4a188f79807e26449f"
+    },
+    {
+      "path": "latex/infra/fonts.def",
+      "sha256": "c1db15c06f434f6df9605297b711542d0fedc91ad327abdf27e4e3d123c2543b"
+    },
+    {
+      "path": "latex/infra/format-constants.def",
+      "sha256": "9be6b7b34b98957e528604c105fd7c248fbfb71f29938e89fe2a65a35ed386a6"
+    },
+    {
+      "path": "latex/infra/layout.def",
+      "sha256": "e5d853b2571c448954990e4dc7f39c1e9a42a8dc3bdfeb8b7ad094ea3efd0d99"
+    },
+    {
+      "path": "latex/infra/localization.def",
+      "sha256": "662856a81d25cf1b510ab456eaeb1d9bda89e341e2b1a3892a74cccd13161f55"
+    },
+    {
+      "path": "latex/infra/metadata.def",
+      "sha256": "f97910eba06a10472a80df06f020198c01c5ec7d0d5ca7bc5b1b7ff23e0e1de4"
+    },
+    {
+      "path": "latex/infra/options.def",
+      "sha256": "8c9a8e40eac571644e7d2588182fe163977596552412b9a64fef35abd6a68c29"
+    },
+    {
+      "path": "latex/infra/title.def",
+      "sha256": "ae8119e723255fb92b7c76641184d7a9cf371379854c89c1e728ed6331e9efdb"
+    }
+  ],
+  "all_six_chapter_contents_preserved": true,
+  "removed_from_active_working_copy": [
+    "bachelor.tex",
+    "content/thesis/undergraduate/",
+    ".github/",
+    ".vscode/",
+    ".gitmodules",
+    "content/figures/QQ交流群.png",
+    "content/thesis/graduate/chapter1.tex through chapter6.tex"
+  ],
+  "chapter_policy": "Single chapters.tex; each chapter retains its chapter command, label and sections.",
+  "metadata_source": "materials/historical/proposal.pdf, cover page"
+}

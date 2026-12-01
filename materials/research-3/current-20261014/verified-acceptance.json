@@ -1,0 +1,104 @@
+{
+  "passed": true,
+  "base_checks": {
+    "tests": 86,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "base": {
+    "status": "passed",
+    "training": "runs/training/20261013T084352-317017e6",
+    "checks": "runs/analysis/20261013T084352-539b593c",
+    "simulation": "runs/simulation/20261013T084400-041832f4",
+    "scope": "tiny-model and synthetic single-step engineering validation only",
+    "pipeline": "runs/analysis/20261013T084352-16ec657d"
+  },
+  "lenet": {
+    "status": "passed",
+    "scope": "LeNet variant/MNIST one-two-step equivalence and synthetic mobility only",
+    "validations": [
+      "runs/training/20261013T080225-7cfe3f04",
+      "runs/training/20261013T080227-30fd620c",
+      "runs/training/20261013T080231-e50af707"
+    ],
+    "base_pipeline": {
+      "status": "passed",
+      "training": "runs/training/20261013T080234-44b9e32e",
+      "checks": "runs/analysis/20261013T080234-21650ece",
+      "simulation": "runs/simulation/20261013T080237-b9f36ac9",
+      "scope": "tiny-model and synthetic single-step engineering validation only",
+      "pipeline": "runs/analysis/20261013T080234-3e695c3d"
+    },
+    "simulation": "runs/simulation/20261013T080239-34823f82",
+    "window_scan": "runs/analysis/20261013T080300-76020c3e",
+    "pipeline": "runs/analysis/20261013T080225-fb10dffb"
+  },
+  "alexnet": "runs/training/20261013T081001-9b1ec620",
+  "lineage": "runs/analysis/20261013T075816-5d3ee415",
+  "panels": {
+    "core": "runs/analysis/20261013T075553-691a5f60",
+    "sensitivity": "runs/analysis/20261013T080222-8660a248",
+    "proxy": "runs/analysis/20261013T081228-dd0f15a6",
+    "cv": "runs/analysis/20261013T075817-9ba8177f",
+    "scale": "runs/analysis/20261013T082223-b1bd55f5"
+  },
+  "counts": {
+    "core": {
+      "window_conditions": 1584,
+      "unique_event_logs": 1584,
+      "conditions": 8
+    },
+    "sensitivity": {
+      "window_conditions": 1216,
+      "unique_event_logs": 1216,
+      "conditions": 19
+    },
+    "proxy": {
+      "window_conditions": 1980,
+      "unique_event_logs": 1980,
+      "conditions": 10
+    },
+    "cv": {
+      "window_conditions": 1180,
+      "unique_event_logs": 1180,
+      "conditions": 2
+    },
+    "scale": {
+      "window_conditions": 108,
+      "unique_event_logs": 108,
+      "conditions": 9
+    }
+  },
+  "audits": [
+    {
+      "panel": "core",
+      "checks": "common pool, candidate/result association, capped loss, reference optimum, event files, test user membership"
+    },
+    {
+      "panel": "sensitivity",
+      "checks": "common pool, candidate/result association, capped loss, reference optimum, event files, test user membership"
+    },
+    {
+      "panel": "proxy",
+      "checks": "common pool, candidate/result association, capped loss, reference optimum, event files, test user membership"
+    },
+    {
+      "check": "nested user-fold separation",
+      "users": 113
+    },
+    {
+      "panel": "cv",
+      "checks": "common pool, candidate/result association, capped loss, reference optimum, event files, test user membership"
+    },
+    {
+      "panel": "scale",
+      "checks": "common pool, candidate/result association, capped loss, reference optimum, event files, test user membership"
+    }
+  ],
+  "determinism_passed": true,
+  "tick_max_difference_s": 9.460502499858414e-05,
+  "native": "runs/analysis/20261013T083449-938035b7",
+  "scope": "engineering/data/evidence integrity, NOT proof of empirical novelty or real-device deployment"
+}

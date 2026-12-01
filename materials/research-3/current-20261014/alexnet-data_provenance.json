@@ -1,0 +1,16 @@
+{
+  "dataset": "CIFAR-10",
+  "url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+  "publisher_md5": "c58f30108f718f92721af3b95e74349a",
+  "md5": "c58f30108f718f92721af3b95e74349a",
+  "sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+  "examples": 50000,
+  "download": "HTTP range chunks, exact original concatenation verified by publisher MD5",
+  "indices": [
+    0,
+    1
+  ],
+  "transform": "RGB/255; bilinear 32->224 align_corners=False; normalize (x-.5)/.5",
+  "sample_sha256": "83e2d14616f10da043458a933eda2825ed56e0e57a3294dc752c4cb76ac3a9a3",
+  "scope": "derivative/update correctness, not convergence or accuracy"
+}

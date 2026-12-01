@@ -1,0 +1,13 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/l85hlb","index":7,"layout":{"id":"ly/50nqdo7a","name":"Blank"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/7ax0b2ps","kind":"textbox","position":{"left":55,"top":32,"width":1170,"height":62},"text":"移动接入模型：位置决定速率，切换只暂停无线","style":{"fontSize":40,"typeface":"Noto Sans CJK SC","color":"#17364A","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/sb61k76d","kind":"shape","position":{"left":55,"top":110,"width":1170,"height":1.5},"geometry":"rect","fillColor":"#C9D7DF","lineWidth":0},
+{"id":"sh/tcfidc7i","kind":"textbox","position":{"left":55,"top":673,"width":1110,"height":24},"text":"mobility/access.py::wireless_rate / World；thesis_setup.py","style":{"fontSize":15,"typeface":"Noto Sans CJK SC","color":"#657784","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/uxojmxo3","kind":"textbox","position":{"left":1180,"top":673,"width":50,"height":24},"text":"08","style":{"fontSize":16,"typeface":"Noto Sans CJK SC","color":"#657784","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"im/q907mtwj","kind":"image","position":{"left":60,"top":138,"width":575.27,"height":85},"fit":"contain","alt":"\\delta_a(\\boldsymbol z)=\\min\\!\\left(1,\\max\\!\\left\\{\\frac{|x-m_x|}{h_x},\\frac{|y-m_y|}{h_y}\\right\\}\\right)"},
+{"id":"im/dcr6hova","kind":"image","position":{"left":60,"top":239,"width":630.74,"height":65},"fit":"contain","alt":"R_c(t)=R^{\\rm peak}_{a_c(t)}\\big[1-(1-\\eta_{a_c(t)})\\delta_{a_c(t)}(\\boldsymbol z_c(t))\\big]"},
+{"id":"im/cbipojup","kind":"image","position":{"left":60,"top":333.75,"width":760,"height":119.5},"fit":"contain","alt":"\\mu_c^{\\rm radio}(t)=\\begin{cases}0,&t\\in[t_h,t_h+0.3)\\ \\text{or outside},\\\\R_c(t)/8,&\\text{otherwise}.\\end{cases}"},
+{"id":"sh/ah4zadoz","kind":"textbox","position":{"left":850,"top":333,"width":365,"height":135},"text":"a_c(t)：当前 AP\n(m_x,m_y)：AP中心\n(h_x,h_y)：覆盖半宽","style":{"fontSize":25,"typeface":"Noto Sans CJK SC","color":"#25394A","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/b2d03ipk","kind":"shape","position":{"left":60,"top":491,"width":1160,"height":1.5},"geometry":"rect","fillColor":"#C9D7DF","lineWidth":0},
+{"id":"sh/3ato7mh4","kind":"textbox","position":{"left":60,"top":516,"width":1160,"height":100},"text":"服务域1000×1000 m，AP边长250 m；峰值10/7 Mbps，边缘比例0.5/0.4。\n每次切换暂停0.3 s；剩余字节续传，ES计算与已有状态保留。","style":{"fontSize":26,"typeface":"Noto Sans CJK SC","color":"#25394A","alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

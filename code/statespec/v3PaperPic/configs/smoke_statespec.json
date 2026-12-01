@@ -1,0 +1,28 @@
+{
+  "description": "Short GPU/model-in-loop validation for the shared runner.",
+  "runs": [
+    {
+      "run_id": "smoke_statespec_v3_seed42",
+      "method": "statespec",
+      "paper_method": "StateSpec v3",
+      "method_id": "statespec_v3_smoke",
+      "dataset": "gsm8k",
+      "sample_json": "v3PaperPic/configs/samples/smoke_4_4d.json",
+      "num_devices": 4,
+      "budget": 16,
+      "max_new_tokens": 8,
+      "seed": 42,
+      "allocate_mode": "reward",
+      "threshold": 0.3,
+      "d_min": 1,
+      "d_max": 8,
+      "latency_count_mode": "actual",
+      "tree_width_mode": "fitted",
+      "v3_online_update": true,
+      "v3_online_lr": 0.001,
+      "v3_online_steps": 1,
+      "v3_online_max_examples": 256,
+      "v3_online_positive_weight": 2.0
+    }
+  ]
+}

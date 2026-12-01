@@ -1,0 +1,40 @@
+{
+  "verified_at_utc": "2026-10-13T11:18:54.411889+00:00",
+  "project": "/root/projects/master-thesis",
+  "tex_distribution": "TeX Live 2026",
+  "install_scope": "project only",
+  "repository": "https://mirrors.tuna.tsinghua.edu.cn/CTAN/systems/texlive/tlnet",
+  "versions": {
+    "xelatex": "XeTeX 3.141592653-2.6-0.999998 (TeX Live 2026)\nkpathsea version 6.4.2\nCopyright 2026 SIL International, Jonathan Kew and Khaled Hosny.\nThere is NO warranty.  Redistribution of this software is\ncovered by the terms of both the XeTeX copyright and\nthe Lesser GNU General Public License.\nFor more information about these matters, see the file\nnamed COPYING and the XeTeX source.\nPrimary author of XeTeX: Jonathan Kew.\nCompiled with ICU version 78.2; using 78.2\nCompiled with zlib version 1.3.2; using 1.3.2\nCompiled with FreeType2 version 2.14.1; using 2.14.1\nCompiled with Graphite2 version 1.3.14; using 1.3.14\nCompiled with HarfBuzz version 12.3.2; using 12.3.2\nCompiled with libpng version 1.6.55; using 1.6.55\nCompiled with pplib version v2.2\nCompiled with fontconfig version 2.13.1; using 2.15.0",
+    "latexmk": "Latexmk, John Collins, 9 March 2026. Version 4.88",
+    "biber": "biber version: 2.22",
+    "bibtex": "BibTeX 0.99e (TeX Live 2026)\nkpathsea version 6.4.2\nCopyright 2026 Oren Patashnik.\nThere is NO warranty.  Redistribution of this software is\ncovered by the terms of both the BibTeX copyright and\nthe Lesser GNU General Public License.\nFor more information about these matters, see the file\nnamed COPYING and the BibTeX source.\nPrimary author of BibTeX: Oren Patashnik."
+  },
+  "installed_package_count": 436,
+  "checks": {
+    "main": {
+      "passed": true,
+      "build_run": "/root/projects/master-thesis/build/runs/20261013T111323Z-2572843-main",
+      "pdf": "/root/projects/master-thesis/output/current/thesis.pdf",
+      "pdf_sha256": "8b4f6dcb8eaf76392732b6cd8fe6a786ae363cf8e4d03b3972ef4fa95af93d39",
+      "warnings": [
+        "LaTeX Warning: Empty bibliography on input line 33."
+      ]
+    },
+    "smoke": {
+      "passed": true,
+      "build_run": "/root/projects/master-thesis/build/runs/20261013T111718Z-2573366-smoke",
+      "pdf": "/root/projects/master-thesis/output/current/environment-smoke.pdf",
+      "pdf_sha256": "e9114a11bf396d785bd1f86d5f35cfe5f90d384cee9036a03803a787c5adf199",
+      "warnings": []
+    }
+  },
+  "visual_review": {
+    "renderer": "PDFium",
+    "main_pages": 13,
+    "reviewed": "all pages in contact sheet; six chapter names checked in extracted text",
+    "smoke": "one page; Chinese, equation and numbered bibliography checked"
+  },
+  "expected_warning": "main bibliography intentionally empty",
+  "source_manifest": "materials/source-manifest.json"
+}

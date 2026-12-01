@@ -1,0 +1,830 @@
+[
+  {
+    "candidate_index": 1,
+    "result": {
+      "trial_id": "Geolife Trajectories 1.3/Data/007/Trajectory/20081207031035.plt:78",
+      "policy": "fixed",
+      "release_s": 0.0,
+      "deadline_s": 8.0,
+      "stop_s": 8.0,
+      "complete_s": null,
+      "status": "deadline_missed",
+      "effective_updates": 0,
+      "executed_flops": 39956699.77569143,
+      "transmitted_bytes": 403456.0,
+      "remaining_tasks": [
+        "0013:client:0/prefix_bp",
+        "0018:client:0/local_update",
+        "0019:step_complete"
+      ]
+    },
+    "events": [
+      {
+        "time_s": 0.01,
+        "task": "0000:prepared",
+        "event": "completed",
+        "stage": "prepared"
+      },
+      {
+        "time_s": 1.5780000000000005,
+        "task": "0001:client:0/prefix_fp",
+        "event": "completed",
+        "stage": "client:0/prefix_fp"
+      },
+      {
+        "time_s": 1.7769134260650987,
+        "task": "0002:client:0/p0/cut_upload/uplink",
+        "event": "completed",
+        "stage": "client:0/p0/cut_upload"
+      },
+      {
+        "time_s": 1.7829345460650987,
+        "task": "0003:client:0/p0/cut_upload/backbone",
+        "event": "completed",
+        "stage": "client:0/p0/cut_upload"
+      },
+      {
+        "time_s": 1.9109345460650986,
+        "task": "0004:client:0/p0/middle_fp",
+        "event": "completed",
+        "stage": "client:0/p0/middle_fp"
+      },
+      {
+        "time_s": 1.9129825460650987,
+        "task": "0005:client:0/p0/fusion_return/backbone",
+        "event": "completed",
+        "stage": "client:0/p0/fusion_return"
+      },
+      {
+        "time_s": 1.9808790284275966,
+        "task": "0006:client:0/p0/fusion_return/downlink",
+        "event": "completed",
+        "stage": "client:0/p0/fusion_return"
+      },
+      {
+        "time_s": 4.337679028427599,
+        "task": "0007:client:0/suffix_fp_bp",
+        "event": "completed",
+        "stage": "client:0/suffix_fp_bp"
+      },
+      {
+        "time_s": 4.407810022043528,
+        "task": "0008:client:0/p0/fusion_gradient/uplink",
+        "event": "completed",
+        "stage": "client:0/p0/fusion_gradient"
+      },
+      {
+        "time_s": 4.409858022043529,
+        "task": "0009:client:0/p0/fusion_gradient/backbone",
+        "event": "completed",
+        "stage": "client:0/p0/fusion_gradient"
+      },
+      {
+        "time_s": 4.665858022043529,
+        "task": "0010:client:0/p0/middle_bp",
+        "event": "completed",
+        "stage": "client:0/p0/middle_bp"
+      },
+      {
+        "time_s": 4.665858022043529,
+        "task": "0014:client:0/parameter_sum/es:0",
+        "event": "completed",
+        "stage": "client:0/parameter_sum/es:0"
+      },
+      {
+        "time_s": 4.665898288710196,
+        "task": "0015:shared_gradient_reduce",
+        "event": "completed",
+        "stage": "shared_gradient_reduce"
+      },
+      {
+        "time_s": 4.665898288710196,
+        "task": "0016:shared_gradient_broadcast/es:0",
+        "event": "completed",
+        "stage": "shared_gradient_broadcast/es:0"
+      },
+      {
+        "time_s": 4.665978822043529,
+        "task": "0017:middle_update/es:0",
+        "event": "completed",
+        "stage": "middle_update/es:0"
+      },
+      {
+        "time_s": 4.671879142043529,
+        "task": "0011:client:0/p0/cut_gradient/backbone",
+        "event": "completed",
+        "stage": "client:0/p0/cut_gradient"
+      },
+      {
+        "time_s": 4.879195093461909,
+        "task": "0012:client:0/p0/cut_gradient/downlink",
+        "event": "completed",
+        "stage": "client:0/p0/cut_gradient"
+      },
+      {
+        "time_s": 6.513961537362296,
+        "event": "handover_start",
+        "client": "client:0"
+      },
+      {
+        "time_s": 6.813961537362296,
+        "event": "handover_end",
+        "client": "client:0"
+      },
+      {
+        "time_s": 8.0,
+        "event": "deadline_missed",
+        "remaining_work": {
+          "0013:client:0/prefix_bp": 36468.224308583165,
+          "0018:client:0/local_update": 118580.0,
+          "0019:step_complete": 0.0
+        }
+      }
+    ],
+    "segments": [
+      {
+        "start_s": 0.01,
+        "end_s": 1.5780000000000005,
+        "task": "0001:client:0/prefix_fp",
+        "stage": "client:0/prefix_fp",
+        "resource": "client:0",
+        "owner": "client:0",
+        "kind": "compute",
+        "work": 3763199.999999999,
+        "rate": 2400000.0
+      },
+      {
+        "start_s": 1.5780000000000005,
+        "end_s": 1.7769134260650987,
+        "task": "0002:client:0/p0/cut_upload/uplink",
+        "stage": "client:0/p0/cut_upload",
+        "resource": "radio:ap:2:1",
+        "owner": "client:0",
+        "kind": "radio",
+        "work": 75263.99999999999,
+        "rate": 378907.8215692149
+      },
+      {
+        "start_s": 1.7769134260650987,
+        "end_s": 1.7829345460650987,
+        "task": "0003:client:0/p0/cut_upload/backbone",
+        "stage": "client:0/p0/cut_upload",
+        "resource": "backbone",
+        "owner": "backbone",
+        "kind": "backbone",
+        "work": 75264.0,
+        "rate": 12500000.0
+      },
+      {
+        "start_s": 1.7829345460650987,
+        "end_s": 1.9109345460650986,
+        "task": "0004:client:0/p0/middle_fp",
+        "stage": "client:0/p0/middle_fp",
+        "resource": "es:0",
+        "owner": "es:0",
+        "kind": "compute",
+        "work": 7680000.0,
+        "rate": 60000000.0
+      },
+      {
+        "start_s": 1.9109345460650986,
+        "end_s": 1.9129825460650987,
+        "task": "0005:client:0/p0/fusion_return/backbone",
+        "stage": "client:0/p0/fusion_return",
+        "resource": "backbone",
+        "owner": "backbone",
+        "kind": "backbone",
+        "work": 25600.0,
+        "rate": 12500000.0
+      },
+      {
+        "start_s": 1.9129825460650987,
+        "end_s": 1.9808790284275966,
+        "task": "0006:client:0/p0/fusion_return/downlink",
+        "stage": "client:0/p0/fusion_return",
+        "resource": "radio:ap:2:1",
+        "owner": "client:0",
+        "kind": "radio",
+        "work": 25600.0,
+        "rate": 377224.68387869926
+      },
+      {
+        "start_s": 1.9808790284275966,
+        "end_s": 4.337679028427599,
+        "task": "0007:client:0/suffix_fp_bp",
+        "stage": "client:0/suffix_fp_bp",
+        "resource": "client:0",
+        "owner": "client:0",
+        "kind": "compute",
+        "work": 5656320.0,
+        "rate": 2400000.0
+      },
+      {
+        "start_s": 4.337679028427599,
+        "end_s": 4.407810022043528,
+        "task": "0008:client:0/p0/fusion_gradient/uplink",
+        "stage": "client:0/p0/fusion_gradient",
+        "resource": "radio:ap:2:1",
+        "owner": "client:0",
+        "kind": "radio",
+        "work": 25600.0,
+        "rate": 365244.703846192
+      },
+      {
+        "start_s": 4.407810022043528,
+        "end_s": 4.409858022043529,
+        "task": "0009:client:0/p0/fusion_gradient/backbone",
+        "stage": "client:0/p0/fusion_gradient",
+        "resource": "backbone",
+        "owner": "backbone",
+        "kind": "backbone",
+        "work": 25600.0,
+        "rate": 12500000.0
+      },
+      {
+        "start_s": 4.409858022043529,
+        "end_s": 4.665858022043529,
+        "task": "0010:client:0/p0/middle_bp",
+        "stage": "client:0/p0/middle_bp",
+        "resource": "es:0",
+        "owner": "es:0",
+        "kind": "compute",
+        "work": 15360000.0,
+        "rate": 60000000.0
+      },
+      {
+        "start_s": 4.665858022043529,
+        "end_s": 4.671879142043529,
+        "task": "0011:client:0/p0/cut_gradient/backbone",
+        "stage": "client:0/p0/cut_gradient",
+        "resource": "backbone",
+        "owner": "backbone",
+        "kind": "backbone",
+        "work": 75264.0,
+        "rate": 12500000.0
+      },
+      {
+        "start_s": 4.665858022043529,
+        "end_s": 4.665898288710196,
+        "task": "0015:shared_gradient_reduce",
+        "stage": "shared_gradient_reduce",
+        "resource": "es:0",
+        "owner": "es:0",
+        "kind": "compute",
+        "work": 2416.0,
+        "rate": 60000000.0
+      },
+      {
+        "start_s": 4.665898288710196,
+        "end_s": 4.665978822043529,
+        "task": "0017:middle_update/es:0",
+        "stage": "middle_update/es:0",
+        "resource": "es:0",
+        "owner": "es:0",
+        "kind": "compute",
+        "work": 4832.0,
+        "rate": 60000000.0
+      },
+      {
+        "start_s": 4.671879142043529,
+        "end_s": 4.879195093461909,
+        "task": "0012:client:0/p0/cut_gradient/downlink",
+        "stage": "client:0/p0/cut_gradient",
+        "resource": "radio:ap:2:1",
+        "owner": "client:0",
+        "kind": "radio",
+        "work": 75264.0,
+        "rate": 363561.5661556763
+      },
+      {
+        "start_s": 4.879195093461909,
+        "end_s": 8.0,
+        "task": "0013:client:0/prefix_bp",
+        "stage": "client:0/prefix_bp",
+        "resource": "client:0",
+        "owner": "client:0",
+        "kind": "compute",
+        "work": 7489931.775691417,
+        "rate": 2400000.0
+      }
+    ]
+  },
+  {
+    "candidate_index": 3,
+    "result": {
+      "trial_id": "Geolife Trajectories 1.3/Data/007/Trajectory/20081207031035.plt:78",
+      "policy": "fixed",
+      "release_s": 0.0,
+      "deadline_s": 8.0,
+      "stop_s": 7.839679201034889,
+      "complete_s": 7.839679201034889,
+      "status": "completed",
+      "effective_updates": 1,
+      "executed_flops": 40111748.00000001,
+      "transmitted_bytes": 508800.0,
+      "remaining_tasks": []
+    },
+    "events": [
+      {
+        "time_s": 0.01,
+        "task": "0000:prepared",
+        "event": "completed",
+        "stage": "prepared"
+      },
+      {
+        "time_s": 1.5780000000000005,
+        "task": "0001:client:0/prefix_fp",
+        "event": "completed",
+        "stage": "client:0/prefix_fp"
+      },
+      {
+        "time_s": 1.691601757438768,
+        "task": "0002:client:0/p0/cut_upload/uplink",
+        "event": "completed",
+        "stage": "client:0/p0/cut_upload"
+      },
+      {
+        "time_s": 1.695042397438768,
+        "task": "0003:client:0/p0/cut_upload/backbone",
+        "event": "completed",
+        "stage": "client:0/p0/cut_upload"
+      },
+      {
+        "time_s": 1.7291757307721014,
+        "task": "0004:client:0/p0/middle_fp",
+        "event": "completed",
+        "stage": "client:0/p0/middle_fp"
+      },
+      {
+        "time_s": 1.7299949307721014,
+        "task": "0005:client:0/p0/fusion_return/backbone",
+        "event": "completed",
+        "stage": "client:0/p0/fusion_return"
+      },
+      {
+        "time_s": 1.8338412952205547,
+        "task": "0007:client:0/p1/cut_upload/uplink",
+        "event": "completed",
+        "stage": "client:0/p1/cut_upload"
+      },
+      {
+        "time_s": 1.8381420952205547,
+        "task": "0008:client:0/p1/cut_upload/backbone",
+        "event": "completed",
+        "stage": "client:0/p1/cut_upload"
+      },
+      {
+        "time_s": 1.8609642009509109,
+        "task": "0006:client:0/p0/fusion_return/downlink",
+        "event": "completed",
+        "stage": "client:0/p0/fusion_return"
+      },
+      {
+        "time_s": 1.8893420952205546,
+        "task": "0009:client:0/p1/middle_fp",
+        "event": "completed",
+        "stage": "client:0/p1/middle_fp"
+      },
+      {
+        "time_s": 1.8905708952205547,
+        "task": "0010:client:0/p1/fusion_return/backbone",
+        "event": "completed",
+        "stage": "client:0/p1/fusion_return"
+      },
+      {
+        "time_s": 1.9312898218510295,
+        "task": "0011:client:0/p1/fusion_return/downlink",
+        "event": "completed",
+        "stage": "client:0/p1/fusion_return"
+      },
+      {
+        "time_s": 4.288089821851031,
+        "task": "0012:client:0/suffix_fp_bp",
+        "event": "completed",
+        "stage": "client:0/suffix_fp_bp"
+      },
+      {
+        "time_s": 4.316114995026643,
+        "task": "0013:client:0/p0/fusion_gradient/uplink",
+        "event": "completed",
+        "stage": "client:0/p0/fusion_gradient"
+      },
+      {
+        "time_s": 4.316934195026643,
+        "task": "0014:client:0/p0/fusion_gradient/backbone",
+        "event": "completed",
+        "stage": "client:0/p0/fusion_gradient"
+      },
+      {
+        "time_s": 4.358172865961386,
+        "task": "0018:client:0/p1/fusion_gradient/uplink",
+        "event": "completed",
+        "stage": "client:0/p1/fusion_gradient"
+      },
+      {
+        "time_s": 4.359401665961386,
+        "task": "0019:client:0/p1/fusion_gradient/backbone",
+        "event": "completed",
+        "stage": "client:0/p1/fusion_gradient"
+      },
+      {
+        "time_s": 4.385200861693309,
+        "task": "0015:client:0/p0/middle_bp",
+        "event": "completed",
+        "stage": "client:0/p0/middle_bp"
+      },
+      {
+        "time_s": 4.388641501693309,
+        "task": "0016:client:0/p0/cut_gradient/backbone",
+        "event": "completed",
+        "stage": "client:0/p0/cut_gradient"
+      },
+      {
+        "time_s": 4.487600861693309,
+        "task": "0020:client:0/p1/middle_bp",
+        "event": "completed",
+        "stage": "client:0/p1/middle_bp"
+      },
+      {
+        "time_s": 4.491901661693309,
+        "task": "0021:client:0/p1/cut_gradient/backbone",
+        "event": "completed",
+        "stage": "client:0/p1/cut_gradient"
+      },
+      {
+        "time_s": 4.492674781693309,
+        "task": "0024:client:0/parameter_sum/es:1/backbone",
+        "event": "completed",
+        "stage": "client:0/parameter_sum/es:1"
+      },
+      {
+        "time_s": 4.492715048359976,
+        "task": "0025:shared_gradient_reduce",
+        "event": "completed",
+        "stage": "shared_gradient_reduce"
+      },
+      {
+        "time_s": 4.493488168359976,
+        "task": "0026:shared_gradient_broadcast/es:1/backbone",
+        "event": "completed",
+        "stage": "shared_gradient_broadcast/es:1"
+      },
+      {
+        "time_s": 4.493541857248864,
+        "task": "0027:middle_update/es:1",
+        "event": "completed",
+        "stage": "middle_update/es:1"
+      },
+      {
+        "time_s": 4.506580631208782,
+        "task": "0017:client:0/p0/cut_gradient/downlink",
+        "event": "completed",
+        "stage": "client:0/p0/cut_gradient"
+      },
+      {
+        "time_s": 4.6542708677015545,
+        "task": "0022:client:0/p1/cut_gradient/downlink",
+        "event": "completed",
+        "stage": "client:0/p1/cut_gradient"
+      },
+      {
+        "time_s": 6.513961537362296,
+        "event": "handover_start",
+        "client": "client:0"
+      },
+      {
+        "time_s": 6.813961537362296,
+        "event": "handover_end",
+        "client": "client:0"
+      },
+      {
+        "time_s": 7.7902708677015555,
+        "task": "0023:client:0/prefix_bp",
+        "event": "completed",
+        "stage": "client:0/prefix_bp"
+      },
+      {
+        "time_s": 7.839679201034889,
+        "task": "0028:client:0/local_update",
+        "event": "completed",
+        "stage": "client:0/local_update"
+      },
+      {
+        "time_s": 7.839679201034889,
+        "task": "0029:step_complete",
+        "event": "completed",
+        "stage": "step_complete"
+      }
+    ],
+    "segments": [
+      {
+        "start_s": 0.01,
+        "end_s": 1.5780000000000005,
+        "task": "0001:client:0/prefix_fp",
+        "stage": "client:0/prefix_fp",
+        "resource": "client:0",
+        "owner": "client:0",
+        "kind": "compute",
+        "work": 3763199.999999999,
+        "rate": 2400000.0
+      },
+      {
+        "start_s": 1.5780000000000005,
+        "end_s": 1.691601757438768,
+        "task": "0002:client:0/p0/cut_upload/uplink",
+        "stage": "client:0/p0/cut_upload",
+        "resource": "radio:ap:2:1",
+        "owner": "client:0",
+        "kind": "radio",
+        "work": 43008.0,
+        "rate": 378907.8215692149
+      },
+      {
+        "start_s": 1.691601757438768,
+        "end_s": 1.8338412952205547,
+        "task": "0007:client:0/p1/cut_upload/uplink",
+        "stage": "client:0/p1/cut_upload",
+        "resource": "radio:ap:2:1",
+        "owner": "client:0",
+        "kind": "radio",
+        "work": 53760.00000000001,
+        "rate": 378313.7729725601
+      },
+      {
+        "start_s": 1.691601757438768,
+        "end_s": 1.695042397438768,
+        "task": "0003:client:0/p0/cut_upload/backbone",
+        "stage": "client:0/p0/cut_upload",
+        "resource": "backbone",
+        "owner": "backbone",
+        "kind": "backbone",
+        "work": 43008.0,
+        "rate": 12500000.0
+      },
+      {
+        "start_s": 1.695042397438768,
+        "end_s": 1.7291757307721014,
+        "task": "0004:client:0/p0/middle_fp",
+        "stage": "client:0/p0/middle_fp",
+        "resource": "es:1",
+        "owner": "es:1",
+        "kind": "compute",
+        "work": 3072000.0,
+        "rate": 90000000.0
+      },
+      {
+        "start_s": 1.7291757307721014,
+        "end_s": 1.7299949307721014,
+        "task": "0005:client:0/p0/fusion_return/backbone",
+        "stage": "client:0/p0/fusion_return",
+        "resource": "backbone",
+        "owner": "backbone",
+        "kind": "backbone",
+        "work": 10240.0,
+        "rate": 12500000.0
+      },
+      {
+        "start_s": 1.8338412952205547,
+        "end_s": 1.8609642009509109,
+        "task": "0006:client:0/p0/fusion_return/downlink",
+        "stage": "client:0/p0/fusion_return",
+        "resource": "radio:ap:2:1",
+        "owner": "client:0",
+        "kind": "radio",
+        "work": 10239.999999999998,
+        "rate": 377620.716276464
+      },
+      {
+        "start_s": 1.8338412952205547,
+        "end_s": 1.8381420952205547,
+        "task": "0008:client:0/p1/cut_upload/backbone",
+        "stage": "client:0/p1/cut_upload",
+        "resource": "backbone",
+        "owner": "backbone",
+        "kind": "backbone",
+        "work": 53760.0,
+        "rate": 12500000.0
+      },
+      {
+        "start_s": 1.8381420952205547,
+        "end_s": 1.8893420952205546,
+        "task": "0009:client:0/p1/middle_fp",
+        "stage": "client:0/p1/middle_fp",
+        "resource": "es:1",
+        "owner": "es:1",
+        "kind": "compute",
+        "work": 4608000.0,
+        "rate": 90000000.0
+      },
+      {
+        "start_s": 1.8893420952205546,
+        "end_s": 1.8905708952205547,
+        "task": "0010:client:0/p1/fusion_return/backbone",
+        "stage": "client:0/p1/fusion_return",
+        "resource": "backbone",
+        "owner": "backbone",
+        "kind": "backbone",
+        "work": 15360.0,
+        "rate": 12500000.0
+      },
+      {
+        "start_s": 1.8905708952205547,
+        "end_s": 1.9312898218510295,
+        "task": "0011:client:0/p1/fusion_return/downlink",
+        "stage": "client:0/p1/fusion_return",
+        "resource": "radio:ap:2:1",
+        "owner": "client:0",
+        "kind": "radio",
+        "work": 15360.0,
+        "rate": 377323.69197814044
+      },
+      {
+        "start_s": 1.9312898218510295,
+        "end_s": 4.288089821851031,
+        "task": "0012:client:0/suffix_fp_bp",
+        "stage": "client:0/suffix_fp_bp",
+        "resource": "client:0",
+        "owner": "client:0",
+        "kind": "compute",
+        "work": 5656320.0,
+        "rate": 2400000.0
+      },
+      {
+        "start_s": 4.288089821851031,
+        "end_s": 4.316114995026643,
+        "task": "0013:client:0/p0/fusion_gradient/uplink",
+        "stage": "client:0/p0/fusion_gradient",
+        "resource": "radio:ap:2:1",
+        "owner": "client:0",
+        "kind": "radio",
+        "work": 10240.0,
+        "rate": 365442.7200450821
+      },
+      {
+        "start_s": 4.316114995026643,
+        "end_s": 4.358172865961386,
+        "task": "0018:client:0/p1/fusion_gradient/uplink",
+        "stage": "client:0/p1/fusion_gradient",
+        "resource": "radio:ap:2:1",
+        "owner": "client:0",
+        "kind": "radio",
+        "work": 15360.0,
+        "rate": 365343.71194563323
+      },
+      {
+        "start_s": 4.316114995026643,
+        "end_s": 4.316934195026643,
+        "task": "0014:client:0/p0/fusion_gradient/backbone",
+        "stage": "client:0/p0/fusion_gradient",
+        "resource": "backbone",
+        "owner": "backbone",
+        "kind": "backbone",
+        "work": 10240.0,
+        "rate": 12500000.0
+      },
+      {
+        "start_s": 4.316934195026643,
+        "end_s": 4.385200861693309,
+        "task": "0015:client:0/p0/middle_bp",
+        "stage": "client:0/p0/middle_bp",
+        "resource": "es:1",
+        "owner": "es:1",
+        "kind": "compute",
+        "work": 6143999.999999999,
+        "rate": 90000000.0
+      },
+      {
+        "start_s": 4.358172865961386,
+        "end_s": 4.359401665961386,
+        "task": "0019:client:0/p1/fusion_gradient/backbone",
+        "stage": "client:0/p1/fusion_gradient",
+        "resource": "backbone",
+        "owner": "backbone",
+        "kind": "backbone",
+        "work": 15360.0,
+        "rate": 12500000.0
+      },
+      {
+        "start_s": 4.385200861693309,
+        "end_s": 4.487600861693309,
+        "task": "0020:client:0/p1/middle_bp",
+        "stage": "client:0/p1/middle_bp",
+        "resource": "es:1",
+        "owner": "es:1",
+        "kind": "compute",
+        "work": 9216000.0,
+        "rate": 90000000.0
+      },
+      {
+        "start_s": 4.385200861693309,
+        "end_s": 4.388641501693309,
+        "task": "0016:client:0/p0/cut_gradient/backbone",
+        "stage": "client:0/p0/cut_gradient",
+        "resource": "backbone",
+        "owner": "backbone",
+        "kind": "backbone",
+        "work": 43008.0,
+        "rate": 12500000.0
+      },
+      {
+        "start_s": 4.388641501693309,
+        "end_s": 4.506580631208782,
+        "task": "0017:client:0/p0/cut_gradient/downlink",
+        "stage": "client:0/p0/cut_gradient",
+        "resource": "radio:ap:2:1",
+        "owner": "client:0",
+        "kind": "radio",
+        "work": 43008.00000000001,
+        "rate": 364947.6795478684
+      },
+      {
+        "start_s": 4.487600861693309,
+        "end_s": 4.491901661693309,
+        "task": "0021:client:0/p1/cut_gradient/backbone",
+        "stage": "client:0/p1/cut_gradient",
+        "resource": "backbone",
+        "owner": "backbone",
+        "kind": "backbone",
+        "work": 53760.0,
+        "rate": 12500000.0
+      },
+      {
+        "start_s": 4.491901661693309,
+        "end_s": 4.492674781693309,
+        "task": "0024:client:0/parameter_sum/es:1/backbone",
+        "stage": "client:0/parameter_sum/es:1",
+        "resource": "backbone",
+        "owner": "backbone",
+        "kind": "backbone",
+        "work": 9664.0,
+        "rate": 12500000.0
+      },
+      {
+        "start_s": 4.492674781693309,
+        "end_s": 4.492715048359976,
+        "task": "0025:shared_gradient_reduce",
+        "stage": "shared_gradient_reduce",
+        "resource": "es:0",
+        "owner": "es:0",
+        "kind": "compute",
+        "work": 2416.0,
+        "rate": 60000000.0
+      },
+      {
+        "start_s": 4.492715048359976,
+        "end_s": 4.493488168359976,
+        "task": "0026:shared_gradient_broadcast/es:1/backbone",
+        "stage": "shared_gradient_broadcast/es:1",
+        "resource": "backbone",
+        "owner": "backbone",
+        "kind": "backbone",
+        "work": 9664.0,
+        "rate": 12500000.0
+      },
+      {
+        "start_s": 4.493488168359976,
+        "end_s": 4.493541857248864,
+        "task": "0027:middle_update/es:1",
+        "stage": "middle_update/es:1",
+        "resource": "es:1",
+        "owner": "es:1",
+        "kind": "compute",
+        "work": 4832.0,
+        "rate": 90000000.0
+      },
+      {
+        "start_s": 4.506580631208782,
+        "end_s": 4.6542708677015545,
+        "task": "0022:client:0/p1/cut_gradient/downlink",
+        "stage": "client:0/p1/cut_gradient",
+        "resource": "radio:ap:2:1",
+        "owner": "client:0",
+        "kind": "radio",
+        "work": 53760.00000000001,
+        "rate": 364353.6309512136
+      },
+      {
+        "start_s": 4.6542708677015545,
+        "end_s": 7.7902708677015555,
+        "task": "0023:client:0/prefix_bp",
+        "stage": "client:0/prefix_bp",
+        "resource": "client:0",
+        "owner": "client:0",
+        "kind": "compute",
+        "work": 7526399.999999998,
+        "rate": 2400000.0
+      },
+      {
+        "start_s": 7.7902708677015555,
+        "end_s": 7.839679201034889,
+        "task": "0028:client:0/local_update",
+        "stage": "client:0/local_update",
+        "resource": "client:0",
+        "owner": "client:0",
+        "kind": "compute",
+        "work": 118580.0,
+        "rate": 2400000.0
+      }
+    ]
+  }
+]

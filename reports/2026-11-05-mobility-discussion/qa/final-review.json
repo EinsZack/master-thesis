@@ -1,0 +1,18 @@
+{
+  "reviewed_at_utc": "2026-11-05T07:29:31.136871+00:00",
+  "pdf_page_count": 12,
+  "pptx_slide_count": 12,
+  "visual_review": "PDF全部12页与PPT全部12页已检查；最终第5页依赖标签修订后再次检查，无可见裁切或缺字。",
+  "technical_review": "对照当前初稿、建模稿、源码、模型验收与最新实验报告；明确共享归约和广播的不同依赖，保留尚无稳定强静态净收益的结论。",
+  "speaker_notes": {
+    "count": 12,
+    "minimum_characters": 211
+  },
+  "presentation_validation": "qa/presentation-validation.json",
+  "native_powerpoint_execution_verified": false,
+  "experiment_reruns": false,
+  "experiment_source_or_configuration_changes": false,
+  "authoring_location": "服务器独立论文工程；Mac仅接收预览和导出副本",
+  "pdf_sha256": "fd0ff2f0d4318f9b50eaed8c6b64fa23b25080900ae43734e1448fd57ba55807",
+  "pptx_sha256": "2490128d409a01f464daca2b62952dc390532b7a56ccdce36447410fc962544f"
+}

@@ -1,0 +1,285 @@
+{
+  "schema_version": "2",
+  "profile_id": "alexnet-cifar10-dropout0-n1-float32-v1",
+  "source_type": "model_derived",
+  "description": "torchvision AlexNet architecture, 10-way head, dropout=0 for deterministic derivative validation; 224px CIFAR10. Not the original grouped 2012 model.",
+  "input_shape": [
+    1,
+    224,
+    224,
+    3
+  ],
+  "dtype": "float32",
+  "flop_convention": "Conv/linear MAC=2; BP=2*FP; halo-inclusive conv replica work; excludes ReLU/pool/loss/bias/kernel overhead; SGD=2/parameter. CPU/GPU calibration reported separately.",
+  "prefix_fp_flops": 588451200.0,
+  "prefix_bp_flops": 1176902400.0,
+  "suffix_fp_bp_flops": 327401472.0,
+  "local_update_flops": 109811604.0,
+  "middle_update_flops": 4278016.0,
+  "middle_parameters_bytes": 8556032,
+  "client_state_bytes": 448536304,
+  "partitions": [
+    {
+      "split_count": 1,
+      "paths": [
+        {
+          "output_rows": [
+            0,
+            13
+          ],
+          "input_rows": [
+            0,
+            13
+          ],
+          "fp_flops": 722681856.0,
+          "bp_flops": 1445363712.0,
+          "cut_bytes": 129792,
+          "fusion_bytes": 173056,
+          "activation_bytes": 3634176
+        }
+      ]
+    },
+    {
+      "split_count": 2,
+      "paths": [
+        {
+          "output_rows": [
+            0,
+            6
+          ],
+          "input_rows": [
+            0,
+            9
+          ],
+          "fp_flops": 500318208.0,
+          "bp_flops": 1000636416.0,
+          "cut_bytes": 89856,
+          "fusion_bytes": 79872,
+          "activation_bytes": 2356224
+        },
+        {
+          "output_rows": [
+            6,
+            13
+          ],
+          "input_rows": [
+            3,
+            13
+          ],
+          "fp_flops": 555909120.0,
+          "bp_flops": 1111818240.0,
+          "cut_bytes": 99840,
+          "fusion_bytes": 93184,
+          "activation_bytes": 2635776
+        }
+      ]
+    },
+    {
+      "split_count": 3,
+      "paths": [
+        {
+          "output_rows": [
+            0,
+            4
+          ],
+          "input_rows": [
+            0,
+            7
+          ],
+          "fp_flops": 389136384.0,
+          "bp_flops": 778272768.0,
+          "cut_bytes": 69888,
+          "fusion_bytes": 53248,
+          "activation_bytes": 1797120
+        },
+        {
+          "output_rows": [
+            4,
+            8
+          ],
+          "input_rows": [
+            1,
+            11
+          ],
+          "fp_flops": 555909120.0,
+          "bp_flops": 1111818240.0,
+          "cut_bytes": 99840,
+          "fusion_bytes": 53248,
+          "activation_bytes": 2476032
+        },
+        {
+          "output_rows": [
+            8,
+            13
+          ],
+          "input_rows": [
+            5,
+            13
+          ],
+          "fp_flops": 444727296.0,
+          "bp_flops": 889454592.0,
+          "cut_bytes": 79872,
+          "fusion_bytes": 66560,
+          "activation_bytes": 2076672
+        }
+      ]
+    },
+    {
+      "split_count": 4,
+      "paths": [
+        {
+          "output_rows": [
+            0,
+            3
+          ],
+          "input_rows": [
+            0,
+            6
+          ],
+          "fp_flops": 333545472.0,
+          "bp_flops": 667090944.0,
+          "cut_bytes": 59904,
+          "fusion_bytes": 39936,
+          "activation_bytes": 1517568
+        },
+        {
+          "output_rows": [
+            3,
+            6
+          ],
+          "input_rows": [
+            0,
+            9
+          ],
+          "fp_flops": 500318208.0,
+          "bp_flops": 1000636416.0,
+          "cut_bytes": 89856,
+          "fusion_bytes": 39936,
+          "activation_bytes": 2196480
+        },
+        {
+          "output_rows": [
+            6,
+            9
+          ],
+          "input_rows": [
+            3,
+            12
+          ],
+          "fp_flops": 500318208.0,
+          "bp_flops": 1000636416.0,
+          "cut_bytes": 89856,
+          "fusion_bytes": 39936,
+          "activation_bytes": 2196480
+        },
+        {
+          "output_rows": [
+            9,
+            13
+          ],
+          "input_rows": [
+            6,
+            13
+          ],
+          "fp_flops": 389136384.0,
+          "bp_flops": 778272768.0,
+          "cut_bytes": 69888,
+          "fusion_bytes": 53248,
+          "activation_bytes": 1797120
+        }
+      ]
+    },
+    {
+      "split_count": 5,
+      "paths": [
+        {
+          "output_rows": [
+            0,
+            2
+          ],
+          "input_rows": [
+            0,
+            5
+          ],
+          "fp_flops": 277954560.0,
+          "bp_flops": 555909120.0,
+          "cut_bytes": 49920,
+          "fusion_bytes": 26624,
+          "activation_bytes": 1238016
+        },
+        {
+          "output_rows": [
+            2,
+            5
+          ],
+          "input_rows": [
+            0,
+            8
+          ],
+          "fp_flops": 444727296.0,
+          "bp_flops": 889454592.0,
+          "cut_bytes": 79872,
+          "fusion_bytes": 39936,
+          "activation_bytes": 1970176
+        },
+        {
+          "output_rows": [
+            5,
+            7
+          ],
+          "input_rows": [
+            2,
+            10
+          ],
+          "fp_flops": 444727296.0,
+          "bp_flops": 889454592.0,
+          "cut_bytes": 79872,
+          "fusion_bytes": 26624,
+          "activation_bytes": 1916928
+        },
+        {
+          "output_rows": [
+            7,
+            10
+          ],
+          "input_rows": [
+            4,
+            13
+          ],
+          "fp_flops": 500318208.0,
+          "bp_flops": 1000636416.0,
+          "cut_bytes": 89856,
+          "fusion_bytes": 39936,
+          "activation_bytes": 2196480
+        },
+        {
+          "output_rows": [
+            10,
+            13
+          ],
+          "input_rows": [
+            7,
+            13
+          ],
+          "fp_flops": 333545472.0,
+          "bp_flops": 667090944.0,
+          "cut_bytes": 59904,
+          "fusion_bytes": 39936,
+          "activation_bytes": 1517568
+        }
+      ]
+    }
+  ],
+  "cut_shape": [
+    1,
+    13,
+    13,
+    192
+  ],
+  "fusion_shape": [
+    1,
+    13,
+    13,
+    256
+  ]
+}

@@ -1,0 +1,9 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/0gi8u0","index":9,"layout":{"id":"ly/tk7y143u","name":"Blank"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/x8jixkba","kind":"textbox","position":{"left":60,"top":34,"width":1150,"height":65},"text":"证据范围与实验设置","style":{"fontSize":42,"typeface":"Noto Sans CJK SC","color":"#17364A","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/a58zm5cz","kind":"shape","position":{"left":60,"top":112,"width":1160,"height":2},"geometry":"rect","fillColor":"#C9D7DF","lineWidth":0},
+{"id":"sh/b610vatk","kind":"textbox","position":{"left":60,"top":669,"width":1100,"height":25},"text":"依据：最新研究报告、数据审计、两模型数值验收","style":{"fontSize":16,"typeface":"Noto Sans CJK SC","color":"#607383","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/o3qhkvut","kind":"textbox","position":{"left":1178,"top":669,"width":40,"height":25},"text":"10","style":{"fontSize":16,"typeface":"Noto Sans CJK SC","color":"#607383","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"tb/g3e5wbyl","kind":"table","position":{"left":60,"top":158,"width":1160,"height":334},"text":"证据\t已做内容\t能支持的判断\n模型正确性\tLeNet / AlexNet，一步与两步\t空间切分、梯度、共享更新一致\n移动输入\t198窗 / 9新用户；CV 590窗 / 113用户\t公开GPS驱动的窗口内完成评价\n系统实现\t86项回归、积分细化、事件核验\t依赖与资源推进可复查\n资源来源\t主场景假设 + 服务器计算代理\t不能等同目标终端无线实测","rows":5,"cols":3},
+{"id":"sh/mh8zi5cn","kind":"textbox","position":{"left":65,"top":535,"width":1140,"height":96},"text":"主LeNet：终端 2.4 MFLOP/s，ES 60 / 90 MFLOP/s\nAP峰值 10 / 7 Mbps，骨干 100 Mbps，切换暂停 0.3 秒\n48 条件的 6,068 条记录不是 6,068 个独立移动样本","style":{"fontSize":27,"typeface":"Noto Sans CJK SC","color":"#25394A","alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

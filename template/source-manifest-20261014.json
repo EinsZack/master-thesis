@@ -1,0 +1,76 @@
+{
+  "retrieved_at_utc": "2026-10-14T02:55:23.906442+00:00",
+  "repository": "https://github.com/1195343015/nwputhesis.git",
+  "branch": "main",
+  "commit": "edb917ab21d11e63e50d055658a1473e4349a079",
+  "clone_depth": 1,
+  "local_path": "/root/projects/master-thesis/template/original/nwputhesis",
+  "font_submodule": {
+    "repository": "https://github.com/1195343015/nwputhesis-fonts",
+    "commit": "669b397d7e410871c88a4826df4598a749a5c1b9",
+    "path": "fonts",
+    "files": [
+      {
+        "path": "fonts/Arial Bold.ttf",
+        "bytes": 750984,
+        "sha256": "d72db21f9242aedd6b917d8549ad5921766b24d5f8d0becfda2ff4c620b3c2e0",
+        "metadata": "Arial: Bold,Negreta,tučné,fed,Fett,Έντονα,Negrita,Lihavoitu,Gras,Félkövér,Grassetto,Vet,Halvfet,Pogrubiony,Negrito,Полужирный,Fet,Kalın,Krepko,đậm,Lodia"
+      },
+      {
+        "path": "fonts/Arial.ttf",
+        "bytes": 773236,
+        "sha256": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9",
+        "metadata": "Arial: Regular,Normal,obyčejné,Standard,Κανονικά,Normaali,Normál,Normale,Standaard,Normalny,Обычный,Normálne,Navadno,thường,Arrunta"
+      },
+      {
+        "path": "fonts/simhei.ttf",
+        "bytes": 9745792,
+        "sha256": "9b1959db3b3abeb7efdaec26edf7dfe871a6039de8d614af7248575207be629e",
+        "metadata": "SimHei,黑体: Regular,Normal,obyčejné,Standard,Κανονικά,Normaali,Normál,Normale,Standaard,Normalny,Обычный,Normálne,Navadno,Arrunta"
+      },
+      {
+        "path": "fonts/simsun.ttc",
+        "bytes": 18316748,
+        "sha256": "1526ac24375f51f6eb73bc2d3f8072dbe4a80a3a65217677c9d9a84f67dab2ab",
+        "metadata": "SimSun,宋体: Regular,常规\nNSimSun,新宋体: Regular,常规"
+      },
+      {
+        "path": "fonts/times.ttf",
+        "bytes": 1177252,
+        "sha256": "fbb57cdb0079137adc0e478913ca134dfee02aa2ef443738ec5e839bf97a1f7f",
+        "metadata": "Times New Roman: Regular,Normal,obyčejné,Standard,Κανονικά,Normaali,Normál,Normale,Standaard,Normalny,Обычный,Normálne,Navadno,thường,Arrunta"
+      },
+      {
+        "path": "fonts/timesbd.ttf",
+        "bytes": 1156684,
+        "sha256": "e94ff9111656f17bd81e9f822f1e234edcd370bcbacfdebf998b8938f525ac77",
+        "metadata": "Times New Roman: Bold,Negreta,tučné,fed,Fett,Έντονα,Negrita,Lihavoitu,Gras,Félkövér,Grassetto,Vet,Halvfet,Pogrubiona,Negrito,Полужирный,Fet,Kalın,Krepko,đậm,Lodia"
+      }
+    ]
+  },
+  "source_archives": [
+    {
+      "path": "template/incoming/nwputhesis-20261014.tar.gz",
+      "sha256": "431c3827ef3cc18f0cb71b83e4ef704a299487d58e70dd4d4689ebd0d12cd9d8",
+      "bytes": 2148037
+    },
+    {
+      "path": "template/incoming/nwputhesis-fonts-20261014.tar.gz",
+      "sha256": "fb9aed60f1be7208f29cfa6053fbe544aa51bb1abb08ab072821ee79a2fddf16",
+      "bytes": 16765597
+    }
+  ],
+  "license_files": [
+    "template/original/nwputhesis/LICENSE",
+    "template/original/nwputhesis/fonts/README.md"
+  ],
+  "build_entry": "graduate.tex",
+  "engine": "XeLaTeX",
+  "bibliography_backend": "Biber",
+  "upstream_default": {
+    "degree": "master",
+    "academic": true,
+    "bibstyle": 2025
+  },
+  "font_installation": "Repository-local files loaded by infra/fonts.def; no system font installation."
+}

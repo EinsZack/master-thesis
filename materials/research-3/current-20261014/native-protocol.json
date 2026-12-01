@@ -1,0 +1,10 @@
+{
+  "scope": "same algorithms/candidates/predictions; native CPU execution acceleration after original frozen study",
+  "workers": 4,
+  "compile": "offline initialization, separately recorded; not charged per step",
+  "per_step_timing": "forecast+packing/cache lookup+native score+selection; first encounter preparation included",
+  "selection_gate": "every recorded selection must equal original Python selection",
+  "dataset_pointer": "runs/dataset/20261013T073122-79865a79",
+  "backend": "C++17 -O3 -fno-fast-math -ffp-contract=off; no GPU use",
+  "primary_10ms_and_original_wall_results": "retained unchanged"
+}

@@ -1,0 +1,51 @@
+import torch
+import torch.nn as nn
+
+
+# 测试用模型，也可以正常跑MINST数据集
+class SplitLeNet_split(nn.Module):
+    def __init__(self):
+        super(SplitLeNet_split, self).__init__()
+        self.conv1 = nn.Conv2d(3, 6, kernel_size=5)
+        # self.conv1 = nn.Conv2d(1, 5, kernel_size=5, stride=2)
+        self.pool1 = nn.MaxPool2d(2)
+        self.conv2 = nn.Conv2d(6, 16, kernel_size=5)
+        self.pool2 = nn.MaxPool2d(2)
+        self.relu = nn.ReLU()
+
+    def forward(self, x):  # y是控制变量，控制模型的两个阶段
+        x = self.conv1(x)
+        x = self.pool1(x)
+        x = self.relu(x)
+        x = self.conv2(x)
+        x = self.pool2(x)
+        x = self.relu(x)
+        return x
+
+class SplitLeNet_combine(nn.Module):
+    def __init__(self):
+        super(SplitLeNet_combine, self).__init__()
+        # 根据计算，到全连接层应当是5*5*16=400
+        self.linear1 = nn.Linear(400, 128)
+        self.linear2 = nn.Linear(128, 64)
+        self.linear3 = nn.Linear(64, 10)
+
+    def forward(self, x):  # y是控制变量，控制模型的两个阶段
+        x = x.view(x.size(0), -1)  # 展平
+        x = self.linear1(x)
+        x = self.linear2(x)
+        x = self.linear3(x)
+        return x
+
+class SplitLeNet(nn.Module):
+    def __init__(self):
+        super(SplitLeNet, self).__init__()
+        self.split = SplitLeNet_split()
+        self.combine = SplitLeNet_combine()
+
+    def forward(self, x, y):
+        if y[0] == 1:
+            x = self.split(x)
+        if y[1] == 1:
+            x = self.combine(x)
+        return x

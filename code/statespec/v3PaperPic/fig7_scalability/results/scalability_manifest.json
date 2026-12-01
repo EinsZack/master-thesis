@@ -1,0 +1,83 @@
+{
+  "experiment": "fig7_scalability",
+  "generated_at_utc": "2026-07-26T18:04:10.798545+00:00",
+  "mode": "model-calibrated system trace replay",
+  "methods": [
+    "static_chain",
+    "goodspeed",
+    "statespec"
+  ],
+  "device_counts": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20
+  ],
+  "budget_regimes": {
+    "fixed": "total verification budget remains 40",
+    "proportional": "verification budget is 10 per active device"
+  },
+  "paired_seeds": [
+    42,
+    142,
+    242,
+    342,
+    442
+  ],
+  "rounds_per_repeat": 1200,
+  "calibrations": {
+    "static_chain": {
+      "method": "static_chain",
+      "seq_len_factor": 0.6890138816833498,
+      "accepted_factor": 0.8876847639496439,
+      "target_goodput": 12.735655226699055,
+      "target_avg_round_latency": 1.679191881015727,
+      "raw_goodput_mean": 14.347047222071637,
+      "raw_avg_round_latency_mean": 1.6791958320841656,
+      "seeds": [
+        42,
+        142,
+        242,
+        342,
+        442
+      ]
+    },
+    "goodspeed": {
+      "method": "goodspeed",
+      "seq_len_factor": 0.6777313423156739,
+      "accepted_factor": 0.9413149000407323,
+      "target_goodput": 13.544835927382922,
+      "target_avg_round_latency": 1.4337385251865475,
+      "raw_goodput_mean": 14.389271780141602,
+      "raw_avg_round_latency_mean": 1.4337344130285419,
+      "seeds": [
+        42,
+        142,
+        242,
+        342,
+        442
+      ]
+    },
+    "statespec": {
+      "method": "statespec",
+      "seq_len_factor": 0.6605576515197755,
+      "accepted_factor": 0.9928027948515572,
+      "target_goodput": 22.768516673964733,
+      "target_avg_round_latency": 0.33534210419072313,
+      "raw_goodput_mean": 22.93357431308305,
+      "raw_avg_round_latency_mean": 0.33534345616159167,
+      "seeds": [
+        42,
+        142,
+        242,
+        342,
+        442
+      ]
+    }
+  }
+}

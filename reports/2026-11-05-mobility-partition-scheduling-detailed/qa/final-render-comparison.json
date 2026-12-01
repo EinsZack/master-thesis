@@ -1,0 +1,197 @@
+[
+  {
+    "slide": "slide-01",
+    "identical_pixels": true,
+    "difference_bounds": null
+  },
+  {
+    "slide": "slide-02",
+    "identical_pixels": false,
+    "difference_bounds": [
+      510,
+      365,
+      1276,
+      375
+    ]
+  },
+  {
+    "slide": "slide-03",
+    "identical_pixels": false,
+    "difference_bounds": [
+      549,
+      491,
+      991,
+      502
+    ]
+  },
+  {
+    "slide": "slide-04",
+    "identical_pixels": false,
+    "difference_bounds": [
+      118,
+      465,
+      1368,
+      813
+    ]
+  },
+  {
+    "slide": "slide-05",
+    "identical_pixels": false,
+    "difference_bounds": [
+      465,
+      386,
+      1452,
+      394
+    ]
+  },
+  {
+    "slide": "slide-06",
+    "identical_pixels": false,
+    "difference_bounds": [
+      1382,
+      208,
+      1493,
+      278
+    ]
+  },
+  {
+    "slide": "slide-07",
+    "identical_pixels": false,
+    "difference_bounds": [
+      699,
+      843,
+      1340,
+      857
+    ]
+  },
+  {
+    "slide": "slide-08",
+    "identical_pixels": false,
+    "difference_bounds": [
+      187,
+      214,
+      968,
+      662
+    ]
+  },
+  {
+    "slide": "slide-09",
+    "identical_pixels": false,
+    "difference_bounds": [
+      97,
+      338,
+      773,
+      432
+    ]
+  },
+  {
+    "slide": "slide-10",
+    "identical_pixels": false,
+    "difference_bounds": [
+      332,
+      376,
+      1581,
+      748
+    ]
+  },
+  {
+    "slide": "slide-11",
+    "identical_pixels": false,
+    "difference_bounds": [
+      725,
+      425,
+      1671,
+      715
+    ]
+  },
+  {
+    "slide": "slide-12",
+    "identical_pixels": false,
+    "difference_bounds": [
+      742,
+      702,
+      1004,
+      764
+    ]
+  },
+  {
+    "slide": "slide-13",
+    "identical_pixels": false,
+    "difference_bounds": [
+      335,
+      391,
+      1591,
+      884
+    ]
+  },
+  {
+    "slide": "slide-14",
+    "identical_pixels": false,
+    "difference_bounds": [
+      96,
+      632,
+      97,
+      640
+    ]
+  },
+  {
+    "slide": "slide-15",
+    "identical_pixels": false,
+    "difference_bounds": [
+      211,
+      717,
+      1184,
+      793
+    ]
+  },
+  {
+    "slide": "slide-16",
+    "identical_pixels": false,
+    "difference_bounds": [
+      472,
+      238,
+      983,
+      271
+    ]
+  },
+  {
+    "slide": "slide-17",
+    "identical_pixels": true,
+    "difference_bounds": null
+  },
+  {
+    "slide": "slide-18",
+    "identical_pixels": false,
+    "difference_bounds": [
+      97,
+      602,
+      853,
+      708
+    ]
+  },
+  {
+    "slide": "slide-19",
+    "identical_pixels": true,
+    "difference_bounds": null
+  },
+  {
+    "slide": "slide-20",
+    "identical_pixels": true,
+    "difference_bounds": null
+  },
+  {
+    "slide": "slide-21",
+    "identical_pixels": true,
+    "difference_bounds": null
+  },
+  {
+    "slide": "slide-22",
+    "identical_pixels": true,
+    "difference_bounds": null
+  },
+  {
+    "slide": "slide-23",
+    "identical_pixels": true,
+    "difference_bounds": null
+  }
+]

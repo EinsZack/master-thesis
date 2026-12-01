@@ -1,0 +1,109 @@
+{
+  "date": "2026-10-14",
+  "source": "/root/projects/master-thesis/materials/research-1/fedflas.pdf",
+  "source_sha256": "117912b96914831f73092ab1dc7ab2cdadc4063923ad1467feb2da18bdf1858c",
+  "figure_source": "/root/projects/master-thesis/latex/content/figures/draft-ch03/fedflas-source.pdf",
+  "figure_source_sha256": "117912b96914831f73092ab1dc7ab2cdadc4063923ad1467feb2da18bdf1858c",
+  "pages": 14,
+  "chapter": "/root/projects/master-thesis/plan/drafts/20261014/ch03.tex",
+  "chapter_sha256": "30f19dbcd278b1b18c57f1f3f7b7471dd7c899a6c42cf7dcd2b393831638f761",
+  "figures": [
+    {
+      "label": "fig:ch3-path-gradient",
+      "original": "Fig.2",
+      "page": 3,
+      "trim_bp": [
+        45,
+        572,
+        308,
+        50
+      ]
+    },
+    {
+      "label": "fig:ch3-epoch",
+      "original": "Fig.6",
+      "page": 9,
+      "panel_trim_bp": [
+        [
+          45,
+          618,
+          434,
+          50
+        ],
+        [
+          178,
+          618,
+          302,
+          50
+        ],
+        [
+          310,
+          618,
+          170,
+          50
+        ],
+        [
+          442,
+          618,
+          39,
+          50
+        ]
+      ],
+      "layout": "2x2"
+    },
+    {
+      "label": "fig:ch3-convergence",
+      "original": "Fig.7",
+      "page": 10,
+      "panel_trim_bp": [
+        [
+          45,
+          602,
+          434,
+          50
+        ],
+        [
+          178,
+          602,
+          306,
+          50
+        ],
+        [
+          306,
+          602,
+          177,
+          50
+        ],
+        [
+          435,
+          602,
+          39,
+          50
+        ]
+      ],
+      "layout": "2x2"
+    },
+    {
+      "label": "fig:ch3-schedule",
+      "original": "Fig.8",
+      "page": 11,
+      "trim_bp": [
+        45,
+        480,
+        305,
+        185
+      ]
+    },
+    {
+      "label": "fig:ch3-real",
+      "original": "Fig.11",
+      "page": 12,
+      "trim_bp": [
+        45,
+        434,
+        308,
+        235
+      ]
+    }
+  ]
+}

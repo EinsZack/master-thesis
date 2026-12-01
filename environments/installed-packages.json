@@ -1,0 +1,1744 @@
+[
+  {
+    "name": "00texlive.config"
+  },
+  {
+    "name": "00texlive.installation"
+  },
+  {
+    "name": "adobemapping",
+    "revision": "66552"
+  },
+  {
+    "name": "ae",
+    "revision": "79618"
+  },
+  {
+    "name": "alphalph",
+    "revision": "79461"
+  },
+  {
+    "name": "amscls",
+    "revision": "77682"
+  },
+  {
+    "name": "amsfonts",
+    "revision": "77682"
+  },
+  {
+    "name": "amsmath",
+    "revision": "79234"
+  },
+  {
+    "name": "anysize",
+    "revision": "77682"
+  },
+  {
+    "name": "arabxetex",
+    "revision": "79618"
+  },
+  {
+    "name": "arphic",
+    "revision": "15878"
+  },
+  {
+    "name": "atbegshi",
+    "revision": "79461"
+  },
+  {
+    "name": "attachfile2",
+    "revision": "79461"
+  },
+  {
+    "name": "attachfile2.x86_64-linux",
+    "revision": "52909"
+  },
+  {
+    "name": "atveryend",
+    "revision": "79461"
+  },
+  {
+    "name": "automata",
+    "revision": "19717"
+  },
+  {
+    "name": "auxhook",
+    "revision": "79461"
+  },
+  {
+    "name": "babel",
+    "revision": "80401"
+  },
+  {
+    "name": "babel-basque",
+    "revision": "77682"
+  },
+  {
+    "name": "babel-czech",
+    "revision": "30261"
+  },
+  {
+    "name": "babel-danish",
+    "revision": "77682"
+  },
+  {
+    "name": "babel-dutch",
+    "revision": "77682"
+  },
+  {
+    "name": "babel-english",
+    "revision": "77682"
+  },
+  {
+    "name": "babel-finnish",
+    "revision": "77682"
+  },
+  {
+    "name": "babel-french",
+    "revision": "79302"
+  },
+  {
+    "name": "babel-german",
+    "revision": "78737"
+  },
+  {
+    "name": "babel-hungarian",
+    "revision": "80546"
+  },
+  {
+    "name": "babel-italian",
+    "revision": "77371"
+  },
+  {
+    "name": "babel-norsk",
+    "revision": "77682"
+  },
+  {
+    "name": "babel-polish",
+    "revision": "77682"
+  },
+  {
+    "name": "babel-portuges",
+    "revision": "77682"
+  },
+  {
+    "name": "babel-spanish",
+    "revision": "79461"
+  },
+  {
+    "name": "babel-swedish",
+    "revision": "77682"
+  },
+  {
+    "name": "babelbib",
+    "revision": "76790"
+  },
+  {
+    "name": "bbcard",
+    "revision": "19440"
+  },
+  {
+    "name": "beamer",
+    "revision": "80053"
+  },
+  {
+    "name": "biber",
+    "revision": "79977"
+  },
+  {
+    "name": "biber.x86_64-linux",
+    "revision": "79977"
+  },
+  {
+    "name": "biblatex",
+    "revision": "80368"
+  },
+  {
+    "name": "biblatex-gb7714-2015",
+    "revision": "79337"
+  },
+  {
+    "name": "bibtex",
+    "revision": "77830"
+  },
+  {
+    "name": "bibtex.x86_64-linux",
+    "revision": "77900"
+  },
+  {
+    "name": "bidi-atbegshi",
+    "revision": "62009"
+  },
+  {
+    "name": "bidicontour",
+    "revision": "77682"
+  },
+  {
+    "name": "bidipagegrid",
+    "revision": "77682"
+  },
+  {
+    "name": "bidipresentation",
+    "revision": "35267"
+  },
+  {
+    "name": "bidishadowtext",
+    "revision": "77682"
+  },
+  {
+    "name": "bigintcalc",
+    "revision": "79461"
+  },
+  {
+    "name": "bitset",
+    "revision": "79461"
+  },
+  {
+    "name": "blockdraw_mp",
+    "revision": "15878"
+  },
+  {
+    "name": "bookmark",
+    "revision": "79461"
+  },
+  {
+    "name": "booktabs",
+    "revision": "77682"
+  },
+  {
+    "name": "bpolynomial",
+    "revision": "79618"
+  },
+  {
+    "name": "breqn",
+    "revision": "79618"
+  },
+  {
+    "name": "businesscard-qrcode",
+    "revision": "76924"
+  },
+  {
+    "name": "caption",
+    "revision": "79618"
+  },
+  {
+    "name": "carlisle",
+    "revision": "79618"
+  },
+  {
+    "name": "chinese-jfm",
+    "revision": "57758"
+  },
+  {
+    "name": "cite",
+    "revision": "77682"
+  },
+  {
+    "name": "cjk",
+    "revision": "60865"
+  },
+  {
+    "name": "cjkpunct",
+    "revision": "41119"
+  },
+  {
+    "name": "cm",
+    "revision": "57963"
+  },
+  {
+    "name": "cmap",
+    "revision": "77682"
+  },
+  {
+    "name": "cmarrows",
+    "revision": "24378"
+  },
+  {
+    "name": "cns",
+    "revision": "45677"
+  },
+  {
+    "name": "collection-basic",
+    "revision": "72890"
+  },
+  {
+    "name": "collection-latex",
+    "revision": "80015"
+  },
+  {
+    "name": "collection-latexrecommended",
+    "revision": "78568"
+  },
+  {
+    "name": "collection-metapost",
+    "revision": "78867"
+  },
+  {
+    "name": "collection-xetex",
+    "revision": "80450"
+  },
+  {
+    "name": "colorprofiles",
+    "revision": "49086"
+  },
+  {
+    "name": "colortbl",
+    "revision": "79618"
+  },
+  {
+    "name": "cqubeamer",
+    "revision": "54512"
+  },
+  {
+    "name": "crop",
+    "revision": "79618"
+  },
+  {
+    "name": "ctable",
+    "revision": "77682"
+  },
+  {
+    "name": "ctablestack",
+    "revision": "78101"
+  },
+  {
+    "name": "ctex",
+    "revision": "79993"
+  },
+  {
+    "name": "ctex-faq",
+    "revision": "15878"
+  },
+  {
+    "name": "datetime",
+    "revision": "36650"
+  },
+  {
+    "name": "dehyph",
+    "revision": "48599"
+  },
+  {
+    "name": "drv",
+    "revision": "29349"
+  },
+  {
+    "name": "dviincl",
+    "revision": "29349"
+  },
+  {
+    "name": "dvipdfmx",
+    "revision": "78409"
+  },
+  {
+    "name": "dvipdfmx.x86_64-linux",
+    "revision": "78409"
+  },
+  {
+    "name": "dvips",
+    "revision": "77830"
+  },
+  {
+    "name": "dvips.x86_64-linux",
+    "revision": "77900"
+  },
+  {
+    "name": "ec",
+    "revision": "25033"
+  },
+  {
+    "name": "emp",
+    "revision": "23483"
+  },
+  {
+    "name": "enctex",
+    "revision": "34957"
+  },
+  {
+    "name": "enumitem",
+    "revision": "79618"
+  },
+  {
+    "name": "epsincl",
+    "revision": "29349"
+  },
+  {
+    "name": "epstopdf",
+    "revision": "71782"
+  },
+  {
+    "name": "epstopdf-pkg",
+    "revision": "79461"
+  },
+  {
+    "name": "epstopdf.x86_64-linux",
+    "revision": "18365"
+  },
+  {
+    "name": "eso-pic",
+    "revision": "79229"
+  },
+  {
+    "name": "etex",
+    "revision": "77830"
+  },
+  {
+    "name": "etex-pkg",
+    "revision": "77682"
+  },
+  {
+    "name": "etexcmds",
+    "revision": "79461"
+  },
+  {
+    "name": "etoolbox",
+    "revision": "77682"
+  },
+  {
+    "name": "euenc",
+    "revision": "19795"
+  },
+  {
+    "name": "euler",
+    "revision": "79618"
+  },
+  {
+    "name": "eurosym",
+    "revision": "78101"
+  },
+  {
+    "name": "everyhook",
+    "revision": "35675"
+  },
+  {
+    "name": "everysel",
+    "revision": "57489"
+  },
+  {
+    "name": "everyshi",
+    "revision": "77682"
+  },
+  {
+    "name": "expressg",
+    "revision": "79618"
+  },
+  {
+    "name": "exteps",
+    "revision": "19859"
+  },
+  {
+    "name": "extractbb",
+    "revision": "77855"
+  },
+  {
+    "name": "extractbb.x86_64-linux",
+    "revision": "73777"
+  },
+  {
+    "name": "extsizes",
+    "revision": "78101"
+  },
+  {
+    "name": "fancybox",
+    "revision": "77682"
+  },
+  {
+    "name": "fancyhdr",
+    "revision": "78348"
+  },
+  {
+    "name": "fancyref",
+    "revision": "77682"
+  },
+  {
+    "name": "fancyvrb",
+    "revision": "79962"
+  },
+  {
+    "name": "fandol",
+    "revision": "37889"
+  },
+  {
+    "name": "featpost",
+    "revision": "35346"
+  },
+  {
+    "name": "feynmf",
+    "revision": "77682"
+  },
+  {
+    "name": "feynmp-auto",
+    "revision": "77682"
+  },
+  {
+    "name": "filehook",
+    "revision": "77682"
+  },
+  {
+    "name": "firstaid",
+    "revision": "79234"
+  },
+  {
+    "name": "fix2col",
+    "revision": "78931"
+  },
+  {
+    "name": "fixlatvian",
+    "revision": "21631"
+  },
+  {
+    "name": "fiziko",
+    "revision": "78681"
+  },
+  {
+    "name": "float",
+    "revision": "79618"
+  },
+  {
+    "name": "fmtcount",
+    "revision": "77682"
+  },
+  {
+    "name": "font-change-xetex",
+    "revision": "40404"
+  },
+  {
+    "name": "fontbook",
+    "revision": "23608"
+  },
+  {
+    "name": "fonts-tlwg",
+    "revision": "79529"
+  },
+  {
+    "name": "fontspec",
+    "revision": "79934"
+  },
+  {
+    "name": "fontwrap",
+    "revision": "15878"
+  },
+  {
+    "name": "footnotehyper",
+    "revision": "77682"
+  },
+  {
+    "name": "fp",
+    "revision": "79618"
+  },
+  {
+    "name": "garrigues",
+    "revision": "15878"
+  },
+  {
+    "name": "garuda-c90",
+    "revision": "60832"
+  },
+  {
+    "name": "gbt7714",
+    "revision": "80402"
+  },
+  {
+    "name": "geometry",
+    "revision": "78315"
+  },
+  {
+    "name": "gettitlestring",
+    "revision": "79461"
+  },
+  {
+    "name": "glyphlist",
+    "revision": "54074"
+  },
+  {
+    "name": "gmp",
+    "revision": "77682"
+  },
+  {
+    "name": "graphics",
+    "revision": "79234"
+  },
+  {
+    "name": "graphics-cfg",
+    "revision": "41448"
+  },
+  {
+    "name": "graphics-def",
+    "revision": "76719"
+  },
+  {
+    "name": "grfext",
+    "revision": "79461"
+  },
+  {
+    "name": "grffile",
+    "revision": "79461"
+  },
+  {
+    "name": "hatching",
+    "revision": "23818"
+  },
+  {
+    "name": "hershey-mp",
+    "revision": "70885"
+  },
+  {
+    "name": "hologo",
+    "revision": "79461"
+  },
+  {
+    "name": "hopatch",
+    "revision": "79461"
+  },
+  {
+    "name": "huffman",
+    "revision": "79290"
+  },
+  {
+    "name": "hycolor",
+    "revision": "79461"
+  },
+  {
+    "name": "hypcap",
+    "revision": "79461"
+  },
+  {
+    "name": "hyperref",
+    "revision": "80576"
+  },
+  {
+    "name": "hyph-utf8",
+    "revision": "79618"
+  },
+  {
+    "name": "hyphen-base",
+    "revision": "78076"
+  },
+  {
+    "name": "hyphen-basque",
+    "revision": "78069"
+  },
+  {
+    "name": "hyphen-czech",
+    "revision": "78069"
+  },
+  {
+    "name": "hyphen-danish",
+    "revision": "79618"
+  },
+  {
+    "name": "hyphen-dutch",
+    "revision": "79618"
+  },
+  {
+    "name": "hyphen-english",
+    "revision": "78069"
+  },
+  {
+    "name": "hyphen-finnish",
+    "revision": "78069"
+  },
+  {
+    "name": "hyphen-french",
+    "revision": "78069"
+  },
+  {
+    "name": "hyphen-german",
+    "revision": "78069"
+  },
+  {
+    "name": "hyphen-hungarian",
+    "revision": "78069"
+  },
+  {
+    "name": "hyphen-italian",
+    "revision": "78069"
+  },
+  {
+    "name": "hyphen-norwegian",
+    "revision": "78069"
+  },
+  {
+    "name": "hyphen-polish",
+    "revision": "78069"
+  },
+  {
+    "name": "hyphen-portuguese",
+    "revision": "78069"
+  },
+  {
+    "name": "hyphen-spanish",
+    "revision": "78069"
+  },
+  {
+    "name": "hyphen-swedish",
+    "revision": "78069"
+  },
+  {
+    "name": "hyphenex",
+    "revision": "57387"
+  },
+  {
+    "name": "ifplatform",
+    "revision": "77682"
+  },
+  {
+    "name": "iftex",
+    "revision": "77682"
+  },
+  {
+    "name": "impe-framework",
+    "revision": "80450"
+  },
+  {
+    "name": "index",
+    "revision": "77682"
+  },
+  {
+    "name": "infwarerr",
+    "revision": "79461"
+  },
+  {
+    "name": "intcalc",
+    "revision": "79461"
+  },
+  {
+    "name": "interchar",
+    "revision": "77682"
+  },
+  {
+    "name": "jknapltx",
+    "revision": "79739"
+  },
+  {
+    "name": "knuth-lib",
+    "revision": "57963"
+  },
+  {
+    "name": "knuth-local",
+    "revision": "57963"
+  },
+  {
+    "name": "koma-script",
+    "revision": "77575"
+  },
+  {
+    "name": "kpathsea",
+    "revision": "79498"
+  },
+  {
+    "name": "kpathsea.x86_64-linux",
+    "revision": "77900"
+  },
+  {
+    "name": "kvdefinekeys",
+    "revision": "79461"
+  },
+  {
+    "name": "kvoptions",
+    "revision": "79461"
+  },
+  {
+    "name": "kvsetkeys",
+    "revision": "79461"
+  },
+  {
+    "name": "l3experimental",
+    "revision": "79407"
+  },
+  {
+    "name": "l3kernel",
+    "revision": "80334"
+  },
+  {
+    "name": "l3kernel-dev",
+    "revision": "80220"
+  },
+  {
+    "name": "l3packages",
+    "revision": "76637"
+  },
+  {
+    "name": "lastpage",
+    "revision": "77682"
+  },
+  {
+    "name": "latex",
+    "revision": "79618"
+  },
+  {
+    "name": "latex-amsmath-dev",
+    "revision": "80282"
+  },
+  {
+    "name": "latex-base-dev",
+    "revision": "80282"
+  },
+  {
+    "name": "latex-bin",
+    "revision": "80015"
+  },
+  {
+    "name": "latex-bin-dev",
+    "revision": "79943"
+  },
+  {
+    "name": "latex-bin-dev.x86_64-linux",
+    "revision": "53999"
+  },
+  {
+    "name": "latex-bin.x86_64-linux",
+    "revision": "54018"
+  },
+  {
+    "name": "latex-firstaid-dev",
+    "revision": "80291"
+  },
+  {
+    "name": "latex-fonts",
+    "revision": "79618"
+  },
+  {
+    "name": "latex-graphics-dev",
+    "revision": "80282"
+  },
+  {
+    "name": "latex-lab",
+    "revision": "80377"
+  },
+  {
+    "name": "latex-lab-dev",
+    "revision": "80369"
+  },
+  {
+    "name": "latex-tools-dev",
+    "revision": "80282"
+  },
+  {
+    "name": "latexbug",
+    "revision": "79083"
+  },
+  {
+    "name": "latexconfig",
+    "revision": "68923"
+  },
+  {
+    "name": "latexmk",
+    "revision": "78335"
+  },
+  {
+    "name": "latexmk.x86_64-linux",
+    "revision": "10937"
+  },
+  {
+    "name": "latexmp",
+    "revision": "55643"
+  },
+  {
+    "name": "letltxmacro",
+    "revision": "79461"
+  },
+  {
+    "name": "lineno",
+    "revision": "79618"
+  },
+  {
+    "name": "listings",
+    "revision": "77682"
+  },
+  {
+    "name": "lm",
+    "revision": "77682"
+  },
+  {
+    "name": "lm-math",
+    "revision": "67718"
+  },
+  {
+    "name": "logreq",
+    "revision": "53003"
+  },
+  {
+    "name": "ltx-talk",
+    "revision": "80526"
+  },
+  {
+    "name": "ltxcmds",
+    "revision": "79461"
+  },
+  {
+    "name": "ltxmisc",
+    "revision": "75878"
+  },
+  {
+    "name": "lua-alt-getopt",
+    "revision": "78415"
+  },
+  {
+    "name": "lua-uni-algos",
+    "revision": "76195"
+  },
+  {
+    "name": "lua-unicode-math",
+    "revision": "80357"
+  },
+  {
+    "name": "luahbtex",
+    "revision": "77830"
+  },
+  {
+    "name": "luahbtex.x86_64-linux",
+    "revision": "78022"
+  },
+  {
+    "name": "lualatex-math",
+    "revision": "77682"
+  },
+  {
+    "name": "lualibs",
+    "revision": "78415"
+  },
+  {
+    "name": "luamml",
+    "revision": "79442"
+  },
+  {
+    "name": "luaotfload",
+    "revision": "74324"
+  },
+  {
+    "name": "luaotfload.x86_64-linux",
+    "revision": "34647"
+  },
+  {
+    "name": "luatex",
+    "revision": "78218"
+  },
+  {
+    "name": "luatex.x86_64-linux",
+    "revision": "78022"
+  },
+  {
+    "name": "luatexbase",
+    "revision": "77682"
+  },
+  {
+    "name": "luatexja",
+    "revision": "80498"
+  },
+  {
+    "name": "lwarp",
+    "revision": "79391"
+  },
+  {
+    "name": "lwarp.x86_64-linux",
+    "revision": "43292"
+  },
+  {
+    "name": "make4ht",
+    "revision": "78133"
+  },
+  {
+    "name": "make4ht.x86_64-linux",
+    "revision": "37750"
+  },
+  {
+    "name": "makecmds",
+    "revision": "79618"
+  },
+  {
+    "name": "makeindex",
+    "revision": "75712"
+  },
+  {
+    "name": "makeindex.x86_64-linux",
+    "revision": "77900"
+  },
+  {
+    "name": "mathspec",
+    "revision": "79618"
+  },
+  {
+    "name": "mathtools",
+    "revision": "78251"
+  },
+  {
+    "name": "mcf2graph",
+    "revision": "79502"
+  },
+  {
+    "name": "mdwtools",
+    "revision": "15878"
+  },
+  {
+    "name": "memoir",
+    "revision": "77682"
+  },
+  {
+    "name": "metafont",
+    "revision": "77830"
+  },
+  {
+    "name": "metafont.x86_64-linux",
+    "revision": "77900"
+  },
+  {
+    "name": "metago",
+    "revision": "79618"
+  },
+  {
+    "name": "metalogo",
+    "revision": "79461"
+  },
+  {
+    "name": "metaobj",
+    "revision": "15878"
+  },
+  {
+    "name": "metaplot",
+    "revision": "79618"
+  },
+  {
+    "name": "metapost",
+    "revision": "77830"
+  },
+  {
+    "name": "metapost-colorbrewer",
+    "revision": "48753"
+  },
+  {
+    "name": "metapost.x86_64-linux",
+    "revision": "78022"
+  },
+  {
+    "name": "metauml",
+    "revision": "49923"
+  },
+  {
+    "name": "mflogo",
+    "revision": "79618"
+  },
+  {
+    "name": "mfnfss",
+    "revision": "79618"
+  },
+  {
+    "name": "mfpic",
+    "revision": "28444"
+  },
+  {
+    "name": "mfpic4ode",
+    "revision": "79618"
+  },
+  {
+    "name": "mfware",
+    "revision": "77830"
+  },
+  {
+    "name": "mfware.x86_64-linux",
+    "revision": "77900"
+  },
+  {
+    "name": "microtype",
+    "revision": "78228"
+  },
+  {
+    "name": "minim-hatching",
+    "revision": "70885"
+  },
+  {
+    "name": "modes",
+    "revision": "77365"
+  },
+  {
+    "name": "mp-gears",
+    "revision": "78918"
+  },
+  {
+    "name": "mp-geom2d",
+    "revision": "77019"
+  },
+  {
+    "name": "mp-neuralnetwork",
+    "revision": "73627"
+  },
+  {
+    "name": "mp3d",
+    "revision": "29349"
+  },
+  {
+    "name": "mparrows",
+    "revision": "39729"
+  },
+  {
+    "name": "mpattern",
+    "revision": "15878"
+  },
+  {
+    "name": "mpchess",
+    "revision": "78101"
+  },
+  {
+    "name": "mpcolornames",
+    "revision": "79618"
+  },
+  {
+    "name": "mpgraphics",
+    "revision": "29776"
+  },
+  {
+    "name": "mpkiviat",
+    "revision": "75712"
+  },
+  {
+    "name": "mptopdf",
+    "revision": "80243"
+  },
+  {
+    "name": "mptopdf.x86_64-linux",
+    "revision": "18674"
+  },
+  {
+    "name": "mptrees",
+    "revision": "70887"
+  },
+  {
+    "name": "na-position",
+    "revision": "55559"
+  },
+  {
+    "name": "natbib",
+    "revision": "79618"
+  },
+  {
+    "name": "newfloat",
+    "revision": "79618"
+  },
+  {
+    "name": "norasi-c90",
+    "revision": "60831"
+  },
+  {
+    "name": "ntgclass",
+    "revision": "77239"
+  },
+  {
+    "name": "ntheorem",
+    "revision": "79618"
+  },
+  {
+    "name": "oberdiek",
+    "revision": "79461"
+  },
+  {
+    "name": "pagesel",
+    "revision": "79461"
+  },
+  {
+    "name": "parskip",
+    "revision": "77682"
+  },
+  {
+    "name": "pdfcolfoot",
+    "revision": "79461"
+  },
+  {
+    "name": "pdfescape",
+    "revision": "79461"
+  },
+  {
+    "name": "pdflscape",
+    "revision": "79461"
+  },
+  {
+    "name": "pdfmanagement",
+    "revision": "80541"
+  },
+  {
+    "name": "pdfpages",
+    "revision": "78558"
+  },
+  {
+    "name": "pdftex",
+    "revision": "79618"
+  },
+  {
+    "name": "pdftex.x86_64-linux",
+    "revision": "78082"
+  },
+  {
+    "name": "pdftexcmds",
+    "revision": "79461"
+  },
+  {
+    "name": "pgf",
+    "revision": "79866"
+  },
+  {
+    "name": "philokalia",
+    "revision": "45356"
+  },
+  {
+    "name": "piechartmp",
+    "revision": "19440"
+  },
+  {
+    "name": "plain",
+    "revision": "75712"
+  },
+  {
+    "name": "platex",
+    "revision": "80015"
+  },
+  {
+    "name": "platex-tools",
+    "revision": "72097"
+  },
+  {
+    "name": "platex.x86_64-linux",
+    "revision": "67315"
+  },
+  {
+    "name": "polyglossia",
+    "revision": "80238"
+  },
+  {
+    "name": "psfrag",
+    "revision": "15878"
+  },
+  {
+    "name": "pslatex",
+    "revision": "79618"
+  },
+  {
+    "name": "psnfss",
+    "revision": "79618"
+  },
+  {
+    "name": "pspicture",
+    "revision": "15878"
+  },
+  {
+    "name": "ptex",
+    "revision": "77830"
+  },
+  {
+    "name": "ptex-base",
+    "revision": "64072"
+  },
+  {
+    "name": "ptex-fonts",
+    "revision": "64330"
+  },
+  {
+    "name": "ptex.x86_64-linux",
+    "revision": "78022"
+  },
+  {
+    "name": "ptext",
+    "revision": "77682"
+  },
+  {
+    "name": "ragged2e",
+    "revision": "79618"
+  },
+  {
+    "name": "rcs",
+    "revision": "15878"
+  },
+  {
+    "name": "refcount",
+    "revision": "79461"
+  },
+  {
+    "name": "repere",
+    "revision": "79906"
+  },
+  {
+    "name": "rerunfilecheck",
+    "revision": "79461"
+  },
+  {
+    "name": "revtex",
+    "revision": "67271"
+  },
+  {
+    "name": "roex",
+    "revision": "45818"
+  },
+  {
+    "name": "roundrect",
+    "revision": "39796"
+  },
+  {
+    "name": "rsfs",
+    "revision": "15878"
+  },
+  {
+    "name": "sansmath",
+    "revision": "79371"
+  },
+  {
+    "name": "scheme-basic",
+    "revision": "54191"
+  },
+  {
+    "name": "scheme-infraonly",
+    "revision": "54191"
+  },
+  {
+    "name": "scheme-minimal",
+    "revision": "54191"
+  },
+  {
+    "name": "scheme-small",
+    "revision": "79943"
+  },
+  {
+    "name": "section",
+    "revision": "20180"
+  },
+  {
+    "name": "seminar",
+    "revision": "77682"
+  },
+  {
+    "name": "sepnum",
+    "revision": "20186"
+  },
+  {
+    "name": "setspace",
+    "revision": "77682"
+  },
+  {
+    "name": "shapes",
+    "revision": "42428"
+  },
+  {
+    "name": "shtthesis",
+    "revision": "62441"
+  },
+  {
+    "name": "simple-resume-cv",
+    "revision": "43057"
+  },
+  {
+    "name": "simple-thesis-dissertation",
+    "revision": "43058"
+  },
+  {
+    "name": "slideshow",
+    "revision": "15878"
+  },
+  {
+    "name": "splines",
+    "revision": "15878"
+  },
+  {
+    "name": "stringenc",
+    "revision": "79461"
+  },
+  {
+    "name": "suanpan",
+    "revision": "15878"
+  },
+  {
+    "name": "subfig",
+    "revision": "79618"
+  },
+  {
+    "name": "svn-prov",
+    "revision": "79618"
+  },
+  {
+    "name": "symbol",
+    "revision": "77161"
+  },
+  {
+    "name": "synctex",
+    "revision": "66203"
+  },
+  {
+    "name": "synctex.x86_64-linux",
+    "revision": "78082"
+  },
+  {
+    "name": "tagpdf",
+    "revision": "80553"
+  },
+  {
+    "name": "tetragonos",
+    "revision": "49732"
+  },
+  {
+    "name": "tex",
+    "revision": "77830"
+  },
+  {
+    "name": "tex-gyre",
+    "revision": "68624"
+  },
+  {
+    "name": "tex-ini-files",
+    "revision": "78524"
+  },
+  {
+    "name": "tex.x86_64-linux",
+    "revision": "77900"
+  },
+  {
+    "name": "tex4ebook",
+    "revision": "78132"
+  },
+  {
+    "name": "tex4ebook.x86_64-linux",
+    "revision": "37771"
+  },
+  {
+    "name": "tex4ht",
+    "revision": "80383"
+  },
+  {
+    "name": "tex4ht.x86_64-linux",
+    "revision": "77900"
+  },
+  {
+    "name": "texlive-common",
+    "revision": "80601"
+  },
+  {
+    "name": "texlive-en",
+    "revision": "79177"
+  },
+  {
+    "name": "texlive-msg-translations",
+    "revision": "80618"
+  },
+  {
+    "name": "texlive-scripts",
+    "revision": "80617"
+  },
+  {
+    "name": "texlive-scripts-extra",
+    "revision": "78162"
+  },
+  {
+    "name": "texlive-scripts-extra.x86_64-linux",
+    "revision": "71749"
+  },
+  {
+    "name": "texlive-scripts.x86_64-linux",
+    "revision": "64356"
+  },
+  {
+    "name": "texlive.infra",
+    "revision": "80616"
+  },
+  {
+    "name": "texlive.infra.x86_64-linux",
+    "revision": "70811"
+  },
+  {
+    "name": "textcase",
+    "revision": "77682"
+  },
+  {
+    "name": "textpath",
+    "revision": "15878"
+  },
+  {
+    "name": "threeddice",
+    "revision": "20675"
+  },
+  {
+    "name": "thumbpdf",
+    "revision": "79461"
+  },
+  {
+    "name": "thumbpdf.x86_64-linux",
+    "revision": "8601"
+  },
+  {
+    "name": "times",
+    "revision": "77161"
+  },
+  {
+    "name": "tipa",
+    "revision": "79618"
+  },
+  {
+    "name": "tlshell",
+    "revision": "78053"
+  },
+  {
+    "name": "tlshell.x86_64-linux",
+    "revision": "45015"
+  },
+  {
+    "name": "tocvsec2",
+    "revision": "77682"
+  },
+  {
+    "name": "tools",
+    "revision": "79234"
+  },
+  {
+    "name": "translator",
+    "revision": "77682"
+  },
+  {
+    "name": "transparent",
+    "revision": "79461"
+  },
+  {
+    "name": "ttfutils",
+    "revision": "77830"
+  },
+  {
+    "name": "ttfutils.x86_64-linux",
+    "revision": "77900"
+  },
+  {
+    "name": "typehtml",
+    "revision": "17134"
+  },
+  {
+    "name": "ucharcat",
+    "revision": "78415"
+  },
+  {
+    "name": "ucharclasses",
+    "revision": "77682"
+  },
+  {
+    "name": "uhc",
+    "revision": "16791"
+  },
+  {
+    "name": "ulem",
+    "revision": "78931"
+  },
+  {
+    "name": "underscore",
+    "revision": "79618"
+  },
+  {
+    "name": "undolabl",
+    "revision": "77682"
+  },
+  {
+    "name": "unicode-bidi",
+    "revision": "77682"
+  },
+  {
+    "name": "unicode-data",
+    "revision": "80380"
+  },
+  {
+    "name": "unicode-math",
+    "revision": "78251"
+  },
+  {
+    "name": "unimath-plain-xetex",
+    "revision": "72498"
+  },
+  {
+    "name": "uniquecounter",
+    "revision": "79461"
+  },
+  {
+    "name": "unisugar",
+    "revision": "22357"
+  },
+  {
+    "name": "uplatex",
+    "revision": "80015"
+  },
+  {
+    "name": "uplatex.x86_64-linux",
+    "revision": "52800"
+  },
+  {
+    "name": "upquote",
+    "revision": "77682"
+  },
+  {
+    "name": "uptex",
+    "revision": "77830"
+  },
+  {
+    "name": "uptex-base",
+    "revision": "77840"
+  },
+  {
+    "name": "uptex-fonts",
+    "revision": "74119"
+  },
+  {
+    "name": "uptex.x86_64-linux",
+    "revision": "78022"
+  },
+  {
+    "name": "url",
+    "revision": "77682"
+  },
+  {
+    "name": "wadalab",
+    "revision": "42428"
+  },
+  {
+    "name": "xcjk2uni",
+    "revision": "54958"
+  },
+  {
+    "name": "xcolor",
+    "revision": "77682"
+  },
+  {
+    "name": "xdvi",
+    "revision": "79618"
+  },
+  {
+    "name": "xdvi.x86_64-linux",
+    "revision": "77900"
+  },
+  {
+    "name": "xebaposter",
+    "revision": "75290"
+  },
+  {
+    "name": "xechangebar",
+    "revision": "77682"
+  },
+  {
+    "name": "xecjk",
+    "revision": "80059"
+  },
+  {
+    "name": "xecolor",
+    "revision": "77682"
+  },
+  {
+    "name": "xecyr",
+    "revision": "77682"
+  },
+  {
+    "name": "xeindex",
+    "revision": "77682"
+  },
+  {
+    "name": "xelatex-dev",
+    "revision": "79947"
+  },
+  {
+    "name": "xelatex-dev.x86_64-linux",
+    "revision": "53999"
+  },
+  {
+    "name": "xesearch",
+    "revision": "77682"
+  },
+  {
+    "name": "xespotcolor",
+    "revision": "77682"
+  },
+  {
+    "name": "xetex",
+    "revision": "80015"
+  },
+  {
+    "name": "xetex-devanagari",
+    "revision": "34296"
+  },
+  {
+    "name": "xetex-itrans",
+    "revision": "55475"
+  },
+  {
+    "name": "xetex-pstricks",
+    "revision": "17055"
+  },
+  {
+    "name": "xetex-tibetan",
+    "revision": "28847"
+  },
+  {
+    "name": "xetex.x86_64-linux",
+    "revision": "77966"
+  },
+  {
+    "name": "xetexconfig",
+    "revision": "45845"
+  },
+  {
+    "name": "xetexfontinfo",
+    "revision": "15878"
+  },
+  {
+    "name": "xetexko",
+    "revision": "77682"
+  },
+  {
+    "name": "xetexref",
+    "revision": "73885"
+  },
+  {
+    "name": "xevlna",
+    "revision": "77682"
+  },
+  {
+    "name": "xfrac",
+    "revision": "77682"
+  },
+  {
+    "name": "xits",
+    "revision": "55730"
+  },
+  {
+    "name": "xkeyval",
+    "revision": "77682"
+  },
+  {
+    "name": "xltxtra",
+    "revision": "77682"
+  },
+  {
+    "name": "xpatch",
+    "revision": "77682"
+  },
+  {
+    "name": "xpinyin",
+    "revision": "80459"
+  },
+  {
+    "name": "xstring",
+    "revision": "77682"
+  },
+  {
+    "name": "xunicode",
+    "revision": "77682"
+  },
+  {
+    "name": "xurl",
+    "revision": "77682"
+  },
+  {
+    "name": "zapfding",
+    "revision": "77161"
+  },
+  {
+    "name": "zbmath-review-template",
+    "revision": "59693"
+  },
+  {
+    "name": "zhmetrics",
+    "revision": "79618"
+  },
+  {
+    "name": "zhmetrics-uptex",
+    "revision": "40728"
+  },
+  {
+    "name": "zhnumber",
+    "revision": "80458"
+  }
+]

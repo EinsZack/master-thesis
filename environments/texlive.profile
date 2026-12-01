@@ -1,0 +1,12 @@
+selected_scheme scheme-small
+TEXDIR /root/projects/master-thesis/.tools/texlive/2026
+TEXMFCONFIG /root/projects/master-thesis/.cache/texmf-config
+TEXMFVAR /root/projects/master-thesis/.cache/texmf-var
+TEXMFHOME /root/projects/master-thesis/.tools/texmf-home
+TEXMFLOCAL /root/projects/master-thesis/.tools/texlive/texmf-local
+TEXMFSYSCONFIG /root/projects/master-thesis/.tools/texlive/2026/texmf-config
+TEXMFSYSVAR /root/projects/master-thesis/.tools/texlive/2026/texmf-var
+binary_x86_64-linux 1
+instopt_adjustpath 0
+tlpdbopt_install_docfiles 0
+tlpdbopt_install_srcfiles 0

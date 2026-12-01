@@ -1,0 +1,20 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/d9okxo","index":1,"layout":{"id":"ly/50nqdo7a","name":"Blank"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/zix43md4","kind":"shape","position":{"left":760,"top":245,"width":100,"height":0},"geometry":"straightConnector1","lineColor":"#167D8D","lineWidth":2.5},
+{"id":"sh/yh4nahcj","kind":"shape","position":{"left":340,"top":245,"width":100,"height":0},"geometry":"straightConnector1","lineColor":"#167D8D","lineWidth":2.5},
+{"id":"sh/2xkfy1k3","kind":"textbox","position":{"left":55,"top":32,"width":1170,"height":62},"text":"从 FedFlas 的并行加速，扩展到移动期间的配置选择","style":{"fontSize":40,"typeface":"Noto Sans CJK SC","color":"#17364A","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/p0vy9gje","kind":"shape","position":{"left":55,"top":110,"width":1170,"height":1.5},"geometry":"rect","fillColor":"#C9D7DF","lineWidth":0},
+{"id":"sh/ozmx0b29","kind":"textbox","position":{"left":55,"top":673,"width":1110,"height":24},"text":"FedFlas529.pdf 第3–8页；当前初稿第3–4章；第一研究点基线分析.md","style":{"fontSize":15,"typeface":"Noto Sans CJK SC","color":"#657784","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/futg361c","kind":"textbox","position":{"left":1180,"top":673,"width":50,"height":24},"text":"02","style":{"fontSize":16,"typeface":"Noto Sans CJK SC","color":"#657784","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/utkfu1kr","kind":"textbox","position":{"left":60,"top":145,"width":1140,"height":40},"text":"继承：Fused-Layer 将 Middle 分成空间路径，利用本地与多个 ES","style":{"fontSize":28,"typeface":"Noto Sans CJK SC","color":"#167D8D","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/hwby5gji","kind":"shape","position":{"left":60,"top":205,"width":280,"height":80},"geometry":"rect","fillColor":"#EEF5F7","lineColor":"#C9D7DF","lineWidth":1.2},
+{"id":"sh/gv2xwb2x","kind":"textbox","position":{"left":72,"top":215,"width":256,"height":64},"text":"分割粒度 s\n路径计算量、halo","style":{"fontSize":24,"typeface":"Noto Sans CJK SC","color":"#17364A","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/zqxgfq1w","kind":"shape","position":{"left":440,"top":205,"width":320,"height":80},"geometry":"rect","fillColor":"#EEF5F7","lineColor":"#C9D7DF","lineWidth":1.2},
+{"id":"sh/yp4f65kb","kind":"textbox","position":{"left":452,"top":215,"width":296,"height":64},"text":"节点分配 X\n计算并行与资源竞争","style":{"fontSize":24,"typeface":"Noto Sans CJK SC","color":"#17364A","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/kj65crup","kind":"shape","position":{"left":860,"top":205,"width":360,"height":80},"geometry":"rect","fillColor":"#EEF5F7","lineColor":"#C9D7DF","lineWidth":1.2},
+{"id":"sh/lkfm5wva","kind":"textbox","position":{"left":872,"top":215,"width":336,"height":64},"text":"融合与梯度重构\n保持一次训练计算正确","style":{"fontSize":24,"typeface":"Noto Sans CJK SC","color":"#17364A","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/cfm587ud","kind":"shape","position":{"left":60,"top":325,"width":1160,"height":1.5},"geometry":"rect","fillColor":"#C9D7DF","lineWidth":0},
+{"id":"sh/xgvm1cvy","kind":"textbox","position":{"left":60,"top":354,"width":1140,"height":40},"text":"移动新增：一次决策要覆盖上传、回传和反向传播的全过程","style":{"fontSize":28,"typeface":"Noto Sans CJK SC","color":"#167D8D","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/ad4n6hcn","kind":"textbox","position":{"left":65,"top":417,"width":1140,"height":145},"text":"位置变化：同一条路径的上传与回传可能经历不同速率。\nAP 切换：无线暂停发生在哪个阶段，决定是否阻塞关键路径。\n服务域离开：必须在所有必要终端可服务时完成本次任务。","style":{"fontSize":28,"typeface":"Noto Sans CJK SC","color":"#25394A","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/bed4z2d8","kind":"textbox","position":{"left":60,"top":611,"width":1160,"height":50},"text":"研究问题：依据历史移动信息，联合决定分成几条路径、各节点承担几条。","style":{"fontSize":24,"typeface":"Noto Sans CJK SC","color":"#167D8D","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

@@ -1,0 +1,64 @@
+{
+  "created_at_utc": "2026-10-13T11:11:16.781967+00:00",
+  "entries": [
+    {
+      "source_host": "server",
+      "source": "/root/projects/mfed/第一个研究点/FedFlas529.pdf",
+      "target": "materials/research-1/fedflas.pdf",
+      "sha256": "117912b96914831f73092ab1dc7ab2cdadc4063923ad1467feb2da18bdf1858c"
+    },
+    {
+      "source_host": "server",
+      "source": "/root/projects/mfed/docs/方法与数学建模.md",
+      "target": "materials/research-3/method-20261013.md",
+      "sha256": "eca64574010f04c92b14b5a7b90845e4d66496dc1732ee12dee22271c2893a59"
+    },
+    {
+      "source_host": "server",
+      "source": "/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/研究点实验报告.md",
+      "target": "materials/research-3/report-20261013.md",
+      "sha256": "aec3d143b60823765f20f75f6a1346c5e91785c5ece9f90059790f5c02517eff"
+    },
+    {
+      "source_host": "server",
+      "source": "/root/projects/mfed/code/runs/latest_thesis_report.json",
+      "target": "materials/research-3/latest-thesis-report-20261013.json",
+      "sha256": "cc56e53bd24585eb5957bbdba29a6d3e7823fa67ad9bdc923f87fd6fa2bdae8e"
+    },
+    {
+      "source_host": "server",
+      "source": "/root/projects/mfed/code/runs/latest_thesis_verified.json",
+      "target": "materials/research-3/latest-thesis-verified-20261013.json",
+      "sha256": "a158436495261cf46dea8c76c65137d0448781e21499f6a73867fc130c8915d5"
+    },
+    {
+      "source_host": "server",
+      "source": "/root/projects/mfed/code/runs/latest_thesis_native.json",
+      "target": "materials/research-3/latest-thesis-native-20261013.json",
+      "sha256": "03cd2fc5b3d30483afa847c2cd8aea63fbf177c8c0a402291e4452529defd715"
+    },
+    {
+      "source_host": "Mac read-only reference",
+      "source": "/Users/eins/研三上/第三个研究点/第二个研究点/StateSpec__INFOCOM__副本/revise.pdf",
+      "target": "materials/research-2/statespec-20260727.pdf",
+      "sha256": "a5c54954a197472439ce1f322fadb741d27cb9d09e28a191553ce416d81f4b4c"
+    },
+    {
+      "source_host": "Mac read-only reference",
+      "source": "/Users/eins/研二下/中期/硕士论文中期报告_面向边缘异构环境的深度模型协同训练与推理加速机制研究.pdf",
+      "target": "materials/historical/midterm-20260522.pdf",
+      "sha256": "557230d180b85b91251b0fa049b38e1bf4841b3911d1c8ed077345e9d379ca42"
+    },
+    {
+      "source_host": "Mac read-only reference",
+      "source": "/Users/eins/研二上/开题/2024263049_LWXTBG.pdf",
+      "target": "materials/historical/proposal.pdf",
+      "sha256": "8df897b191c6783ef0a9fde6c5cfb5bdd03afa4ac0f5681217e0f337df3e421f"
+    }
+  ],
+  "notes": [
+    "FedFlas matched server and supplied Mac SHA-256 before copy.",
+    "Server StateSpec 0723 differs; user-supplied 0727 final imported into new thesis path without overwriting earlier server paper.",
+    "Research3 snapshots do not replace authoritative immutable runs."
+  ]
+}

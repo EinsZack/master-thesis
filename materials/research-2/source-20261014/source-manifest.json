@@ -1,0 +1,99 @@
+{
+  "entries": [
+    {
+      "source_host": "Mac read-only supplied project",
+      "source": "/Users/eins/研三上/第三个研究点/第二个研究点/StateSpec__INFOCOM__副本/revise.tex",
+      "target": "materials/research-2/source-20261014/source-revise.tex",
+      "sha256": "0761ab494d89927bbee53eba711534d33b12da0d687ffaa4d5077c9496136993",
+      "bytes": 97298
+    },
+    {
+      "source_host": "Mac read-only supplied project",
+      "source": "/Users/eins/研三上/第三个研究点/第二个研究点/StateSpec__INFOCOM__副本/reference.bib",
+      "target": "materials/research-2/source-20261014/source-reference.bib",
+      "sha256": "37083cfdacc6e5300405fcca73e83eb4463df0055d49cfaa45202725a8249429",
+      "bytes": 17081
+    },
+    {
+      "source_host": "Mac read-only supplied project",
+      "source": "/Users/eins/研三上/第三个研究点/第二个研究点/StateSpec__INFOCOM__副本/v3PaperPic/reports/EXPERIMENT_METHODOLOGY.md",
+      "target": "materials/research-2/source-20261014/methodology.md",
+      "sha256": "2f26928c7b464bae81393472acc6febbcef6cdf8b5e9e069d65f4d5fc778afc4",
+      "bytes": 4749
+    },
+    {
+      "source_host": "Mac read-only supplied project",
+      "source": "/Users/eins/研三上/第三个研究点/第二个研究点/StateSpec__INFOCOM__副本/pic/method/methodv2.pdf",
+      "target": "materials/research-2/source-20261014/method.pdf",
+      "sha256": "09660754502e132cea31d0acad6ffdaffcd2d9c8451decca76847c7f092b3b4d",
+      "bytes": 741441
+    },
+    {
+      "source_host": "Mac read-only supplied project",
+      "source": "/Users/eins/研三上/第三个研究点/第二个研究点/StateSpec__INFOCOM__副本/pic/intro/fig1v4.pdf",
+      "target": "materials/research-2/source-20261014/coupling.pdf",
+      "sha256": "bcb1748639c02cbb885ce3a5955314d3bd4f02161e8719ea5e0c07bd5824746e",
+      "bytes": 598735
+    },
+    {
+      "source_host": "Mac read-only supplied project",
+      "source": "/Users/eins/研三上/第三个研究点/第二个研究点/StateSpec__INFOCOM__副本/pic/experiment/ablation.png",
+      "target": "materials/research-2/source-20261014/ablation.png",
+      "sha256": "ad784505e623077862cd4cb29d9df84e533808bd557b7631203be234c9ce113f",
+      "bytes": 112618
+    },
+    {
+      "source_host": "Mac read-only supplied project",
+      "source": "/Users/eins/研三上/第三个研究点/第二个研究点/StateSpec__INFOCOM__副本/pic/experiment/budget_sensitivity.png",
+      "target": "materials/research-2/source-20261014/budget.png",
+      "sha256": "ac1d9a6ab1491dd653047c28cfd88decd5a44ba452a2a55fe394cc2267a97311",
+      "bytes": 193361
+    },
+    {
+      "source_host": "Mac read-only supplied project",
+      "source": "/Users/eins/研三上/第三个研究点/第二个研究点/StateSpec__INFOCOM__副本/pic/experiment/networklatency/fig5_network_goodput.pdf",
+      "target": "materials/research-2/source-20261014/network-goodput.pdf",
+      "sha256": "2ab78b2db9ea6052e339713c3b8a7380cd2ac224dd19b9effb59b68052e6d600",
+      "bytes": 26548
+    },
+    {
+      "source_host": "Mac read-only supplied project",
+      "source": "/Users/eins/研三上/第三个研究点/第二个研究点/StateSpec__INFOCOM__副本/pic/experiment/networklatency/fig5_network_round_latency.pdf",
+      "target": "materials/research-2/source-20261014/network-latency.pdf",
+      "sha256": "c1949425c60bc0493f01ce9e0f072b3887dd2f35319586624eea3c6455a45928",
+      "bytes": 27689
+    },
+    {
+      "source_host": "Mac read-only supplied project",
+      "source": "/Users/eins/研三上/第三个研究点/第二个研究点/StateSpec__INFOCOM__副本/pic/experiment/stragglerstress/fig6_straggler_goodput.pdf",
+      "target": "materials/research-2/source-20261014/straggler-goodput.pdf",
+      "sha256": "5527ee7690888865e81a6ead9a37e23972c6c629d1cdd367c4d94a47fb934777",
+      "bytes": 27269
+    },
+    {
+      "source_host": "Mac read-only supplied project",
+      "source": "/Users/eins/研三上/第三个研究点/第二个研究点/StateSpec__INFOCOM__副本/pic/experiment/stragglerstress/fig6_straggler_tail_gap.pdf",
+      "target": "materials/research-2/source-20261014/straggler-tail-gap.pdf",
+      "sha256": "3e9de68f3c0a922b23bc616390d6c3104eb919cef03cd60d46062e4b4a144c8e",
+      "bytes": 27961
+    },
+    {
+      "source_host": "Mac read-only supplied project",
+      "source": "/Users/eins/研三上/第三个研究点/第二个研究点/StateSpec__INFOCOM__副本/pic/experiment/scorer_calibration/figures/scorer_calibration.pdf",
+      "target": "materials/research-2/source-20261014/scorer.pdf",
+      "sha256": "b742c1ee1199773dcf5f31c87e74afa00cbee749ca056b713904b9db450d2894",
+      "bytes": 34785
+    },
+    {
+      "source_host": "Mac read-only supplied project",
+      "source": "/Users/eins/研三上/第三个研究点/第二个研究点/StateSpec__INFOCOM__副本/pic/experiment/fig7_scalability_heatmap_only_preview.pdf",
+      "target": "materials/research-2/source-20261014/scalability.pdf",
+      "sha256": "d1d65727c49b841c828a656ab7732e8c766eeb902603d6a435ac9641611492b9",
+      "bytes": 44626
+    }
+  ],
+  "notes": [
+    "Figure paths selected from revise.tex corresponding to the user-supplied 2026-07-27 revise.pdf; text and numerical results were cross-checked against that PDF.",
+    "Plots retained as supplied; no experiment rerun and no numerical points fabricated."
+  ]
+}

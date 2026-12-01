@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-14",
+  "chapter": "/root/projects/master-thesis/plan/drafts/20261014/ch04.tex",
+  "chapter_sha256": "34b1baa7233d3bd9d2d5491d67d5041cd9e477e50e08693db4e8624b38bd5a5f",
+  "chinese_characters": 9349,
+  "sections": 8,
+  "tables": 6,
+  "figures": 5,
+  "algorithms": 1,
+  "compile_status": "success",
+  "compile_pdf": "/root/projects/master-thesis/build/runs/draft-ch04-20261014-r3/check-ch04.pdf",
+  "pdf_sha256": "eab6536d21216baae6acc663228406fe0fd5c12a7d542322cecba6d11a278196",
+  "compile_log": "/root/projects/master-thesis/logs/build/draft-ch04-20261014-r3.log",
+  "pdf_pages": 16,
+  "content_pages": 15,
+  "visual_checks": "16-page contact sheet; full-size tables/page8 and results/page11/page13; all 5 source images independently inspected",
+  "expected_unresolved": "external chapter3 refs and 4 bib keys absent from independent chapter check; root agent final full build must resolve",
+  "source_manifest": "materials/research-3/current-20261014/source-manifest.json",
+  "additional_sources": [
+    "predictor-selection-source.json",
+    "native-provenance-sources.json"
+  ],
+  "experiments_rerun": false,
+  "experiment_project_modified": false
+}

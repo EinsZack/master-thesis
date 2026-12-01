@@ -1,0 +1,9 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/wesu9k","index":12,"layout":{"id":"ly/3ydcv2h4","name":"Blank"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/2t4nytwj","kind":"textbox","position":{"left":60,"top":34,"width":1150,"height":65},"text":"实验结果与调度开销","style":{"fontSize":44,"typeface":"Noto Sans CJK SC","color":"#17364A","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/pwv698fu","kind":"shape","position":{"left":60,"top":112,"width":1160,"height":2},"geometry":"rect","fillColor":"#C9D7DF","lineWidth":0},
+{"id":"sh/ovm503e9","kind":"textbox","position":{"left":60,"top":669,"width":1100,"height":25},"text":"依据：研究点实验报告、paired_effects及native_metrics","style":{"fontSize":16,"typeface":"Noto Sans CJK SC","color":"#607383","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/fqdo3yxs","kind":"textbox","position":{"left":1178,"top":669,"width":40,"height":25},"text":"13","style":{"fontSize":16,"typeface":"Noto Sans CJK SC","color":"#607383","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"tb/ne1gnq1g","kind":"table","position":{"left":60,"top":158,"width":1160,"height":270},"text":"统一10ms的任务完成数\t强静态\t移动情景调度\t池内真实未来\n新用户 batch4，B=2秒\t188/198\t188/198\t188/198\n新用户 batch16，B=8秒\t193/198\t193/198\t193/198\n用户CV batch16，B=8秒\t565/590\t566/590\t566/590","rows":4,"cols":4},
+{"id":"sh/1sv65ofy","kind":"textbox","position":{"left":65,"top":465,"width":1140,"height":163},"text":"风险搜索中位：Python 1.09 / 1.51秒 → 加速后12.80 / 16.14ms\n计入加速后的搜索耗时：完成数186/198与193/198\n强静态已接近池内上限；当前尚未获得稳定净收益","style":{"fontSize":28,"typeface":"Noto Sans CJK SC","color":"#25394A","alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

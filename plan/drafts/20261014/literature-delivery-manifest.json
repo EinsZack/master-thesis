@@ -1,0 +1,61 @@
+{
+  "date": "2026-10-14",
+  "root": "/root/projects/master-thesis/plan/drafts/20261014",
+  "chapters": {
+    "ch01.tex": {
+      "chars": 6299,
+      "chinese_chars": 4191,
+      "unique_citations": 35,
+      "missing_citations": []
+    },
+    "ch02.tex": {
+      "chars": 11576,
+      "chinese_chars": 6198,
+      "unique_citations": 28,
+      "missing_citations": []
+    }
+  },
+  "bibliography_entries": 51,
+  "external_english_entries": 43,
+  "cnki_theses": 6,
+  "author_provided_manuscripts": 2,
+  "biber_validation": "parsed; one expected missing date/year warning for undated FedFlas manuscript",
+  "files": [
+    {
+      "file": "ch01.tex",
+      "sha256": "7864703f8a1f0c113c6d3c0c0d3652648664ec7dbd897239a0982961cc080134"
+    },
+    {
+      "file": "ch02.tex",
+      "sha256": "e185dc989f81c47513898388519321ed091d37fdf904e03c6a6d8b3b953b276d"
+    },
+    {
+      "file": "reference.bib",
+      "sha256": "e7e1cd29f86faf1fb89b0e0bb535ac0b1ae21f68ab9a4fa6816e711566472051"
+    },
+    {
+      "file": "literature.bib",
+      "sha256": "e7e1cd29f86faf1fb89b0e0bb535ac0b1ae21f68ab9a4fa6816e711566472051"
+    },
+    {
+      "file": "literature-audit.md",
+      "sha256": "c7ae1e94204582256b3df5f5c5de6609b20551834b03de13be7d074a3d8ba5f7"
+    },
+    {
+      "file": "literature-audit.json",
+      "sha256": "c61058c829b8e838995d6f7ed072c26779d1f3b6d5d9f296133b999989c74571"
+    },
+    {
+      "file": "文献调研与知网学位论文参考.md",
+      "sha256": "2e8d98bafee046c1204d379a80fbfb51fb596740f20f900d903749878b740bb5"
+    },
+    {
+      "file": "文献元数据核验记录.md",
+      "sha256": "c7ae1e94204582256b3df5f5c5de6609b20551834b03de13be7d074a3d8ba5f7"
+    },
+    {
+      "file": "文献元数据核验记录.json",
+      "sha256": "c61058c829b8e838995d6f7ed072c26779d1f3b6d5d9f296133b999989c74571"
+    }
+  ]
+}

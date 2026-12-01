@@ -1,0 +1,494 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,xeCJK,amsmath,amssymb,geometry,booktabs,tabularx,array,enumitem,xcolor,graphicx,fancyhdr,hyperref,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\geometry{left=22mm,right=22mm,top=20mm,bottom=20mm}
+\setmainfont{Times New Roman}[Path=/root/projects/master-thesis/latex/fonts/,UprightFont=times.ttf,BoldFont=timesbd.ttf]
+\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}\setCJKmonofont{Noto Sans CJK SC}
+\definecolor{navy}{HTML}{17364A}\definecolor{teal}{HTML}{167D8D}\definecolor{rust}{HTML}{AA513B}\definecolor{pale}{HTML}{EEF5F7}
+\hypersetup{colorlinks=true,urlcolor=navy,linkcolor=navy,pdftitle={考虑节点移动性的任务分割与并行调度：建模与算法详解},pdfauthor={}}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\renewcommand{\baselinestretch}{1.13}
+\setlist{nosep,leftmargin=1.6em,itemsep=4pt}\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 考虑节点移动性的任务分割与并行调度}\fancyhead[R]{\small 建模与算法详解}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}
+\newcommand{\page}[1]{\clearpage\section*{#1}}\newcommand{\key}[1]{\textbf{#1}}
+\newcommand{\src}[1]{\vfill{\small\color{gray}依据：#1。完整来源和版本记录见第19页。}}
+\newcommand{\one}{\mathbf{1}}
+\newenvironment{algorithm}[1]{\par\medskip\hrule\vspace{6pt}\textbf{#1}\par\vspace{4pt}\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=5pt]}{\end{enumerate}\vspace{6pt}\hrule\medskip}
+\tikzset{n/.style={draw=teal!45,fill=pale,rounded corners=1pt,align=center,minimum height=11mm,text width=33mm,font=\small},arr/.style={-{Stealth[length=2mm]},thick,teal}}
+\begin{document}
+{\LARGE\bfseries 考虑节点移动性的任务分割与并行调度}\\[9pt]
+{\large FedFlas 移动扩展：建模、调度流程与算法详解}\\[7pt]
+导师技术讨论说明文档\qquad 2026年11月5日
+\section*{1\quad 研究背景与动机}
+FedFlas是一个基于Fused-Layer技术的多节点任务分割与并行加速调度框架。它将Cut与Fusion之间的模型中段按空间区域分成路径，再分配到终端本地或多个边缘服务器执行。前向融合与反向梯度重构保持计算语义；路径数与节点分配共同决定并行度、通信量和负载。
+
+引入终端移动后，同一次训练任务中的Cut上传、Fusion回传、Fusion梯度上传和Cut梯度返回可能处于不同位置、速率与接入点。某条路径计算较快，不代表它的结果能够及时返回；更多路径可以增加并行机会，也会增加重叠输入、共享链路竞争和同步等待。终端离开服务域还会使尚未完成的任务失去当前执行条件。
+
+因此，本研究的主体是\key{考虑真实节点移动性的任务分割与并行调度}。一次决策必须具体回答：\key{每个终端分成多少条路径、各执行节点承担哪些路径，以及这些配置在后续移动期间能否完成任务、需要多长时间。}
+
+\begin{center}
+\begin{tikzpicture}[node distance=13mm]
+\node[n] (a) {Fused-Layer划分\\路径工作量与消息};
+\node[n,right=of a] (b) {节点分配\\共享资源竞争};
+\node[n,right=of b] (c) {移动期间执行\\同步与任务完成};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);
+\end{tikzpicture}
+\end{center}
+
+相对上一研究点，本次深入体现在三个技术层次：任务模型把每种分割转换为FLOP、字节、内存和完整依赖图；移动模型把轨迹转换为时变接入、切换暂停与服务截止；决策方法在共同的移动情景中回放候选配置，并联合选择分割粒度和节点分配。原FedFlas采用GWPPO，本工程采用有限候选情景回放，二者求解器不能混称。
+
+\key{研究定位。} 完整同步训练步是一次并行任务的完成判据，服务截止是移动带来的约束。历史预测为分割调度提供执行条件，预测器本身并非研究主体。本说明逐条对应现有实现，没有增加训练、仿真或未实现的新机制。
+\src{S1第3至4章；S2；S3；S10；对应PPT第1至2页}
+
+\page{2\quad 系统实体、观测与联合决策变量}
+\key{系统。} 终端集合$\mathcal C$移动，服务器集合$\mathcal E$及AP固定；每个终端保存Prefix和Suffix，中段Middle路径可在本地或ES上运行。无线接入变化后，经同一骨干继续访问原ES。组内终端、数据批次、模型版本、Cut/Fusion位置和初始缓存状态在任务释放时固定。
+
+\key{策略输入。} 释放时刻$t_0$的已收到历史$H_{t_0}$、公共预算$B$、模型profile、节点算力与内存、AP及骨干参数、参与组和缓存状态。真实未来GPS和真实离域时刻只由评价执行器读取，不提供给策略。终端在决策耗时$d$内继续移动。
+
+\key{联合配置。} 定义
+\begin{equation}
+a=(\boldsymbol s,\boldsymbol X),\qquad
+s_c\in\{1,\ldots,5\},\quad x_{ci}\in\mathbb Z_{\ge0},\quad\sum_{i=0}^{E}x_{ci}=s_c .
+\end{equation}
+$x_{c0}$为本地路径数，其后槽位依次为ES0、ES1等。路径按空间序号，先分配$x_{c0}$条到本地，再分配后续各槽位对应数量。记该确定映射为$\pi_c(p)$。例如$s_c=3$、$\boldsymbol x_c=(1,1,1)$分别把路径0、1、2分配到本地、ES0、ES1。
+
+路径数改变划分粒度、每条路径的感受野和消息大小；分配向量改变计算负载、网络消息去向和资源排队。调度器不直接搜索各任务启动时刻，启动、暂停和完成时刻由依赖图与FIFO资源规则产生。因此，\key{分割与分配是优化变量，具体时间表是配置在移动执行条件下的结果。}
+
+\key{当前搜索边界。} Cut/Fusion及输出行划分规则固定；不搜索任意网络层、任意不等长空间边界、任务优先级或步内状态迁移。路径在本步内维持原执行节点。当前“节点移动”具体对应ED移动，尚未建模移动ES或移动中继。
+
+\key{单位。} 计算任务工作量以FLOP计、节点容量以FLOP/s计；消息大小以B计，链路参数以bit/s给出，执行前除以8。时间统一以秒表示。不能将模型参数字节与激活消息字节混入同一未定义的代价项。
+\src{S3；S7的contracts、candidates、window、tasks；对应PPT第3页}
+
+\page{3\quad 空间路径划分与梯度重构}
+设Fusion输出高为$H$，选择$s$条路径时，以
+\begin{equation}
+b_p=\lfloor pH/s\rfloor,\quad O_p=[b_p,b_{p+1}),\quad p=0,\ldots,s-1
+\end{equation}
+确定连续输出条带。要求每个$O_p$非空、两两不交且并集为$[0,H)$。路径输入$U_p$由其完整感受野反推，可以重叠；不能在路径边界丢弃halo。
+
+记$R_p$为从完整Cut激活$A$中抽取$U_p$的线性索引算子，路径前向为$Y_p=f_p(R_pA;W)$。完整输出与梯度重构为
+\begin{align}
+Y&=\operatorname{Concat}_pY_p,\\
+g_{W,c}&=\sum_{p=0}^{s_c-1}g_{W,cp},\\
+g_{A,c}&=\sum_{p=0}^{s_c-1}R_p^{\mathsf T}g_{A,cp}.
+\end{align}
+$R_p^{\mathsf T}$把局部输入梯度放回原Cut坐标，重叠位置累加。来自同一终端不同路径的参数梯度应求和，不应平均；跨终端等batch的平均在共享阶段处理。
+
+\begin{center}
+\begin{tikzpicture}[node distance=14mm]
+\node[n] (u0) {$U_0$，完整感受野};\node[n,below=of u0] (u1) {$U_1$，完整感受野};
+\node[n,right=of u0] (p0) {Middle路径0};\node[n,right=of u1] (p1) {Middle路径1};
+\node[n,right=of p0] (o0) {$O_0$，互斥输出};\node[n,right=of p1] (o1) {$O_1$，互斥输出};
+\draw[arr] (u0)--(p0);\draw[arr] (p0)--(o0);\draw[arr] (u1)--(p1);\draw[arr] (p1)--(o1);
+\end{tikzpicture}
+\end{center}
+
+\key{为什么工作量必须逐路径计算。} 完整感受野使通信输入可能重复；多层中段还可能重复计算halo内中间激活。正确性来自输出覆盖与梯度重构，性能则要按每条路径的实际张量与算子计算，不能把整段FLOP、内存或输入字节直接除以$s$。
+\src{S1第3章；S2；S5、S6；S7的模型与profile；对应PPT第4页}
+
+\page{4\quad 训练模型及profile的计算口径}
+\key{LeNet变体。} 输入MNIST $32\times32$，采用dense-C3、Tanh、AvgPool，参数总数61,706。Cut为$N\times6\times14\times14$；Middle为$6\to16$的$5\times5$卷积、Tanh及$2\times2$池化；Fusion为$N\times16\times5\times5$；Suffix为$400\to120\to84\to10$。这不是1998年原始稀疏C3的逐算子复刻。
+
+\key{AlexNet变体。} CIFAR-10调整至$224\times224$，无groups、dropout为0、10类输出。Cut为$N\times192\times13\times13$，Middle为conv3至conv5及ReLU，Fusion为$N\times256\times13\times13$。三层卷积对应3行halo，最多使用5条路径。
+
+\key{消息字节。} 每元素$b$字节，路径输入、输出的张量尺寸给出
+\begin{align}
+D_p^{\rm cut}&=bN C_{\rm cut}H_p^{\rm cut}W_{\rm cut},\\
+D_p^{\rm fusion}&=bN C_{\rm out}H_p^{\rm out}W_{\rm out}.
+\end{align}
+Cut激活与Cut梯度大小相等，Fusion激活与Fusion梯度大小相等。这四类消息逐条加入DAG。中段参数梯度的归约及广播独立计费。
+
+\key{计算FLOP。} LeNet单个卷积路径按MAC=2 FLOP计费：
+\begin{equation}
+F_p^{\rm FP}=2N C_{\rm out}H_p^{\rm conv}W^{\rm conv}C_{\rm in}k^2,
+\qquad F_p^{\rm BP}=2F_p^{\rm FP}.
+\end{equation}
+反向的2倍系数对应输入梯度和权重梯度MAC工作量。profile还记录Prefix前向/反向、Suffix前反向及SGD更新，SGD按每参数2 FLOP。
+
+这是一套\key{形状导出的工作量口径}：LeNet未计bias、Tanh、pool、loss、重构及kernel/传输启动开销；它不是从真实移动终端测得的逐算子时延。AlexNet多层halo应按实际中间张量逐层计入，不能照搬LeNet“分割后前向总FLOP不变”的特例。
+
+\key{数值正确性与时延评价分开。} PyTorch真实张量运行用于验证一至两步的输出、梯度和共享更新；调度评分只读取profile与任务图，不会为每个候选、每条移动情景重新训练一次网络。
+\src{S5、S6；S7的profiling/lenet.py与AlexNet profile；对应PPT第5至6页}
+
+\page{5\quad LeNet两路径算例：从划分得到实际代价}
+取$N=4$、float32、$s=2$、$\boldsymbol x=(0,1,1)$。路径0分配ES0，路径1分配ES1；这是尺寸推导示例，与后文真实日志案例的配置不同。
+
+LeNet的Fusion高为5；输出条带$[a,b)$对应Cut行区间$[2a,2b+4)$。因此
+\[
+O_0=[0,2),\quad U_0=[0,8),\qquad
+O_1=[2,5),\quad U_1=[4,14).
+\]
+Cut输入的第4至7行由两条路径分别读取，重叠共4行。
+
+\key{路径0。} Cut为$4\times6\times8\times14$，大小10,752 B；Fusion为$4\times16\times2\times5$，大小2,560 B。卷积输出高4、宽10，前向FLOP为
+\[
+2\times4\times16\times4\times10\times6\times25=768,000,
+\]
+反向为1,536,000 FLOP。
+
+\key{路径1。} Cut为$4\times6\times10\times14$，大小13,440 B；Fusion为$4\times16\times3\times5$，大小3,840 B。卷积输出高6，前向为1,152,000 FLOP，反向为2,304,000 FLOP。
+
+两路径Cut上传量为24,192 B，完整Cut为18,816 B，增加比例为
+\[
+\frac{24,192-18,816}{18,816}=28.57\%.
+\]
+四类消息的端到端载荷和为
+\[
+2\big[(10,752+13,440)+(2,560+3,840)\big]=61,184\ \mathrm B.
+\]
+中段参数为2,416个，float32的一份参数梯度$P=9,664$ B，归约与广播消息另计。端到端载荷不是执行日志的累计链路字节：同一消息经过无线与骨干时会分别消耗链路字节。
+
+\key{对分割决策的含义。} 本例增加路径没有改变Middle前向总FLOP 1,920,000，却增加了Cut通信量；分配到两个ES可获得计算并行，但无线与骨干仍共享。因此最终收益必须由完整任务时序评价，不能只比较总算力或路径数。
+\src{S7的profiling/lenet.py；对应PPT第6页；本页为明确标识的算例}
+
+\page{6\quad 内存可行性：实际预约约束}
+令$\mathcal H(a)$为至少承接一条路径的节点集合，$A_{cp}$为路径的保守激活内存预约，$P$为一份Middle参数的字节数。所有“终端--执行节点”部分梯度份数为
+\begin{equation}
+Q(a)=\sum_{c\in\mathcal C}\big|\{\pi_c(p):p=0,\ldots,s_c-1\}\big|.
+\end{equation}
+同一终端的多条路径在同一节点执行，先节点内求和，只贡献一份参数梯度。节点$i$的预约量为
+\begin{align}
+M_i(a)={}&\one_{i\in\mathcal C}M_i^{\rm client}
++\sum_{c,p:\pi_c(p)=i}A_{cp}
++2P\one_{i\in\mathcal H(a)}\nonumber\\
+&+\one_{i=e_0}(Q(a)+1)P
+\ \le\ \overline M_i .
+\end{align}
+$M_i^{\rm client}$只向终端加入本地状态；$2P$为每个模型持有节点的参数及梯度；协调节点ES0还需接收各份部分梯度并保留归约工作区，即使没有路径分配到ES0也必须预约。
+
+LeNet的路径激活预约为
+\[
+A_p=4b\left(n_p^{\rm cut}+2n_p^{\rm conv}+n_p^{\rm fusion}\right),
+\]
+其中$n$为张量元素数，系数4覆盖张量、梯度及传输副本的保守同时持有。它不是逐时刻分配器峰值测量。
+
+以前页两ES例为例，$A_0=135,168$ B、$A_1=192,000$ B，$Q=2$、$P=9,664$ B。终端状态955,472 B，ES0预约
+\[
+135,168+2\times9,664+3\times9,664=183,488\ \mathrm B,
+\]
+ES1预约$192,000+2\times9,664=211,328$ B。需逐节点与实际配置容量比较，不只检查全系统内存总和。
+
+\key{在算法中的位置。} 先枚举路径数和整数分配，再构造确定路径映射，累计上述预约量；任一节点超容量就删除候选。过滤后实际候选数可以小于预设上限。若候选池为空，拒绝该次任务，拒绝仍进入完成率分母。
+\src{S7的policies/candidates.py::memory\_usage；对应PPT第7页}
+
+\page{7\quad 轨迹、接入速率、切换与共同截止}
+\key{位置与AP。} 公开GPS点间按时间线性插值得到$\boldsymbol z_c(t)=(x_c(t),y_c(t))$。主服务域为$1000\times1000$ m，AP覆盖是边长250 m的不重叠方格。由位置所在半开矩形确定$a_c(t)$；AP边界与服务域越界时刻按轨迹交点处理。
+
+对于中心$(m_x,m_y)$、半宽$(h_x,h_y)$的AP，定义
+\begin{align}
+\delta_a(\boldsymbol z)&=\min\!\left(1,\max\!\left\{\frac{|x-m_x|}{h_x},\frac{|y-m_y|}{h_y}\right\}\right),\\
+R_c(t)&=R^{\rm peak}_{a_c(t)}\left[1-(1-\eta_{a_c(t)})\delta_{a_c(t)}(\boldsymbol z_c(t))\right].
+\end{align}
+AP峰值交替为10/7 Mbps，边缘比例为0.5/0.4，骨干100 Mbps。该距离速率函数是声明的网络假设；GeoLife提供GPS，不提供本实验的无线链路实测数据。
+
+\key{切换规则。} 在AP变化时刻$t_h$，该终端的无线服务暂停0.3 s：
+\begin{equation}
+\mu_c^{\rm radio}(t)=
+\begin{cases}
+0,&t\in[t_h,t_h+0.3)\text{或无覆盖},\\
+R_c(t)/8,&\text{其余情况}.
+\end{cases}
+\end{equation}
+暂停不清零已传字节；恢复后传剩余字节。原ES继续持有状态并计算，切换不会自动触发模型或激活迁移。若切换发生在没有无线任务的计算阶段，不能无条件给总耗时加0.3 s。
+
+\key{服务截止。} $\tau_c(Z)$为情景$Z$中终端首次离开服务域的时刻，整个固定参与组的共同截止为
+\begin{equation}
+D(Z)=\min\{t_0+B,\min_{c\in\mathcal C}\tau_c(Z)\}.
+\end{equation}
+所有必需终端共同完成一次同步任务，故任一终端首先离域会结束本次尝试。真实$D$只由评价器持有；策略只在预测情景中计算对应的$\widehat D$。
+\src{S7的mobility/access.py与trajectory.py；对应PPT第8页}
+
+\page{8\quad 共享资源与任务执行的数学表达}
+把配置$a$展开为有向无环图$G_a=(V_a,E_a)$。任务$j$包含工作量$W_j$、类型、资源拥有者与前驱集合。计算任务使用所属节点资源，传输任务使用当前AP或共同骨干；零工作量屏障只表达依赖。
+
+定义$r_j$为前驱全部完成的就绪时刻，$f_j$为完成时刻：
+\begin{equation}
+r_j=\max\!\left(t_0+d,\max_{k\in\operatorname{pred}(j)}f_k\right).
+\end{equation}
+令$u_j(t)\in\{0,1\}$表示此时是否获得服务，$\rho_j(t)$为任务当前占用的资源。资源不能超卖：
+\begin{equation}
+u_j(t)=0\ (t<r_j),\qquad
+\sum_{j:\rho_j(t)=r}u_j(t)\le1\quad\forall r,t.
+\end{equation}
+每个ED/ES是独立计算资源；同AP的上下行共享一份无线容量；全部骨干任务共享一份半双工容量。不同资源上的任务可以同时执行。
+
+剩余工作量与完成时刻写为
+\begin{align}
+w_j(t)&=W_j-\int_{t_0+d}^{t}u_j(v)\mu_j(v)\,\mathrm dv,\\
+f_j&=\inf\{t:w_j(t)\le0\}.
+\end{align}
+计算时$\mu_j=f_{\rm node}$，单位FLOP/s；传输时为链路B/s。移动会改变无线任务的$\rho_j$与$\mu_j$，切换暂停期间$u_j\mu_j=0$。任务在资源上等待时，剩余量不变。
+
+\key{FIFO的准确规则。} 每次事件推进后，按“就绪时刻、建图序号”排列所有可执行任务，每个资源选择首个速率非零的任务。相同任务无需每次重新排到队尾。AP变化后，资源重新关联；不假定整条路径从头到尾独占一个节点或一条链路。
+
+这组积分式描述模型语义。实现将无线速率在积分小区间内冻结，并在AP边界、轨迹折点、切换结束和任务完成处推进；计算完成采用剩余量/速率的精确事件。队列等待、同步等待和切换影响已进入执行过程，不能再重复加一个经验等待常数。
+\src{S7的simulation/engine.py与scoring.py；对应PPT第9、18页}
+
+\page{9\quad 完整任务图与共享更新依赖}
+每个终端先执行Prefix前向，释放各路径的Cut上传与Middle前向。收齐所有Fusion输出后执行Suffix前向及反向；随后各路径上传Fusion梯度并执行Middle反向。每条路径的四类消息都独立保留。
+
+\begin{center}
+\begin{tikzpicture}[node distance=9mm and 12mm]
+\node[n] (a) {Prefix前向};\node[n,right=of a] (b) {Cut上传\\Middle前向};\node[n,right=of b] (c) {全部Fusion返回\\Suffix前反向};
+\node[n,below=of b] (d) {Fusion梯度上传\\Middle反向};
+\node[n,below left=10mm and 9mm of d] (e) {Cut梯度全返回\\重构及Prefix反向};
+\node[n,below right=10mm and 9mm of d] (f) {节点内参数梯度和\\ES0共享归约};
+\node[n,below=of e] (g) {终端本地更新};\node[n,below=of f] (h) {广播\\中段持有节点更新};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)|-(d);\draw[arr] (d)--(e);\draw[arr] (d)--(f);\draw[arr] (e)--(g);\draw[arr] (f)--(h);\draw[arr,rust] (f)--node[midway,below=4pt,fill=white,inner sep=2pt,font=\scriptsize]{归约也是本地更新前驱}(g);
+\end{tikzpicture}
+\end{center}
+
+参数共享先在每终端、每执行节点内求路径和，再由协调ES0收齐并按等batch平均：
+\begin{equation}
+g_{c,i}=\sum_{p:\pi_c(p)=i}g_{W,cp},\qquad
+\bar g_W=\frac1{|\mathcal C|}\sum_c\sum_i g_{c,i}.
+\end{equation}
+各中段持有节点等待广播后更新$W^+=W-\alpha\bar g_W$。\key{本地更新等待Prefix反向与共享归约完成，不等待广播；最终屏障同时等待所有本地更新和全部中段更新。}
+
+ED到ES消息展开为无线加骨干，ES到ED展开为骨干加无线，ES间只占骨干；同源同目的仅保留零字节依赖。冷缓存时，所需中段参数上传全部完成后才释放Prefix前向。全组屏障通过才增加1次有效更新；失败时记录部分工作，但不记有效step。这是仿真逻辑提交语义，不宣称真实系统已有事务回滚协议。
+\src{S7的simulation/tasks.py::build\_tasks；对应PPT第10至11页}
+
+\page{10\quad 统一优化目标与可行域}
+定义$\mathcal A$为通过模型支持、整数分配和节点内存检查的候选集合。对于配置$a$及移动情景$Z$，在固定FIFO规则下得到全组最终屏障时间$f_{\rm step}(a,Z,d)$；不能完成时视为$+\infty$。成功指标为
+\begin{equation}
+Y(a,Z,d)=\one\{f_{\rm step}(a,Z,d)\le D(Z)\}.
+\end{equation}
+依赖、资源容量和服务率约束通过任务回放满足。优化器不把$r_j$、$u_j$作为可自由调整的决策变量。
+
+为了使早离域失败不被误判为更快，截尾损失为
+\begin{equation}
+L_B(a,Z,d)=\begin{cases}f_{\rm step}(a,Z,d)-t_0,&Y=1,\\B,&Y=0.\end{cases}
+\end{equation}
+成功耗时包含从释放开始的决策等待；失败与拒绝使用公共预算$B$计损失。实际停止时刻、已耗FLOP和链路字节另外记录。
+
+共同预测情景为$\Omega=\{(q_\omega,\widehat Z^\omega)\}_{\omega=1}^S$，先对每个情景回放整个组，再加权：
+\begin{align}
+\widehat P(a)&=\sum_{\omega=1}^Sq_\omega Y(a,\widehat Z^\omega,d),\\
+\widehat L(a)&=\sum_{\omega=1}^Sq_\omega L_B(a,\widehat Z^\omega,d),\\
+a^\star&=\arg\min_{a\in\mathcal A}\big(-\widehat P(a),\widehat L(a),\operatorname{index}(a)\big).
+\end{align}
+按词典序先最大化成功权重，再最小化截尾耗时，最后由索引打破并列。代码对前两项保留12位小数以处理浮点误差。不能用“先平均各终端耗时再取最大值”替代整组回放。
+
+\key{解释性算例。} $B=4$ s，两情景权重0.6、0.4；A分别1 s成功、失败，则$(\widehat P,\widehat L)=(0.6,2.2)$；B分别2.5 s、3.5 s成功，则为$(1,2.9)$。当前目标选择B。该例仅解释目标，不是实验结果。
+
+有限搜索只给出\key{共同候选池内、经验情景目标下}的最优配置，不推出真实成功概率保证。记录的$\text{FLOP}+8\times\text{bytes}$工作量代理不参与当前选择目标。
+\src{S7的policies/window.py；对应PPT第12页}
+
+\page{11\quad 预测器：历史特征、近邻与权重}
+\key{训练库和在线观测。} 移动窗口包含120 s历史与60 s后续覆盖。训练用户建立特征与后续位移库，验证用户选参，确认面板用户不进入训练。在线观察只到最后已收到GPS采样。
+
+在最近$h\in\{10,30\}$秒内，用最小二乘估计二维速度：
+\begin{equation}
+\widehat{\boldsymbol v}_h=
+\frac{\sum_{n\in I_h}(t_n-\bar t)(\boldsymbol z_n-\bar{\boldsymbol z})}
+{\sum_{n\in I_h}(t_n-\bar t)^2}.
+\end{equation}
+不足两个有效点或分母为零时，该速度回退为零。五维特征为
+\begin{equation}
+\boldsymbol f=(v_{10}^x,v_{10}^y,v_{30}^x,v_{30}^y,
+\|\boldsymbol v_{10}\|-\|\boldsymbol v_{30}\|).
+\end{equation}
+第五维是速度模长差，不是二维速度差的两个分量。
+
+尺度只使用训练库标准差，逐维设置下限0.5。对训练条目$j$，使用标准化均方距离：
+\begin{align}
+\sigma_\ell&=\max(\operatorname{std}_{\rm train}(f_\ell),0.5),\\
+d_j&=\frac15\sum_{\ell=1}^{5}\left(\frac{f_\ell-f_{j\ell}}{\sigma_\ell}\right)^2.
+\end{align}
+稳定排序后取最近$k$条，权重为
+\begin{equation}
+q_j=\frac{(1+d_j)^{-1}}{\sum_{m\in N_k}(1+d_m)^{-1}},\qquad j\in N_k.
+\end{equation}
+这些是相似度产生的经验情景权重，不把它们解释为已校准的真实条件概率。
+
+\key{具体选参。} 验证集比较$k\in\{1,3,5,9\}$和$\lambda\in\{0,0.5,1\}$，评价未来2/8/20 s的AP类别Brier分数，类别包括域外。主确认面板选择$k=9,\lambda=1$。Brier用于验证预测超参数；任务配置最终仍由完整任务回放的成功权重与耗时选择。
+\src{S7的prediction/kinematic.py；对应PPT第14页}
+
+\page{12\quad 轨迹残差与多终端联合情景}
+设$\boldsymbol z_{\rm last}$为最后观测位置，$\mathrm{age}=t_0-t_{\rm last}$，训练近邻$j$在未来$u$时刻的相对位移为$\Delta\boldsymbol z_j(u)$。预测轨迹为
+\begin{align}
+\widehat{\boldsymbol z}_j(u)={}&\boldsymbol z_{\rm last}+\boldsymbol v_{10}(\mathrm{age}+u)\nonumber\\
+&+\lambda\big[\Delta\boldsymbol z_j(u)-\boldsymbol v_{j,10}u\big],\qquad0\le u\le B.
+\end{align}
+前两项是当前速度外推，括号内是相似历史窗口相对其自身恒速轨迹的残差。训练库只存$u=0,1,2,4,8,12,20,30,45,60$ s的位移，之间线性插值；当前支持$0<B\le60$ s。
+
+单终端直接保留每条近邻轨迹及原权重。多终端用边缘独立假设构造9个有界联合情景，不枚举全部$k^{|\mathcal C|}$组合。
+\begin{algorithm}{联合情景构造（对应Library.forecast）}
+\item 对各终端$c$，计算近邻轨迹$\{(q_{cj},\widehat Z_{cj})\}$。
+\item 初始化随机种子613；为每个$c$独立生成$\{0,\ldots,8\}$的置换$\sigma_c$。
+\item 对$\omega=0,\ldots,8$，设$v_{c\omega}=(\sigma_c(\omega)+0.5)/9$。
+\item 按累计权重选$j_{c\omega}=\min\{j:\sum_{m\le j}q_{cm}\ge v_{c\omega}\}$。
+\item 联合情景$\widehat Z^\omega=(\widehat Z_{c,j_{c\omega}})_{c\in\mathcal C}$，赋权$q_\omega=1/9$。
+\item 保留所有域外情景，在各情景内重新计算共同截止并回放整组。
+\end{algorithm}
+
+独立排列避免强制每个终端使用相同的近邻排名。它是有限分层抽样的产品边缘近似，没有建模同行、同车等相关移动。离域情景不能删除后重新归一，否则会把完成风险系统性压低。
+
+\key{输入到调度器的内容。} 预测输出的是一组随时间变化的二维轨迹与权重；AP、无线速率、切换区间、截止时刻均在情景执行世界中由这些轨迹推导。它不直接输出“最优ES”，也不把位置预测误差直接作为调度目标。
+\src{S7的prediction/kinematic.py::Library.forecast；对应PPT第15页}
+
+\page{13\quad Algorithm 1：候选生成与内存过滤}
+每个终端的单体选项为
+\[
+\mathcal O=\{(s,\boldsymbol x):s\text{被profile支持},\ \boldsymbol x\in\mathbb Z_{\ge0}^{E+1},\ \textstyle\sum_i x_i=s\}.
+\]
+两个ES、最多5路径时
+\begin{equation}
+|\mathcal O|=\sum_{s=1}^{5}\binom{s+2}{2}=55,\qquad
+|\mathcal A_{\rm full}|=55^{|\mathcal C|}.
+\end{equation}
+当前多终端规模采用128个共同候选上限，候选池生成不读取测试未来轨迹或该窗口成功结果。
+
+\begin{algorithm}{Algorithm 1\quad CandidatePool(profile, env, K=128)}
+\item 枚举模型支持的$s$，递归枚举总和为$s$的$E+1$项非负整数组合，组成$\mathcal O$。
+\item 若$|\mathcal O|^{|\mathcal C|}\le K$，令$L=\mathcal O^{|\mathcal C|}$，即完整笛卡尔积。
+\item 否则先令$L=\{(o,\ldots,o):o\in\mathcal O\}$，保留所有终端采用同一选项的同构配置。
+\item 使用固定种子613，从$\mathcal O$中为各终端独立抽取选项；配置未出现过则加入$L$，直至$|L|=K$。
+\item 将每个配置转换为确定路径映射$\pi_c(p)$，按第6页公式累计每节点内存预约。
+\item 若任一节点超过容量，删除该配置；其余按生成顺序形成$\mathcal A$。
+\item 若$\mathcal A$为空，返回拒绝；否则输出$\mathcal A$。
+\end{algorithm}
+
+\key{映射的具体例子。} $s=4,\boldsymbol x=(1,2,1)$时，路径0在本地，路径1和2在ES0，路径3在ES1。算法枚举的是路径数量分配，不是任意路径置换，因此不能声称覆盖所有潜在放置映射。
+
+\key{可比较性。} 强静态、当前位置、恒速、移动情景调度和真实未来参考共享候选池、模型profile和执行资源。同构加混合只是候选池构造规则，不是额外学习算法；过滤之后实际池可少于128。池内穷举并不意味着多终端全空间最优。
+\src{S7的window.py::pool、candidates.py::compositions；对应PPT第16页}
+
+\page{14\quad Algorithm 2：分割与分配的情景选择}
+\begin{algorithm}{Algorithm 2\quad ChoosePartitionAndPlacement}
+\item 输入历史$H_{t_0}$、公开预算$B$、profile、环境资源、缓存和固定参与组。
+\item 用历史预测器构造一次共同情景集$\Omega$；用Algorithm 1生成$\mathcal A$。
+\item 为每个情景建立执行世界$\mathrm{World}_\omega$：推导AP变化、切换暂停、速率与截止$D_\omega$。
+\item 对每个候选$a\in\mathcal A$，只构建一次完整任务图$G_a=\mathrm{BuildTasks}(a)$，初始化$P_a=L_a=0$。
+\item 对每个$(q_\omega,\widehat Z^\omega)$，运行Algorithm 3，得到完整组结果$r_{a\omega}$。
+\item 累计$P_a\leftarrow P_a+q_\omega\one[r_{a\omega}\text{完成}]$。
+\item 完成时累加$q_\omega(f_{\rm step}-t_0)$，失败时累加$q_\omega B$至$L_a$。
+\item 设置$\mathrm{key}_a=(-\mathrm{round}(P_a,12),\mathrm{round}(L_a,12),\mathrm{index}(a))$。
+\item 选择词典序最小的$a^\star$，输出各终端路径数和节点分配。
+\item 用真实轨迹执行该固定配置，记录完成判据、停止时刻、剩余任务、已耗FLOP与链路字节。
+\end{algorithm}
+
+\key{循环中的复用。} 同一决策的全部候选共享$\Omega$；每候选任务图在其所有情景间复用；情景的接入与边界信息也可预先建立。每条情景的资源队列和剩余工作量独立初始化，不在候选之间继承已完成任务。
+
+\key{评分器与执行器。} 评分阶段只返回成功、损失及资源统计，避免保存大量事件片段；正式执行阶段保存完整事件与资源工作片段。二者保持同一FIFO、任务图和移动边界语义，并有逐案例一致性核验。C++版本加速评分和数据访问，不改变预测、候选池或目标。
+
+\key{复杂度的实际来源。} 每次决策最多评价$K\times S$次任务图。单终端为55个候选、主设置9情景，多终端最多128个候选、9个联合情景；每次回放还取决于任务数、积分区间和移动边界数。不能把调度开销忽略为一个与配置规模无关的常数。
+\src{S7的window.py::evaluate/choose、tasks.py、scoring.py；对应PPT第13、17页}
+
+\page{15\quad Algorithm 3：FIFO任务图回放}
+\begin{algorithm}{Algorithm 3\quad RolloutFIFO($G_a$, World, $d$)}
+\item 初始化$t=\min(D,t_0+d)$；所有任务剩余量$w_j=W_j$，完成集为空。
+\item 递归完成“前驱全完成且$w_j=0$”的任务和屏障，更新下游就绪时刻。
+\item 若全图完成，返回成功；若$t\ge D$，返回失败与尚未完成任务。
+\item 更新AP、切换状态及当前积分小区间内的无线速率。
+\item 按（就绪时刻，建图序号）遍历可执行任务，每个计算、AP或骨干资源选首个速率非零任务，形成活动集$\mathcal J$。
+\item 选择下个时刻$t^+$：截止、移动边界、积分刻度与活动任务完成时间中的最小值。
+\item 仅更新活动任务剩余量，令$t=t^+$，回到第2步。
+\end{algorithm}
+
+具体时钟推进公式为
+\begin{equation}
+t^+=\min\!\left\{D,t_{\rm boundary},t_{\rm tick},
+\min_{j\in\mathcal J}\left(t+\frac{w_j(t)}{\mu_j(t)}\right)\right\},
+\end{equation}
+\begin{equation}
+w_j(t^+)=\max\{0,w_j(t)-\mu_j(t)(t^+-t)\},\qquad j\in\mathcal J.
+\end{equation}
+任务正好完成时，代码直接消耗精确剩余量，避免浮点残差导致时钟不前进。$t_{\rm boundary}$包括AP边界、轨迹采样折点和切换结束；$t_{\rm tick}$控制区间内无线速率近似。
+
+\key{截止同刻规则。} 每轮先闭包完成零工作量任务，再判断截止，因此恰好在截止时完成的末尾更新及零工作量最终屏障可以被正确计入成功。没有活动计算但存在切换暂停的就绪无线任务时，推进到下一边界；没有活动任务且也没有可恢复无线任务则视为DAG死锁错误。
+
+\key{评分加速。} 无线任务不就绪时，评分器可以跳过不影响结果的无线积分刻度；仍保留真实移动边界及任务完成事件。该优化通过与保存日志的执行器核验，而不是靠跳过截止或资源竞争获得“更快”结果。
+\src{S7的engine.py与scoring.py；对应PPT第18页}
+
+\page{16\quad 真实日志中的一次完整调度}
+案例\texttt{e6173cc6d24ffc11f479ce4b}来自用户007，轨迹\texttt{20081207031035.plt:78}，区域07，LeNet batch16、预算8 s。窗口发生一次AP切换，无离域。强静态、恒速和风险策略均选候选3：$s=2,\boldsymbol x=(0,0,2)$，两条路径都放ES1。
+
+\key{可复核的完成时刻。} Prefix前向在1.578000 s完成；两条Fusion输出分别在1.860964 s和1.931290 s返回，随后Suffix前反向在4.288090 s完成。两条Middle反向分别在4.385201 s和4.487601 s完成。
+
+共享归约在4.492715 s完成，中段更新在4.493542 s完成；Cut梯度分别在4.506581 s和4.654271 s返回。Prefix反向等到全部Cut梯度，至7.790271 s结束，本地更新及全组屏障在7.839679 s完成。
+
+\begin{center}
+\begin{tikzpicture}[x=1.76cm,y=1cm,font=\scriptsize]
+\draw[->,gray] (0,0)--(8.15,0);\foreach \x in {0,2,4,6,8}{\draw[gray](\x,0)--(\x,-.08);\node[below]at(\x,-.08){\x s};}
+\fill[pale](6.514,.2)rectangle(6.814,1.28);
+\fill[teal](.01,.75)rectangle(1.578,1.1);\node[above]at(.8,1.1){Prefix前向};
+\fill[teal](1.9313,.75)rectangle(4.2881,1.1);\node[above]at(3.1,1.1){Suffix前反向};
+\fill[navy](4.6543,.75)rectangle(7.7903,1.1);\node[above]at(6.1,1.1){Prefix反向};
+\fill[rust](7.7903,.75)rectangle(7.8397,1.1);
+\draw[rust,thick](6.514,.25)--(6.814,.25);\node[below,rust]at(6.664,.25){切换暂停};
+\end{tikzpicture}
+\end{center}
+
+切换区间为6.513962--6.813962 s，处于Prefix反向计算阶段，此时路径无线传输已结束。\key{因此本例的切换暂停没有阻塞无线关键路径，也不应额外叠加0.3 s到完成时刻。} PPT另给出直接按资源片段画出的前向阶段放大图，可看到同ES两条路径计算串行，但计算与另一条路径通信发生重叠。
+
+固定单ES0配置$s=1,\boldsymbol x=(0,1,0)$在8 s截止时仍有Prefix反向和本地更新未完成，虽然已消耗约39,956,700 FLOP并传输403,456链路字节，也只能计0次有效更新。成功配置实际累计508,800链路字节，说明更少通信量并不自动等于更短完整耗时。
+
+这个案例解释分割、放置和队列的时序作用。三策略选同一配置，因此不构成预测增益证据；两路径同ES1，也不构成多ES同时计算的性能证明。
+\src{S9原始events与segments；对应PPT第19页}
+
+\page{17\quad 实验设置与现有结果}
+\key{数值验证。} LeNet和AlexNet在相同初始化与批次上对比未切分与显式消息分割的输出、损失、参数梯度、Cut/输入梯度及更新；两终端路径数由$(2,3)$变为$(5,1)$的两步共享更新也经过核验。AlexNet最大梯度差：CPU float64为$5.21\times10^{-18}$，GPU float32为$5.57\times10^{-7}$；两步共享更新差分别为$6.94\times10^{-18}$、$5.59\times10^{-9}$。86项回归检查通过。这些支持实现正确性，未扩展为完整训练收敛结论。
+
+\key{移动数据与条件。} 训练960窗/79用户，验证576窗/25用户，新用户确认198窗/9用户；另有五折用户交叉验证590窗/113用户，条件于预选地区。48条件包含6,068条窗口--条件记录与77,330条策略记录，跨条件复用窗口，不能称为6,068个独立移动样本。2/4/8终端是释放时刻对齐的构造并发。
+
+主LeNet资源为ED 2.4 MFLOP/s、ES 60/90 MFLOP/s，AP 10/7 Mbps，骨干100 Mbps，切换0.3 s，默认热缓存。GPS为公开真实轨迹，AP网络为声明假设，服务器标定面板仅为算力代理。
+
+\key{公平评价。} 各策略共用候选池、工作量、资源、初始状态和真实轨迹。强静态在验证集选固定配置；真实未来仅在同池内做离线信息价值诊断。统一10 ms决策耗时下：
+\begin{center}\small
+\begin{tabularx}{\textwidth}{L{48mm}XXX}
+\toprule 条件 & 强静态 & 移动情景调度 & 池内真实未来\\\midrule
+新用户batch4，$B=2$ s & 188/198 & 188/198 & 188/198\\
+新用户batch16，$B=8$ s & 193/198 & 193/198 & 193/198\\
+用户CV batch16，$B=8$ s & 565/590 & 566/590 & 566/590\\\bottomrule
+\end{tabularx}\end{center}
+
+两个新用户面板的强静态完成数已达到相同候选池的真实未来参考。用户CV增加1/590，但按用户整簇配对重采样的区间包含0。现有实验支持模型、执行和评价流程，\key{尚不支持预测带来稳定完成率净优势}。这一结论仅针对已评估样本、候选池和资源条件，不意味着所有移动场景下预测均无作用。
+\src{S4核心结果、paired\_effects；S5、S6；对应PPT第20至21页}
+
+\page{18\quad 求解开销、净收益与研究讨论}
+主比较设$d_{\rm main}=10$ ms用于比较配置质量，同时测量每次搜索墙钟$d_{\rm wall}$。随后固定原选择、使用原始真实轨迹，以
+\begin{equation}
+d_{\rm charged}=\max(10\ \mathrm{ms},d_{\rm wall})
+\end{equation}
+再次评价。该延迟从$t_0$开始消耗同一服务窗口，不能在选择完成后把预算重置。
+
+\key{已测得的开销。} 新用户batch4、2 s预算下，Python搜索中位1,091.81 ms，C++加速后12.80 ms，支付加速后开销的完成数186/198。batch16、8 s预算下，分别为1,511.46 ms和16.14 ms，支付后完成193/198。6,068案例的持留、恒速、风险三策略共18,204次选择与Python一致，说明加速保持决策语义。
+
+统一10 ms时，风险相对强静态的平均截尾耗时改善约6.3 ms和23.7 ms。它们不能与搜索中位耗时直接相减得到精确净增益，净效果必须查看计入实测耗时后的逐案例重放。8终端、8 s预算的风险搜索中位约0.801 s，规模增大后的求解成本仍需考虑。
+
+\key{当前在线流程的边界。} 选择固定后执行，搜索结束时没有再次采样、预测或滚动重规划。现有开销重放说明“原选择支付实际搜索时间”的效果，不能描述为已经完成滚动控制或步内动态迁移。
+
+\key{相对FedFlas的具体深入。}
+\begin{enumerate}
+\item 任务模型从空间路径扩展到逐路径FLOP、四类消息、共享梯度与更新依赖，明确何时形成可用结果。
+\item 资源模型由配置与当前资源扩展到整个轨迹期间的AP、时变速率、暂停、队列及可服务时间。
+\item 决策模型将候选分割与分配放在共同情景下评价，成功权重与含失败耗时都有对应公式和实现。
+\item 实验评价同时检查数值等价、强基线改进余量、事件时序以及求解开销，限定真实可支持的结论。
+\end{enumerate}
+
+\key{与导师讨论的问题。} 后续应先预定义“移动导致最优分割或节点分配改变”的资源和轨迹条件，并检验这些条件下是否存在足够改进余量，再判断预测收益能否覆盖求解成本。步内重分割、状态迁移与滚动重规划属于新增方法范围，需要独立设计与验证。
+\src{S4的native\_metrics及最终报告；S7；对应PPT第22至23页}
+
+\page{19\quad 来源、代码对应与复核方式}
+本文依据服务器当前初稿、前期建模与调研、源码及已冻结实验记录编制。本次只重写讨论材料，未改动论文主文、实验源码或既有运行证据，未追加训练和仿真。
+
+\small
+\begin{enumerate}[label=\textbf{S\arabic*.},leftmargin=2.8em,itemsep=7pt]
+\item \texttt{/root/projects/master-thesis/latex/content/thesis/graduate/chapters.tex}：第3章FedFlas，第4章移动扩展；2026-11-05读取快照。
+\item \texttt{/root/projects/mfed/第一个研究点/FedFlas529.pdf}：Fused-Layer、路径分割、并行调度与原GWPPO机制。
+\item \texttt{/root/projects/mfed/docs/方法与数学建模.md}：当前建模边界、移动情景及目标定义。
+\item \texttt{/root/projects/mfed/code/runs/analysis/20261013T085427-c248215d/}：研究点实验报告、metrics、paired\_effects、native\_metrics。
+\item \texttt{/root/projects/mfed/code/docs/LeNet模型与验收.md}。
+\item \texttt{/root/projects/mfed/code/docs/AlexNet模型与验收.md}。
+\item 源码根为\texttt{/root/projects/mfed/code/src/mfedflas/}。\newline 工作量：\texttt{profiling/lenet.py}；内存：\texttt{policies/candidates.py}。\newline 候选池与目标：\texttt{policies/window.py}。\newline 预测：\texttt{prediction/kinematic.py}；接入：\texttt{mobility/access.py}。\newline 任务图与回放：\texttt{simulation/tasks.py、engine.py、scoring.py}。
+\item \texttt{/root/projects/mfed/code/docs/论文基线对应与引用.md}及\newline\texttt{/root/projects/mfed/references/文献矩阵.md}：前期调研与基线适配边界。本文以已实现机制为准，不把思想适配描述为完整复现。
+\item 原始事件：\texttt{/root/projects/mfed/code/runs/analysis/20261013T075553-691a5f60/events/}下案例\texttt{e6173cc6d24ffc11f479ce4b.jsonl.gz}，候选1与3。原文件SHA-256：\newline\texttt{2141cd5d8acbeb2ece0bc9adb0e1ef6c68e53100f13a2cb15def8432d3a76ad1}。
+\item \texttt{/root/projects/mfed/docs/第一研究点基线分析.md}：上一工作与移动扩展的对应关系。
+\end{enumerate}
+\normalsize
+
+\key{本版新增的说明内容。} 逐任务资源积分、内存约束和算例、三段主要算法、联合情景构造、真实事件时间线；替换概述性表格。PPT中的图示均有明确模型或日志来源，公式源保存在\texttt{assets/equations.json}与TeX中，流程和算法使用可编辑PPT文本及形状。
+
+\key{证据保存。} 当前源码快照与哈希见\texttt{sources/current-manifest.json}，上一版完整来源快照保存在\texttt{sources/previous-evidence/}。时间线来自原始资源片段合并，见\texttt{assets/case-timeline.json}；合并仅用于展示，没有重新执行仿真。最终文件及验证记录见同目录\texttt{release-manifest.json}。
+\end{document}

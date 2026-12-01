@@ -1,0 +1,40 @@
+\documentclass[UTF8,fontset=fandol]{ctexart}
+\usepackage[a4paper,margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage{xurl}
+\setlength{\emergencystretch}{2em}
+\addbibresource{environment-smoke.bib}
+\title{硕士论文编译环境检查}
+\author{项目初始化}
+\date{2026年10月13日}
+\begin{document}
+\maketitle
+\section{中文与字体}
+简体中文：协同训练、边端推理、服务窗口、梯度重构。
+English text and numbers: LaTeX 2026, 1234567890.
+\section{数学公式与交叉引用}
+\begin{equation}
+g_c=\sum_{p=1}^{s_c}g_{c,p},
+\qquad \mathbb{E}[A]=\sum_{d\geq1}\Pr(A\geq d).
+\label{eq:smoke}
+\end{equation}
+公式~\eqref{eq:smoke} 用于检查数学字体及交叉引用，本页不构成论文研究结论。
+\begin{table}[ht]
+\centering
+\caption{编译链检查项}\label{tab:smoke}
+\begin{tabular}{ll}
+\toprule
+项目 & 预期结果\\
+\midrule
+中文 & 正常显示\\
+数学 & 正常显示\\
+引用 & 正常编号\\
+\bottomrule
+\end{tabular}
+\end{table}
+表~\ref{tab:smoke} 用于检查表格和引用。
+\section{参考文献}
+此处引用CTAN官方网站，仅测试Biber流程\cite{ctan-smoke}；不进入正式论文文献库。
+\printbibliography[title={测试参考文献}]
+\end{document}

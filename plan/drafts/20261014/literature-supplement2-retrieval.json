@@ -1,0 +1,37 @@
+[
+  {
+    "key": "eagle2024-pmlr",
+    "url": "https://proceedings.mlr.press/v235/li24bt.html",
+    "status": 200,
+    "bytes": 15788,
+    "sha256": "e6b2cc057935345679ed338d07e2c877a8f2ae35aed3cb0d71eb95178b505fff"
+  },
+  {
+    "key": "medusa2024-pmlr",
+    "url": "https://proceedings.mlr.press/v235/cai24b.html",
+    "status": 200,
+    "bytes": 18315,
+    "sha256": "93556608e78d8b69520806a807fff0518530c60c90d658007652b44da310f401"
+  },
+  {
+    "key": "dssd2025",
+    "url": "https://arxiv.org/abs/2507.12000",
+    "status": 200,
+    "bytes": 41654,
+    "sha256": "d44c7d1e1c701c712b7b2aa4e49628ae62e97e6d701176f3a1f0efefca8b946e"
+  },
+  {
+    "key": "goodspeed2026",
+    "url": "https://arxiv.org/abs/2512.09963",
+    "status": 200,
+    "bytes": 44642,
+    "sha256": "3602ee02dd36781df648ec3848fa966a7d770c0010989dea357f02495b0f5cc4"
+  },
+  {
+    "key": "timor2025-arxiv",
+    "url": "https://arxiv.org/abs/2405.14105",
+    "status": 200,
+    "bytes": 44311,
+    "sha256": "b53aac62957f3cf0e8bee09818377bc5579fb253af3f9968aaf677ef35f9cad5"
+  }
+]

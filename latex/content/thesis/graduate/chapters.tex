@@ -1,0 +1,1503 @@
+% 六章统一正文；2026-11-23 第二轮修订（第三至六章重写，第四章新实验）。
+\setlength{\tabcolsep}{6pt}% 模板封面将tabcolsep全局置0，此处恢复正文表格的默认列间距
+\chapter{绪论}
+\label{chap:01-introduction}
+
+\section{研究背景与意义}
+
+深度学习已广泛应用于图像识别、智能感知和语言生成等任务。随着模型能力和应用需求的发展，模型训练与推理所需的计算、存储及通信资源不断增长。集中式云计算能够提供较强的计算能力，但终端到云端的数据传输、网络波动和服务响应时延仍会影响应用体验。与此同时，移动终端、嵌入式设备及边缘服务器形成了分布广泛、能力差异明显的计算资源。边缘计算通过将部分计算与服务部署在靠近数据产生位置的节点，为低时延处理和就近协作提供了基础\cite{shi2016,satyanarayanan2017,mao2017}。如何组织这些资源共同完成深度模型计算，是边缘智能研究的重要问题。
+
+边缘智能不仅涉及将既有模型迁移至边缘设备，还涉及模型任务如何划分、计算在哪里执行，以及通信和同步如何协调\cite{zhou2019}。端边协同训练可以利用终端持有的数据与边缘服务器的计算能力；端边协同推理可以通过模型分割、候选生成和远端验证降低终端的计算压力。然而，边缘资源具有多维异构性：设备的处理器、内存和负载不同，链路带宽和接入关系不同，终端可持续获得服务的时间也不同。多个节点的标称算力之和，并不等于协同任务可以获得的有效算力。若任务依赖限制了并行执行，或通信和同步抵消了计算收益，新增资源仍可能无法降低端到端开销。
+
+训练与推理还具有不同的有效性要求。在训练中，各计算分支通常对应一次模型更新所必需的贡献，遗漏梯度、重复计入重叠区域或破坏前反向依赖，都会改变原计算语义；在推测解码中，草稿模型生成的候选token须经目标模型验证后才能推进输出，更多草稿节点并不必然产生更多被接受的token；在移动场景中，终端的接入位置不断变化，某台服务器此刻是就近节点、几十秒后可能就需要经过跨站回传才能到达，按某一时刻资源状态做出的划分与卸载决策会迅速失效。这些差异说明，协同机制应当从模型任务本身出发设计：对于训练，需要识别可并行的空间结构，并保证分布执行结果能够重构为完整更新；对于移动终端，需要让任务划分与卸载随接入位置的变化而持续调整；对于推理，需要把计算预算同候选内容的接受效用结合起来。本文围绕这些问题，研究面向异构边缘环境的深度模型协同训练与推理优化方法，以任务依赖、资源状态和有效结果之间的关系为共同分析线索。
+
+本研究具有两方面意义。在方法层面，空间路径划分与梯度重构使多台边缘服务器能够在保持计算语义的前提下并行承担同一次训练；移动感知的滚动重划分使这一能力延伸到终端持续移动的场景；系统与语义协同的推测解码则把有限推理预算更多地转化为被接受的输出。在系统层面，本文建立的包含计算、通信、同步和重配置开销的时延模型，为在异构、动态的边缘资源上组织深度模型计算提供了可操作的建模与调度工具。
+
+\section{国内外研究现状}
+\label{sec:intro-related}
+
+\subsection{协同训练与模型分割}
+
+联邦学习通过在参与设备上执行本地训练并聚合模型更新，减少将原始数据集中到服务器的需要。FedAvg采用本地更新与周期聚合的方式，为分布式数据上的模型训练提供了基础机制\cite{mcmahan2017}。但各设备的计算能力、数据分布和网络条件存在差异，完整模型训练会给资源受限终端带来较大负担，慢设备和统计异构也会影响同步训练的效率。相关综述将系统异构、统计异构、通信成本和隐私风险列为需要共同考虑的问题\cite{li2020survey,kairouz2021}。
+
+为减轻终端负担，分割学习将模型划分为终端侧和服务器侧部分，终端发送切分层激活，服务器执行后续前向计算并返回反向梯度\cite{gupta2018,vepakomma2018}。这种方式降低了终端执行完整模型的要求，同时引入了跨节点前反向通信和顺序依赖。SplitFed进一步结合分割学习与联邦聚合，使多个客户端能够参与分割训练\cite{thapa2022}；已有工作还从客户端选择、资源分配及非独立同分布数据处理等角度改善训练过程\cite{nishio2019,li2020fedprox,karimireddy2020}。国内学位论文也已围绕边缘训练形成相关研究主题，周于涛研究面向边缘计算的分布式深度学习优化，江雨虹研究边缘计算中的高效自适应联邦学习\cite{zhou2021thesis,jiang2021thesis}，体现了从边缘资源约束出发设计训练方法的需求。上述工作仍以单台服务器承担一个终端的服务器侧计算，尚未解决如何把这部分计算进一步分布到多台边缘服务器、以及分布执行后梯度如何正确重构的问题。
+
+模型分割在推理侧的研究为此提供了思路。Neurosurgeon研究了移动设备与云端之间的深度网络分割，体现了计算成本与中间数据传输之间的权衡\cite{kang2017}；分布式深度网络可以跨云、边缘和终端组织执行\cite{teerapittayanon2017}。面向多个资源受限节点，DeepThings研究分布式自适应推理，CoEdge研究异构边缘设备上的协同推理与工作负载划分\cite{deepthings2018,coedge2021}。这些方法表明，在模型层间划分之外，还可以利用特征图的空间结构释放并行度，并依据节点能力和链路状态调整负载。
+
+然而，推理中的空间划分不能直接搬到训练中。训练需要将损失对所有参数和中间激活的贡献传回前面的计算，卷积感受野导致的输入重叠在反向传播中具有明确的累加语义。将空间分块用于训练时，必须说明各输出区域是否完整覆盖、边界输入是否齐备，以及参数梯度和输入梯度如何重构。此外，划分得更细既能增加并行机会，也会增加边界数据、同步和调度成本，因而粒度与卸载位置需要联合决策。本文在上述研究基础上关注空间路径并行这一具体机制，将前向划分、反向贡献和路径卸载纳入同一训练过程，并明确结构并行与跨终端更新协作之间的区别。
+
+\subsection{移动边缘计算中的任务调度与服务持续性}
+
+移动边缘计算研究通常关注卸载决策、无线资源和服务部署之间的耦合。多用户卸载需要处理设备本地执行与远端计算的竞争关系\cite{chen2016offloading}，动态卸载还需要适应能量和系统状态变化\cite{mao2016offloading}。面向移动性，服务放置研究将用户运动同服务所在位置联系起来\cite{ouyang2018}。在国内学位研究中，舒畅关注移动边缘计算中的任务卸载及部署，张城关注边缘协作网络中的智能化计算卸载，梁晶语关注可靠性感知的系统建模与优化\cite{shu2021thesis,zhang2024thesis,liang2024thesis}。
+
+这些研究以独立任务或长期服务为对象，而空间路径训练中的一个训练步包含激活上传、服务器前向、融合、反向传播、梯度返回与共享更新等相互依赖的任务，且多个终端在服务器与回传链路上相互竞争。终端移动改变的是每条路径数据进入边缘网络的位置，进而改变各服务器的通信代价；调度需要在训练步的粒度上随时间调整路径数与卸载位置，并权衡调整本身的开销。现有工作尚未针对这一问题给出方案。
+
+\subsection{推测解码与边端协同推理}
+
+自回归语言模型逐token生成序列，当前输出会成为后续生成的条件。推测解码利用较小的草稿模型先生成候选，再由目标模型并行验证，以减少目标模型串行调用的次数。Leviathan等和Chen等提出的接受与修正机制，在满足相应条件时保持目标模型的输出分布\cite{leviathan2023,chen2023}。后续工作进一步改进候选的生成和验证组织：SpecInfer利用树形候选和树验证，Medusa采用多个解码头，EAGLE研究特征层面的预测，EAGLE-2引入动态草稿树，Sequoia研究可扩展的树结构与硬件适配\cite{specinfer2024,medusa2024,eagle2024,eagle22024,sequoia2024}。
+
+推测执行也可以结合分布式资源。DSI研究草稿与目标实例的时间重叠和并行组织\cite{timor2025}。面向边缘设备，草稿准备和上传成本、服务器批量验证以及设备间差异进一步影响收益，GoodSpeed将公平goodput和自适应推测执行结合，DSSD探索分布式分割推测解码\cite{goodspeed,dssd}。本文关注另一组耦合关系：服务器分配的候选预算决定设备能够构建何种前缀闭合树，树结构影响接受深度，实际节点数量又影响准备和验证成本。系统状态与候选语义在不同位置、不同阶段出现，故需要在可观测信息约束下联合组织预算和树构造。
+
+\section{研究内容与主要贡献}
+
+综合上述研究现状，本文围绕“异构边缘资源如何转化为有效模型计算”提出三个相互关联的问题。第一，如何建立具有计算语义保证的训练并行机制。传统端边分割依赖层间串行传递，多个边缘服务器的可用算力需要通过合理的任务划分才能被一次训练利用。第二，如何在终端移动时持续保持空间路径训练的效率。空间并行机制的调度依据决策时刻的资源快照，而终端移动时接入站点不断变化，原先就近的服务器可能需要经过跨站回传才能到达，终端还可能离开服务区域。第三，如何使推理预算形成更多被接受的输出。训练路径代表必需的计算贡献，而推测解码的草稿节点具有候选属性，其价值取决于目标验证。图\ref{fig:thesis-story}给出三个问题的关系：训练机制及其移动扩展形成直接的技术继承，推测解码研究则把任务价值与资源调度的联合优化拓展到推理场景。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,box/.style={draw,rounded corners,align=center,text width=3.8cm,minimum height=1.15cm,font=\small},common/.style={draw,rounded corners,align=center,text width=11.8cm,minimum height=.85cm,font=\small}]
+\node[common] (question) at (0,0) {共同问题：异构边缘资源如何形成正确、有效且可完成的模型计算};
+\node[box] (train) at (-4.2,-2.1) {空间路径协同训练\\任务划分与梯度重构\\降低完整训练计算开销};
+\node[box] (mobile) at (0,-2.1) {移动感知分割与调度\\继承路径与梯度共享\\轨迹前瞻滚动重划分};
+\node[box] (infer) at (4.2,-2.1) {系统与语义协同推理\\预算与草稿树联合组织\\提高接受token产出};
+\node[common] (view) at (0,-4.2) {共同评价视角：任务依赖、异构状态、通信同步、有效结果与决策代价};
+\draw[->] (question.south) -- ++(0,-.4) -| (train.north);
+\draw[->] (question.south) -- ++(0,-.4) -| (infer.north);
+\draw[->] (train.east) -- (mobile.west);
+\draw[->] (train.south) -- ++(0,-.4) |- (view.west);
+\draw[->] (mobile.south) -- (view.north);
+\draw[->] (infer.south) -- ++(0,-.4) |- (view.east);
+\end{tikzpicture}
+\caption{本文三个研究问题及其关系}
+\label{fig:thesis-story}
+\end{figure}
+
+围绕上述问题，本文的主要研究内容与贡献如下。
+
+（1）基于空间路径并行与梯度重构的协同训练方法。针对资源受限终端与异构边缘服务器之间的串行等待，本文从卷积特征图的空间结构出发，将前向和反向传播组织为多条路径，给出完整感受野、输出索引覆盖和共享参数条件下路径参数梯度及切分层输入梯度的重构方法；区分同一次训练的路径贡献聚合与跨终端梯度共享，在计算、通信和同步时延模型下，结合灰狼优化与近端策略优化组织路径划分和卸载。在四个图像数据集上，FedFlas相对单路径分割训练最多加速7.40倍，在全部数据集与场景组合中取得最高准确率，真实设备部署中的训练时延降低59.21\%。
+
+（2）考虑终端移动性的任务分割与并行调度方法。该工作继承空间路径机制，针对终端移动导致接入站点变化、跨站通信代价上升和终端离开服务区域的问题，建立站点化边缘部署下包含无线接入、站间回传和服务器竞争的多终端同步训练步模型，以服务期间完成的有效训练步数为目标，提出移动感知的滚动重划分方法M-FedFlas：在训练步边界依据预测轨迹进行前瞻评价，以逐终端最优响应搜索路径数与卸载位置，并以兼顾重配置开销的切换判据抑制配置抖动。基于GeoLife四类交通方式真实轨迹的实验表明，该方法相对按快照一次决策的调度提高有效训练吞吐31.9\%，并接近使用真实未来轨迹的参考方案。
+
+（3）系统与语义状态协同的边端推测解码优化方法。该工作将研究视角扩展至推理，与前两项共享异构状态、任务依赖和同步成本的分析视角，但采用适合推理任务的有效性判据。针对跨设备预算与设备内草稿结构相互耦合的问题，以预期接受深度和轮次时延建立联合目标，设计系统感知预算调度及反馈驱动的语义感知树构造机制。在GSM8K和HumanEval、两组Qwen2.5模型对上，该方法相对各设置下的最强基线将接受token goodput提升45.2\%--63.3\%，并在网络时延、慢设备和设备规模变化下保持优势。
+
+三项工作分别从并行组织、动态调度和候选效用三个方面回答上述共同问题，并分别以训练时延与准确率、有效训练吞吐、接受token goodput作为各自的评价指标。
+
+\section{论文组织结构}
+
+本文共六章。第一章为绪论，介绍研究背景、国内外研究现状、研究内容与主要贡献。第二章介绍端边协同、分割联邦学习、推测解码、移动边缘接入及调度优化方法等相关技术，并建立统一的协同执行分析视角。第三章研究空间路径并行、前反向传播重构、跨服务器梯度共享及划分卸载方法。第四章继承第三章的训练机制，研究考虑终端移动性的任务分割与并行调度方法。第五章将视角拓展至推测解码，研究系统预算与候选语义的协同优化。第三至五章均按引言、系统模型、方法设计、实验分析和本章小结的顺序组织。第六章总结研究成果、适用边界与后续方向。
+
+\chapter{相关技术与协同执行问题分析}
+\label{chap:02-background}
+
+\section{端边协同计算与依赖图模型}
+\label{sec:background-edge}
+
+端边协同计算将终端侧的数据、轻量计算和交互能力与边缘侧的计算、存储及网络服务结合起来。终端可以独立执行完整任务，也可以将全部或部分任务卸载至边缘服务器。与纯粹远端执行相比，部分卸载保留了终端的计算贡献，并通过任务划分控制传输内容；与纯粹本地执行相比，协同方式可以使用终端之外的资源完成较大的模型计算。其收益由本地计算节省、远端计算成本、中间数据传输和任务协调共同决定\cite{shi2016,mao2017}。
+
+对深度模型而言，协同执行可在不同粒度上组织。层间划分将模型前部置于终端、后部置于服务器；空间划分将部分特征图输出分配到不同节点；请求级并行将多个独立输入分散执行；流水执行利用多个样本之间的重叠。这些方式的任务依赖和同步要求不同：层间划分必须传递切分层数据，空间划分需要保证每个输出区域的感受野，流水方式则需要区分同一样本依赖与不同样本并行。Neurosurgeon、分布式深度网络和协同边缘推理等工作展示了多种划分方式\cite{kang2017,teerapittayanon2017,deepthings2018,coedge2021}，本文关注的空间路径训练和草稿树推理也需要依据各自结构决定可并行范围。在体系结构上，本文使用边缘终端（edge device，ED）和边缘服务器（edge server，ES）表示参与节点。终端经接入点（access point，AP）连接边缘网络，接入点承担无线接入，并不必然与执行计算的服务器具有相同角色：对于移动训练，切换AP不一定意味着改变承接计算的ES；对于推测解码，终端草稿模型与服务器目标模型的角色由验证流程确定。明确这些角色，有助于区分接入连接、任务卸载和计算状态迁移。
+
+协同执行的收益取决于参与节点的实际资源状态。资源异构主要包括计算异构、通信异构和服务异构。计算能力受处理器类型、模型算子、批量大小、内存和当前负载影响，仅使用峰值浮点运算能力难以准确预测实际运行时延；通信能力受无线速率、上传和下载方向、骨干容量及竞争关系影响；服务异构则表现为不同终端的可用接入时间、不同节点的服务范围和任务截止要求。因此，协同调度通常以实测或标定得到的负载表作为成本模型的输入。设任务$v$被分配至节点$m$，其计算时长可写为
+\begin{equation}
+t_v^{\mathrm{cmp}}=h_v(m,\boldsymbol{\xi},b),
+\label{eq:background-compute}
+\end{equation}
+其中$\boldsymbol{\xi}$表示可观测系统状态，$b$表示批量或输入规模。函数$h_v$由具体工作负载标定，不必预设所有算子与算力成简单反比。若一次通信需要传输$D_e$比特，在恒定有效速率$r_e$下可以使用$D_e/r_e$估计时长；当速率随移动变化时，应以实际累计传输量判断完成，而不宜只用初始位置的速率乘以持续时间。
+
+共享资源进一步使任务成本与其他任务相关。同一ES上的路径可能竞争计算槽位，无线链路可能共享上行容量，跨服务器数据可能竞争骨干资源，一个配置在各任务独立执行时预计较快，并不保证其在共享资源下仍然最快。因此，资源模型需要刻画哪些任务可以并发、哪些任务需要排队，本文对计算节点与共享链路统一采用先到先服务的排队规则。在此基础上，可以用有向无环图$G=(V,E)$表示一次协同任务的依赖。顶点为计算或通信任务，边表示前驱完成后才能开始后继。令$s_v$和$c_v$分别表示开始与完成时间，则基本约束为
+\begin{equation}
+c_v=s_v+t_v,\qquad s_v\geq c_u,\quad (u,v)\in E.
+\label{eq:background-precedence}
+\end{equation}
+当资源竞争存在时，还需加入节点和链路的可用容量约束。上述表达是依赖关系的公共语言，具体训练或推理任务图在后续章节分别定义。端到端时长由依赖、关键路径与资源排队共同决定：对于同步收集多个分支的节点，其开始时间至少为所有必需前驱完成时间的最大值，因此平均分支耗时下降可能仍被最慢分支抵消；增加并行度可能通过减小计算负载改善时延，也可能通过边界通信和同步增加时延。有效调度需要围绕完整任务的关键依赖进行评价。
+
+\section{分割联邦学习与空间路径训练}
+\label{sec:background-sfl}
+
+\subsection{联邦学习与分割训练}
+
+设参与终端集合为$\mathcal C$，终端$c$持有$n_c$个样本，本地经验风险为$F_c(\boldsymbol w)$。常见的全局优化目标为
+\begin{equation}
+\min_{\boldsymbol w} F(\boldsymbol w)
+=\sum_{c\in\mathcal C}\frac{n_c}{\sum_jn_j}F_c(\boldsymbol w).
+\label{eq:background-flobjective}
+\end{equation}
+FedAvg在终端执行若干本地更新后，按样本量对参数进行聚合\cite{mcmahan2017}。当本地步数、参与集合或数据分布不同时，聚合结果不能简单视作所有样本在同一参数点上进行一次集中式梯度下降。统计异构可能造成本地更新方向差异，系统异构则影响参与速度和同步等待，两者需要分别建模\cite{kairouz2021,li2020survey}。FedProx通过近端项处理异构训练中的本地优化，SCAFFOLD通过控制变量修正客户端漂移\cite{li2020fedprox,karimireddy2020}，这些机制作用于不同参与终端之间的优化过程。本文后续讨论的路径梯度重构则作用于同一计算被空间划分后的贡献收集，两者层次不同：路径重构的等价性说明任务划分不改变给定计算，跨终端共享的学习效果则依据数据与更新规则评价。
+
+分割训练进一步改变了单个终端内部的计算组织。将模型参数划分为终端侧$\boldsymbol w_{\mathrm{ED}}$和服务器侧$\boldsymbol w_{\mathrm{ES}}$，终端输出切分层激活
+\begin{equation}
+\boldsymbol a=f_{\mathrm{ED}}(\boldsymbol x;\boldsymbol w_{\mathrm{ED}}),\qquad
+\boldsymbol z=f_{\mathrm{ES}}(\boldsymbol a;\boldsymbol w_{\mathrm{ES}}).
+\end{equation}
+服务器据损失$\ell(\boldsymbol z,y)$计算参数梯度和切分层梯度，终端使用链式法则继续反向传播：
+\begin{equation}
+\nabla_{\boldsymbol w_{\mathrm{ED}}}\ell
+=\left(\frac{\partial\boldsymbol a}{\partial\boldsymbol w_{\mathrm{ED}}}\right)^{\!\top}
+\nabla_{\boldsymbol a}\ell.
+\label{eq:background-splitgradient}
+\end{equation}
+因此，一次分割训练步包含前向激活上传和反向梯度返回。终端前部参数更新必须等待服务器侧反向结果，服务器侧更新也需要遵循相应优化器语义，通信不是附加在计算末尾的独立步骤，而是训练依赖的一部分\cite{gupta2018,vepakomma2018}。SplitFed结合分割训练和联邦聚合，以支持多客户端协同\cite{thapa2022}。本文关注分割训练的执行正确性与效率，隐私增强技术可以与本文方法正交结合。
+
+\subsection{空间划分与梯度重构}
+
+在分割训练的服务器侧计算内部，卷积网络的局部连接为空间并行提供了可能。卷积网络的输出位置依赖其输入中的局部区域，若输出索引集合被划分为$\mathcal O_1,\ldots,\mathcal O_P$，每条路径应获得计算自身输出所需的完整输入。这种需求可使用一维空间方向的感受野递推描述。设第$l$层卷积核大小、步长和膨胀率分别为$k_l$、$s_l$和$d_l$，输入相邻采样间隔为$j_{l-1}$，则
+\begin{equation}
+\rho_l=\rho_{l-1}+(k_l-1)d_lj_{l-1},\qquad
+j_l=s_lj_{l-1},
+\label{eq:background-receptive}
+\end{equation}
+其中$\rho_l$为有效感受野大小。二维划分可分别沿两个空间方向处理，并保持与原网络一致的填充和输出坐标映射。多个输出块的感受野可能重叠，因此各路径输入包含边界冗余，该冗余是保证输出计算完整的条件。连续若干层在同一路径执行可以减少逐层交换，但其输入范围需覆盖融合层的总感受野。路径数量增加时，负载可能更均衡，边界数据、计算冗余和结果收集也可能增加，这构成划分粒度与卸载策略之间的基本权衡。
+
+前向划分保证了各路径输出的正确性，反向传播还需要把各路径的贡献重构为完整梯度。设各路径输出覆盖完整且互不重复，即
+$\bigcup_p\mathcal O_p=\mathcal O$，
+$\mathcal O_p\cap\mathcal O_q=\varnothing$（$p\neq q$）。
+在共享卷积参数、边界输入完整、后续融合和反向传播一致的条件下，各路径对参数的贡献可以求和：
+\begin{equation}
+\nabla_{\boldsymbol w}\ell=\sum_{p=1}^P
+\nabla_{\boldsymbol w}\ell\big|_{\mathcal O_p}.
+\label{eq:background-parameterreconstruct}
+\end{equation}
+这里右侧表示由对应输出区域产生的梯度贡献，而不是多个独立损失重复计算后的任意相加。如果后续网络共同使用多个区域，应先按原计算图完成融合，再将相应梯度分发回路径。对切分层输入梯度还需要正确处理重叠。令$S_p$表示将完整输入取为路径所需区域的选择映射，则
+\begin{equation}
+\nabla_{\boldsymbol a}\ell
+=\sum_{p=1}^P S_p^\top
+\nabla_{S_p\boldsymbol a}\ell.
+\label{eq:background-inputreconstruct}
+\end{equation}
+转置映射将路径贡献散射回完整输入，重叠位置累加不同输出带来的贡献。由此可见，前向的边界复制与反向的贡献求和承担不同角色，这正是空间训练需要超出前向推理划分机制的原因。正确性评价应区分参数梯度、输入梯度和更新后参数；浮点运算顺序变化会带来舍入误差，实现验证以张量误差衡量一致性。更完整的条件、证明和具体结构在第三章给出。
+
+\section{自回归推理与推测解码}
+\label{sec:background-specdecode}
+
+\subsection{推测解码与分布保持}
+
+设已有上下文为$\boldsymbol x$，目标模型定义输出序列概率
+\begin{equation}
+p(y_1,\ldots,y_T\mid\boldsymbol x)
+=\prod_{t=1}^{T}p(y_t\mid\boldsymbol x,y_{<t}).
+\end{equation}
+当前生成token构成下一步的上下文，因而常规解码存在时间依赖。Transformer在同一序列的多位置评分上具有并行能力，但未知后续token使正常生成不能直接一次提交多个输出\cite{vaswani2017}。推测解码利用这一差异：草稿先提供待检验序列，再由目标模型并行计算其条件概率。令草稿模型在某个上下文给出的分布为$q$，目标分布为$p$。在经典推测采样中，从$q$采样的候选$y$可按
+\begin{equation}
+\alpha(y)=\min\left\{1,\frac{p(y)}{q(y)}\right\}
+\end{equation}
+接受。若拒绝，则根据正部残差分布
+\begin{equation}
+p_{\mathrm{res}}(z)
+=\frac{\max\{p(z)-q(z),0\}}
+{\sum_u\max\{p(u)-q(u),0\}}
+\label{eq:background-residual}
+\end{equation}
+进行修正，分母为零的情形按对应算法约定处理。对候选链逐位置执行接受与修正，在满足算法条件和计算精度约定时，可以保持目标模型分布\cite{leviathan2023,chen2023}；贪心生成则按其验证规则判断匹配，两种模式的接受判据不同。
+
+推测解码的收益依赖草稿速度、候选接受情况和目标验证成本。草稿更长通常增加潜在推进长度，也增加准备和验证代价；当接受较早中断时，后续候选的工作无法形成当轮已提交输出。由于验证协议保持目标模型的输出分布，推测解码在加速生成的同时不改变生成质量，优化的重点因而落在如何以更低的代价获得更多被接受的token上。
+
+\subsection{树形草稿与多请求预算}
+
+树形草稿保留多个可能的后续分支，利用目标模型的一次批量评分覆盖不同延续\cite{specinfer2024,medusa2024}。以当前已提交前缀为根，候选节点$v$表示某条延续上的一个token。若节点被纳入验证，其全部祖先也必须在树内，否则其上下文缺失。因此，合法草稿树$\mathcal T$应满足前缀闭合条件：
+\begin{equation}
+v\in\mathcal T\ \Longrightarrow\
+\operatorname{anc}(v)\subseteq\mathcal T.
+\label{eq:background-prefix}
+\end{equation}
+这一约束使节点选择具有结构依赖，不能简单按独立收益取分数最高的若干token。设$L(\mathcal T)$为目标验证后当轮接受的草稿token数，理想树效用可写为
+\begin{equation}
+U(\mathcal T)=\mathbb E[L(\mathcal T)]
+=\sum_{d=1}^{H}\Pr\{L(\mathcal T)\geq d\},
+\label{eq:background-treeutility}
+\end{equation}
+其中$H$为树的最大候选深度。该尾概率表达不要求把不同位置的接受事件假设为独立；每轮验证只提交一条连续路径，因此不同分支的接受事件互斥。EAGLE研究特征预测中的不确定性，EAGLE-2结合上下文构造动态树，Sequoia结合候选组织与硬件成本研究树结构\cite{eagle2024,eagle22024,sequoia2024}，这些研究表明候选结构本身是影响推测收益的决策变量。需要注意的是，草稿置信度是可观测代理，目标接受事件只有在验证后才能确定，因此代理分数需要依据验证反馈校准，才能用于估计真实接受概率。
+
+当多个终端的独立请求共享同一目标模型时，树构造还受到跨设备预算的约束。服务器可为设备$i$分配候选预算$N_i$，设备在该预算内生成前缀闭合树$\mathcal T_i$。预算给出上限，实际节点数可能因停止条件而小于上限，树的形状和深度也不由$N_i$唯一决定。设备准备耗时、候选上传和批量目标验证共同形成轮次时间；若采用同步收集，慢设备可能影响全部参与请求的验证开始时间。以当轮接受token产出为例，目标可以表达为
+\begin{equation}
+\mathcal G
+=\frac{\sum_iU_i(\mathcal T_i)}
+{T_{\mathrm{round}}(\{\mathcal T_i\},\boldsymbol\xi)}.
+\label{eq:background-goodput}
+\end{equation}
+分子体现有效输出，分母体现准备、通信、验证及同步成本。增大某个设备的预算同时改变两者，因此只最大化接受率或只最小化生成时长都不充分；累计意义下的goodput为总接受量除以总用时。
+
+求解这一目标还面临分阶段的可观测性：服务器在预算决策时能够观测全局资源和历史反馈，但本轮候选语义尚未生成；设备构树时能观测局部候选，却不具有完整的全局系统信息。第五章研究的StateSpec据此区分系统预算调度与语义树构建，并在验证后更新代理信息。关于异步执行、公平性和其他分布式组织，GoodSpeed、DSSD及DSI提供了不同研究方向\cite{goodspeed,dssd,timor2025}，其目标与系统假设在第五章的对照实验中具体说明。
+
+\section{移动边缘接入与任务调度}
+\label{sec:background-mobility}
+
+移动边缘计算通常把计算资源部署在基站或汇聚站点，每个站点服务其覆盖范围内的若干接入点\cite{mao2017}。终端经接入点接入后，访问本站点的服务器只经过站内链路；访问其他站点的服务器则需经过站间回传链路，带宽更低、时延更高，且被多个终端共享。终端位置$\boldsymbol r_c(t)$决定其服务接入点$a_c(t)$和所在站点$\sigma_c(t)$，因而同一台服务器对不同时刻的同一终端具有不同的通信代价。此外，无线速率随终端与接入点的相对位置变化，越区切换期间无线传输暂停。当传输任务在$t_s$开始、有效速率为$r_c(t)$时，数据量为$D$的消息完成于
+\begin{equation}
+t^{\mathrm{end}}=
+\inf\left\{t\geq t_s:
+\int_{t_s}^{t}r_c(u)\,{\rm d}u\geq D\right\}.
+\label{eq:background-movingtransfer}
+\end{equation}
+切换中断区间内$r_c(t)=0$，恢复接入后继续累计。该形式把速率波动与切换中断统一纳入传输时间，适合在依赖图中描述移动终端的每一次通信。终端离开服务区域后不再能与边缘节点交互，其参与的协同任务随之终止。
+
+接入关系的变化使任务调度从一次性决策变为随时间演化的序贯决策。一类方法依据当前位置做出反应，例如把服务迁移到终端当前所在站点的服务器\cite{ouyang2018}；另一类方法利用轨迹预测提前做出安排。前者实现简单，但只能在接入变化发生之后调整；后者能够提前规避代价上升，但依赖预测的准确性。无论哪种方式，调整本身都有代价：改变执行位置需要同步模型参数、更新路由和缓冲，频繁调整可能使开销超过收益。因此，移动场景下的调度需要同时回答三个问题：依据什么信息评价候选决策、在什么时刻允许调整、以及何时调整才值得。
+
+轨迹预测为前一个问题提供输入，常用方法包括恒速外推、基于历史轨迹的近邻匹配和基于学习的序列模型。在秒到数十秒的短时域上，终端运动具有较强的惯性，恒速外推往往已能给出可用的预测；时域加长后，转弯、加减速和停靠使运动偏离直线，需要借助历史运动模式表达多种可能的未来情景。第\ref{chap:04-mobile-training}章将依据调度的前瞻时域选择合适的预测方法。
+
+\section{调度优化方法}
+
+路径数、节点分配和预算均可以是离散决策，任务划分与资源状态又存在耦合。穷举适用于规模较小的候选池，可作为基准或评价参考，但配置数量会随节点和路径数量增长；启发式方法与学习方法能够利用目标函数或历史状态减少搜索成本，其效果需要在目标任务上通过比较实验确认。灰狼优化（grey wolf optimizer，GWO）通过群体位置更新模拟层级领导与围捕行为，是处理非凸搜索的一类元启发式方法\cite{mirjalili2014}。将其用于离散路径数时，需要明确连续更新结果如何映射到合法取值、适应度如何计算，以及搜索预算如何控制；GWO一般不提供特定协同目标的全局最优保证，其输出质量依赖候选编码、成本估计及迭代配置。
+
+近端策略优化（proximal policy optimization，PPO）通过限制新旧策略的更新幅度改善策略梯度训练。其裁剪目标常写为
+\begin{equation}
+L^{\mathrm{clip}}(\theta)
+=\mathbb E\!\left[
+\min\!\left(r_t(\theta)\widehat A_t,
+\operatorname{clip}(r_t(\theta),1-\epsilon,1+\epsilon)
+\widehat A_t\right)\right],
+\end{equation}
+其中$r_t(\theta)$为新旧策略动作概率比，$\widehat A_t$为优势估计\cite{schulman2017}。用于路径卸载时，状态应反映相关资源和已分配路径，动作应满足合法节点约束，奖励应与端到端目标一致。策略训练可在离线完成，在线决策只需前向推断。
+
+本文采用问题驱动的调度设计：第三章在路径机制下结合搜索与顺序卸载；第四章依据轨迹预测在训练步边界滚动调整划分与卸载；第五章根据阶段信息结构进行预算分配和树构造。三者使用不同策略，是因为任务的依赖、有效性和信息条件不同，而非要求所有场景由同一算法处理。
+
+\section{协同执行的统一评价视角}
+\label{sec:background-unified}
+
+本文使用五个要素组织协同执行问题：任务结构给出计算和通信之间的依赖；系统状态描述可用节点、链路、共享容量及服务时间；决策决定划分粒度、执行位置和预算；有效性判据定义哪些结果能够计入任务产出；代价包括计算、通信、同步等待、失败消耗和决策时间。该视角用于比较问题，并不预设三项工作具有相同的优化公式。表\ref{tab:background-criteria}概括本文三个任务的主要差异。对训练而言，路径贡献必须完整，效率优化以保持既定更新语义为前提；对移动训练而言，资源拓扑随终端位置变化，调度需要随时间持续调整；对推测解码而言，候选只在验证接受后形成输出。不同的有效性判据决定了不同的优化目标。
+
+\begin{table}[htbp]
+\centering
+\caption{三个研究任务的协同执行评价要素}
+\label{tab:background-criteria}
+\small
+\begin{tabularx}{\textwidth}{p{1.5cm}XXX}
+\toprule
+要素 & 空间路径训练 & 移动感知训练调度 & 边端推测解码\\
+\midrule
+任务单位 & 多路径训练计算及epoch & 移动终端组的同步训练步序列 & 多独立请求的草稿验证轮次\\
+结构依赖 & 前向、融合、反向与重构 & 继承训练依赖并加入接入与路由变化 & 前缀闭合树与目标验证\\
+主要决策 & 路径数量和卸载位置 & 随时间调整的路径数与卸载位置 & 设备预算和设备内草稿树\\
+有效结果 & 完整梯度贡献及既定更新 & 服务期间完成的有效训练步 & 目标验证接受的序列推进\\
+主要指标 & 训练时延、精度与学习曲线 & 有效训练吞吐与重配置次数 & 接受token goodput与轮次时延\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+在这一视角下，本文对每项方法都从两个层次进行验证：首先验证其满足任务的正确性语义，例如梯度重构的等价性与目标分布的保持；其次在明确的工作负载与基线下评价其系统收益。相应地，本文综合使用真实模型运行、基于实测负载的时延模型、真实轨迹驱动的仿真以及真实设备部署四类实验手段：真实模型运行用于确认数值梯度与候选接受行为，时延模型与轨迹仿真用于在受控条件下系统地比较调度策略，真实设备部署用于检验方法在实际软硬件环境中的表现。
+
+\section{本章小结}
+
+本章介绍了端边协同与依赖图模型、分割联邦学习中的空间划分与梯度重构、自回归推理和推测验证、移动边缘接入与移动性感知调度，并说明了GWO与PPO在调度中的基本作用。通过任务结构、资源状态、决策、有效结果和代价五个要素，本章建立了后续章节的共同分析语言。接下来，第三章研究如何正确地释放训练的空间并行能力，第四章研究终端移动时如何持续保持这一能力的效率，第五章进一步研究推理候选计算的效用与预算协同。
+
+\chapter{基于空间路径并行与梯度重构的协同训练方法}
+\label{chap:03-fedflas}
+
+\section{引言}
+
+端侧模型训练同时受到处理能力、内存容量和通信条件的限制。联邦平均算法将模型更新留在终端，通过参数聚合形成全局模型\cite{mcmahan2017}，但每个终端仍需执行完整的前向与反向传播。分割学习沿层方向划分模型，终端完成前缀计算后上传中间特征，边缘服务器执行后缀并返回梯度\cite{vepakomma2018}；分割联邦学习进一步将这一模式与多终端协同更新结合\cite{thapa2022}，显著降低了终端的计算负担。然而，分割训练只是把重计算段从终端整体搬到一台服务器上：中间特征生成之前服务器只能等待，服务器计算结束之前终端也无法进入后续阶段。边缘网络中通常部署有多台服务器，但单路径分割无法让它们共同参与同一次训练计算，层间依赖仍然决定着一次训练的关键路径。
+
+数据并行能够让不同终端同时处理各自样本，提高的是系统吞吐量，并不缩短同一批样本的计算链；当某个终端算力弱、数据多或链路差时，同步训练的完成时间仍由它决定。基于本地辅助损失的方法通过提前更新前缀模型减少等待，但改变了梯度的产生方式，需要在效率与训练语义之间取舍。本章关注另一条途径：在保持原有训练规则的前提下，把一次训练中的重计算段划分为多条具有完整局部依赖的空间路径，使多台异构服务器能够并行承担同一批样本的前向与反向计算。
+
+为此，本章提出空间路径并行训练框架FedFlas。该框架在切分层（Cut Layer）与融合层（Fusion Layer）之间沿空间维度划分特征张量，按卷积感受野保留各路径输入的必要重叠，使每条路径能够独立执行前向计算；融合层梯度随后被分发回各路径并行完成反向传播，共享参数梯度和切分层输入梯度在终端侧重构。在此基础上，框架通过服务器间梯度共享缓解非独立同分布数据带来的更新偏移，并以“先确定路径数、再逐路径卸载”的两阶段调度方法GWPPO应对资源异构。
+
+本章其余部分安排如下：第3.2节给出系统架构与批次执行流程；第3.3节和第3.4节分别讨论前向空间划分与路径融合、反向传播重构与路径梯度聚合，并证明梯度重构的等价性；第3.5节建立计算、通信与同步时延模型及优化问题；第\ref{sec:ch3-schedule}节设计两阶段调度方法GWPPO；第\ref{sec:ch3-exp}节通过数值验证、仿真实验和真实设备部署评价框架性能。
+
+\section{系统架构与执行流程}
+
+系统由终端层、边缘服务器层与联邦协调服务器组成。终端集合记为$\mathcal C$，服务器集合记为$\mathcal E$，规模分别为$C$和$E$。终端$c$保存本地数据，执行切分层之前及融合层之后的模型计算；服务器执行分配给它的空间路径，同一服务器既可以承担一个终端的多条路径，也可以同时服务多个终端；联邦协调服务器负责分发初始参数、收集资源状态并给出路径划分与卸载决策，在本地训练阶段结束后执行模型聚合。原始数据始终保留在终端，节点之间只交换中间特征、梯度或参数。
+
+终端的一个批次按以下顺序执行。首先，终端计算模型前缀，得到切分层张量；其次，依据各路径负责的输出区域反推所需输入，保留本地路径并上传远端路径；第三，各执行节点计算中间模型段，终端收齐全部输出后在融合层恢复完整张量，计算模型后缀及损失；第四，终端完成后缀反向传播，将融合层梯度按输出区域切分并发回原执行节点；第五，各路径返回参数梯度贡献与切分层输入梯度贡献，终端据此重构梯度并完成前缀反向传播和参数更新；最后，终端在本地训练结束后将模型交由协调服务器聚合。这一流程保持了前向、损失计算和反向传播之间的因果顺序，新增的并行度位于切分层至融合层的空间计算内部。路径之间之所以能够独立执行，是因为每条路径的输入覆盖了其输出的完整感受野，而不只是因为它们被放置在不同节点上。表\ref{tab:ch3-notations}列出本章使用的主要符号。
+
+\begin{table}[htbp]
+\centering
+\caption{空间路径协同训练的主要符号}
+\label{tab:ch3-notations}
+\small
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+符号 & 含义 \\
+\midrule
+$\mathcal C,\mathcal E$ & 终端集合与边缘服务器集合 \\
+$s_c,\boldsymbol x_c$ & 终端$c$的路径数及各节点承担路径数向量 \\
+$x_{c,0},x_{c,e}$ & 本地保留路径数及分配给服务器$e$的路径数 \\
+$\mathcal O_p,\mathcal I_p$ & 路径$p$负责的输出索引及其完整输入感受野 \\
+$W,\delta_i$ & 共享卷积参数及完整损失对输出$i$的梯度 \\
+$g_{c,p},g_c,g_{\rm share}$ & 路径参数梯度、终端重构梯度及跨终端共享梯度 \\
+$f_i,d_v^{\rm f},d_v^{\rm b}$ & 节点处理能力及层$v$的前向、反向计算量 \\
+$R_{c,e},O_{v,s_c},G_v$ & 端边速率、路径输出数据量及所传梯度数据量 \\
+$N_c,t_c^{\rm batch},t_c^{\rm epoch}$ & 本地批次数、批次时延及本地epoch时延 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{前向空间划分与路径融合}
+
+设切分层张量为$X$，融合层张量为$Y$，两层之间的计算映射为$F_W$。FedFlas首先将$Y$的索引集合$\mathcal O$分配给$s_c$条路径，而不是直接把$X$无重叠地切块。路径$p$的输出集合$\mathcal O_p$满足
+\begin{equation}
+\mathcal O=\bigcup_{p=1}^{s_c}\mathcal O_p,\qquad
+\mathcal O_p\cap\mathcal O_q=\varnothing\quad(p\ne q).
+\label{eq:ch3-output-partition}
+\end{equation}
+随后从$\mathcal O_p$沿中间层的依赖关系向前追溯，得到该区域的完整输入感受野$\mathcal I_p$，并从$X$中抽取$X_p$。相邻路径的输出区域互不重叠，输入区域则可以重叠，重叠部分正是计算边界输出所需的上下文。以一维卷积链为例，令第$l$层卷积核宽度与步长为$k_l$、$u_l$，初始跳距与感受野为$j_0=r_0=1$，则依赖范围递推为
+\begin{equation}
+j_l=j_{l-1}u_l,\qquad
+r_l=r_{l-1}+(k_l-1)j_{l-1}.
+\label{eq:ch3-receptive-field}
+\end{equation}
+二维卷积在高、宽两个方向分别应用上述关系；含空洞卷积时以有效核跨度替换$k_l$。由此可见，多层融合后的边界重叠由整个计算段共同决定，仅依据第一层卷积核设置重叠是不够的。路径越细，边界总长度越大，重复输入和重复计算也越多，因此路径数同时带来并行收益与冗余成本，这一权衡是第\ref{sec:ch3-schedule}节调度问题的来源。
+
+路径内部边界必须沿用原张量的实际邻域，只有原模型规定的全局边缘才使用填充。若把每条路径的内部边界当作图像边界补零，边界输出将偏离未划分模型，误差会继续传入损失与反向梯度。因此，完整感受野是前向等价的结构条件，输出划分是任务归属条件，二者缺一不可。
+
+确定各路径的输入之后，每条路径使用同一版本的中间段参数，计算其负责的有效输出：
+\begin{equation}
+Y_p=F_{W,p}(X_p),\qquad
+Y=\operatorname{Fuse}(Y_1,\ldots,Y_{s_c}).
+\label{eq:ch3-forward-fuse}
+\end{equation}
+融合操作按全局索引把各路径输出写回对应位置，不对重复区域取平均。由于输入带有重叠，路径内部会产生超出归属区域的中间激活，但最终只保留$\mathcal O_p$中的输出，从而保证损失中每个输出只出现一次。图\ref{fig:ch3-path-gradient}给出前向路径与反向梯度的对应关系。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[page=3,trim=45bp 572bp 308bp 50bp,clip,width=0.82\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}
+\caption{空间路径前向计算与反向梯度重构示意}
+\label{fig:ch3-path-gradient}
+\end{figure}
+
+上述划分方式适用于卷积之外的常见算子，但需要按算子的依赖范围加以约定。逐点激活函数在输出位置之间没有额外依赖，可直接沿路径执行；池化运算需要保留完整池化窗口，反向传播中使用与未划分计算一致的位置选择。训练态批归一化等依赖整个空间张量的运算无法由局部感受野保证独立性，FedFlas将其置于路径段之外，或额外同步与完整计算一致的统计量；含随机操作时，对应位置使用相同的随机掩码。在这些约定下，卷积、激活与池化组成的常见特征提取段都可以直接进行空间划分。
+
+\section{反向传播重构与路径梯度聚合}
+
+前向等价只是空间路径训练的一半。路径并行能否用于训练，取决于分布执行后能否恢复与未划分模型相同的梯度，以及恢复出的梯度如何参与多终端的参数更新。本节先给出参数梯度与输入梯度的重构规则并证明其等价性，再讨论终端内部重构与跨终端梯度共享两个聚合层次。
+
+\subsection{参数梯度与输入梯度的重构}
+
+中间段各路径共享同一组卷积参数，而每条路径只计算其输出区域对参数的贡献。设完整损失为$L$，卷积输出$i$的反向信号为$\delta_i=\partial L/\partial y_i$，将卷积参数展平为$\boldsymbol w$，参数$w_k$作用于输出$i$时对应的输入位置集合记为$\mathcal R_{i,k}$。未划分时的参数梯度为
+\begin{equation}
+\frac{\partial L}{\partial w_k}
+=\sum_{i\in\mathcal O}\sum_{j\in\mathcal R_{i,k}}x_j\delta_i.
+\label{eq:ch3-single-grad}
+\end{equation}
+空间划分后，路径$p$仅计算$\mathcal O_p$的贡献：
+\begin{equation}
+g_{p,k}=
+\sum_{i\in\mathcal O_p}
+\sum_{j\in\mathcal R_{p,i,k}}
+x_j^{(p)}\delta_i.
+\label{eq:ch3-path-grad}
+\end{equation}
+上述表达可以自然推广到输入、输出通道及批次维度。路径划分没有把卷积核拆成不同的参数子集，各路径产生的是同一参数张量的部分梯度。
+
+\noindent\textbf{定理3.1（空间路径参数梯度重构）}\quad
+若各路径在本批次使用同一参数版本，输出索引满足式\eqref{eq:ch3-output-partition}，每个归属输出具有完整且数值一致的输入感受野，并从同一完整损失获得输出梯度，则
+\begin{equation}
+\nabla_W L=\sum_{p=1}^{s_c}g_p.
+\label{eq:ch3-grad-equivalence}
+\end{equation}
+
+\noindent\textbf{证明}\quad
+由完整感受野条件，对任意$i\in\mathcal O_p$有$\mathcal R_{p,i,k}=\mathcal R_{i,k}$，且$x_j^{(p)}=x_j$。由输出索引不重叠且覆盖完整，每个$i\in\mathcal O$在路径求和中恰好出现一次，因此
+\begin{equation}
+\begin{aligned}
+\sum_{p=1}^{s_c}g_{p,k}
+&=\sum_{p=1}^{s_c}
+  \sum_{i\in\mathcal O_p}
+  \sum_{j\in\mathcal R_{i,k}}x_j\delta_i\\
+&=\sum_{i\in\mathcal O}
+  \sum_{j\in\mathcal R_{i,k}}x_j\delta_i
+=\frac{\partial L}{\partial w_k}.
+\end{aligned}
+\label{eq:ch3-grad-proof}
+\end{equation}
+该等式对每个参数分量成立，故对完整卷积参数张量成立；偏置参数的梯度同样由对应输出梯度求和得到。\hfill$\square$
+
+证明只用到链式法则与求和的可分解性，不要求损失能够写成各空间区域独立损失之和。即使融合层之后接有全连接层，损失对每个融合输出的导数仍由完整后缀计算得到，再分发给负责该输出的路径。关键在于先在完整融合张量上计算后缀与损失，再分发梯度，而不是让各路径构造各自的局部损失。
+
+除参数梯度外，终端还需要恢复切分层输入梯度，才能继续执行前缀的反向传播。设$A_p$为从完整切分层张量中抽取路径输入的线性索引算子，即$X_p=A_pX$，路径得到的输入梯度为$h_p=\partial L/\partial X_p$。由于输入区域存在重叠，完整输入梯度为
+\begin{equation}
+\frac{\partial L}{\partial X}
+=\sum_{p=1}^{s_c}A_p^{\mathsf T}h_p.
+\label{eq:ch3-input-scatter}
+\end{equation}
+$A_p^{\mathsf T}$把局部梯度写回全局位置，多条路径涉及同一输入位置时执行累加。覆盖写入会抹去先到达路径的贡献，取平均则会引入与链式法则不符的系数。参数梯度按互不重叠的输出组织，因而不会重复；输入梯度则必须汇集所有依赖该输入的输出贡献。这解释了前向融合与反向重构为何使用不同的张量拼接操作：前者按输出索引写回，后者按输入索引累加。
+
+对多层路径段，可从融合层开始逐层应用同一论证：每层只反传最终归属输出诱导的梯度，并保留对应的中间激活，在切分层按式\eqref{eq:ch3-input-scatter}汇总。各路径计算参数梯度时使用前向所用的参数版本，参数更新在全部路径返回之后统一进行。因此，在固定参与样本、参数、损失与更新规则的条件下，定理3.1保证空间路径并行得到与单路径相同的梯度，配合相同的学习率与优化器状态即得到相同的参数更新；若使用动量或自适应优化器，则在重构后的完整梯度上执行与基准一致的状态更新。有限精度计算中不同归约顺序会带来舍入差异，实现层面以张量误差衡量一致性，第\ref{sec:ch3-exp-numerics}节在两个标准网络上逐张量验证了这一点。
+
+\subsection{终端内重构与跨终端梯度共享}
+\label{sec:ch3-sharing}
+
+路径并行使某台服务器只获得终端$c$的部分空间计算。设$g_{c,p}$为终端$c$的路径$p$对中间段共享参数的梯度贡献，则完整终端梯度为
+\begin{equation}
+g_c=\sum_{p=1}^{s_c}g_{c,p}.
+\label{eq:ch3-client-reconstruction}
+\end{equation}
+服务器可以先对本节点负责的路径求和，再通过服务器间归约汇集其余贡献；若终端本地也承担了部分路径，这部分贡献同样计入。梯度缓冲以终端标识、批次标识和参数版本区分，防止混入不属于同一训练计算的贡献。由于各路径共享参数，每条路径的参数梯度都与完整参数张量同形，细分路径并不减少梯度通信量，因此激活传输与梯度传输需分别计量。
+
+完整终端梯度恢复之后，还需要决定服务器侧参数沿哪些终端的梯度更新。非独立同分布数据使不同终端的梯度方向存在差异，若服务器侧参数只沿单个终端的方向更新，模型会偏向该终端的局部分布。FedFlas在恢复完整终端梯度后进行跨终端加权聚合：
+\begin{equation}
+g_{\rm share}=\sum_{c\in\mathcal C}\omega_cg_c,\qquad
+\omega_c=\frac{N_c}{\sum_{k\in\mathcal C}N_k},
+\label{eq:ch3-global-sharing}
+\end{equation}
+其中$N_c$为终端$c$的本地批次数，批次大小一致时等价于按样本量加权。各服务器在本轮共享梯度上执行
+\begin{equation}
+\theta_{\rm ES}^{+}=\theta_{\rm ES}-\eta g_{\rm share},
+\label{eq:ch3-server-update}
+\end{equation}
+并通过服务器间的高速有线网络保持参数一致。共享梯度综合了当前参与终端的数据分布信息，使服务器侧模型在每一步都朝多个终端的共同下降方向更新，从而抑制客户端漂移。
+
+路径求和与跨终端共享回答两个不同的问题：前者保证分布执行后得到完整梯度，后者决定服务器更新使用哪些终端的梯度。前者恢复原计算图，后者是一种更新规则的选择。移除跨终端共享后路径重构依然保留，实验中的FedFlasNS即为这一变体，用于分离空间并行带来的效率收益与共享机制带来的收敛收益。相应地，单轮执行时延反映路径并行与调度的作用，累计时间上的损失与准确率曲线同时反映共享规则的作用，第\ref{sec:ch3-exp}节分别考察二者。
+
+\section{时延模型与优化问题}
+
+一个批次的时延由终端本地计算、路径计算、端边通信以及前反向两道同步屏障共同决定。令$\mathcal V_c^{\rm pre}$、$\mathcal V_c^{\rm post}$分别为终端$c$执行的前缀与后缀层集合，$d_v^{\rm f}$、$d_v^{\rm b}$表示层$v$的前向及反向计算量，$f_i$表示节点$i$的有效处理能力，则
+\begin{equation}
+t_c^{\rm f,pre}=\sum_{v\in\mathcal V_c^{\rm pre}}\frac{d_v^{\rm f}}{f_c},
+\qquad
+t_c^{\rm b,pre}=\sum_{v\in\mathcal V_c^{\rm pre}}\frac{d_v^{\rm b}}{f_c},
+\label{eq:ch3-pre-time}
+\end{equation}
+后缀时间$t_c^{\rm f,post}$、$t_c^{\rm b,post}$同理定义。路径$p$在节点$i$上的计算时间为
+\begin{equation}
+t_{p,i}^{\rm f}=\sum_{v\in\mathcal V_p}\frac{d_{v,p}^{\rm f}}{f_i},
+\qquad
+t_{p,i}^{\rm b}=\sum_{v\in\mathcal V_p}\frac{d_{v,p}^{\rm b}}{f_i}.
+\label{eq:ch3-path-time}
+\end{equation}
+路径计算量由实际路径张量形状确定，包含边界重叠带来的重复计算，同一节点上多条路径的工作量累加，以反映其共享有限算力。在通信方面，一条远端路径涉及四段端边通信：上传切分层输入、返回融合层输出、上传融合层梯度、返回反向梯度。令$O_{v_{\rm cut},s_c}$与$O_{v_{\rm fuse},s_c}$为对应路径数据量，$R_{c,e}$为端边速率，则前向通信时间为
+\begin{equation}
+t_{c\to e}^{\rm f,pre}=\frac{O_{v_{\rm cut},s_c}}{R_{c,e}},
+\qquad
+t_{e\to c}^{\rm f,post}=\frac{O_{v_{\rm fuse},s_c}}{R_{c,e}},
+\label{eq:ch3-forward-comm}
+\end{equation}
+反向通信沿相反方向进行：
+\begin{equation}
+t_{c\to e}^{\rm b,post}=\frac{G_{v_{\rm fuse}}}{R_{c,e}},
+\qquad
+t_{e\to c}^{\rm b,pre}=
+\frac{\sum_{v\in\mathcal V_p}G_v}{R_{c,e}}.
+\label{eq:ch3-backward-comm}
+\end{equation}
+端边速率采用
+\begin{equation}
+R_{c,e}=B_{c,e}\log_2\left(1+\frac{Q_{c,e}H_{c,e}}{\sigma^2}\right),
+\label{eq:ch3-shannon}
+\end{equation}
+其中$B_{c,e}$为带宽，$Q_{c,e}$为发送功率，$H_{c,e}$为信道增益，$\sigma^2$为噪声功率。在一次调度决策中，速率按决策时刻的状态取值。
+
+在上述计算与通信时间的基础上，同步屏障把各路径的时间组合为批次时延。终端$c$的路径数为$s_c$，分配向量为$\boldsymbol x_c=(x_{c,0},x_{c,1},\ldots,x_{c,E})$，其分量为非负整数且总和为$s_c$。同一终端各路径计算量相近、节点内路径工作量累加时，前向与反向阶段的时间分别为
+\begin{equation}
+\begin{aligned}
+t_c^{\rm FP}={}&t_c^{\rm f,pre}+t_c^{\rm f,post}\\
+&+\max\left\{
+x_{c,0}t_{p,c}^{\rm f},
+\max_{e\in\mathcal E}x_{c,e}
+\left(t_{c\to e}^{\rm f,pre}+t_{p,e}^{\rm f}
++t_{e\to c}^{\rm f,post}\right)\right\},
+\end{aligned}
+\label{eq:ch3-fp-time}
+\end{equation}
+\begin{equation}
+\begin{aligned}
+t_c^{\rm BP}={}&t_c^{\rm b,post}+t_c^{\rm b,pre}\\
+&+\max\left\{
+x_{c,0}t_{p,c}^{\rm b},
+\max_{e\in\mathcal E}x_{c,e}
+\left(t_{c\to e}^{\rm b,post}+t_{p,e}^{\rm b}
++t_{e\to c}^{\rm b,pre}\right)\right\}.
+\end{aligned}
+\label{eq:ch3-bp-time}
+\end{equation}
+两个最大值分别对应前向融合屏障与反向归约屏障：只要关键路径尚未返回，其余模型段就不能越过相应依赖。批次时延为$t_c^{\rm batch}=t_c^{\rm FP}+t_c^{\rm BP}$，本地epoch时延为$t_c^{\rm epoch}=N_ct_c^{\rm batch}$。同步训练中，一轮的完成时间由最慢终端决定，因此调度目标为
+\begin{equation}
+\begin{aligned}
+\min_{\boldsymbol s,\boldsymbol X}\quad&
+\max_{c\in\mathcal C}t_c^{\rm epoch},\\
+\text{s.t.}\quad&
+1\le s_c\le S_c^{\max},\quad s_c\in\mathbb Z,\\
+&\sum_{i=0}^{E}x_{c,i}=s_c,\quad x_{c,i}\in\mathbb Z_{\ge0}.
+\end{aligned}
+\label{eq:ch3-joint-problem}
+\end{equation}
+
+问题\eqref{eq:ch3-joint-problem}中路径数决定任务集合，卸载决定通信量与节点负载，二者相互耦合。仅对固定$s_c$而言，合法分配向量就有$\binom{s_c+E}{E}$个，多终端的联合空间随终端数指数增长，且多终端会在同一服务器上竞争算力。直接遍历无法满足在线调度的时效要求，因此本章设计分阶段的近似求解方法。
+
+\section{基于GWPPO的分阶段调度}
+\label{sec:ch3-schedule}
+
+GWPPO将问题\eqref{eq:ch3-joint-problem}分解为两个阶段：第一阶段逐终端选取路径数，暂不考虑多终端对服务器的竞争；第二阶段在路径数给定的条件下统一处理所有终端的路径分配，并通过负载反馈刻画竞争。分阶段设计以少量最优性损失换取决策空间的大幅缩减。
+
+\subsection{灰狼搜索选择路径数}
+
+灰狼优化以三个较优候选引导种群更新\cite{mirjalili2014}。FedFlas用它评估不同路径数下的可行卸载配置，从而先确定划分粒度。对终端$c$，枚举合法的$s_c$；给定$s_c$后初始化若干满足路径总数约束的分配向量，以时延模型评价候选并迭代保留较优方案；最后比较各路径数对应的最优时延，确定该终端的路径数。路径过少时并行资源未被充分利用，路径过多时输入重叠、任务传递和同步管理的开销增加，灰狼搜索根据当前算力、通信状态和路径代价寻找这一折中。
+
+令三个领导候选为$\boldsymbol z_\alpha,\boldsymbol z_\beta,\boldsymbol z_\delta$，当前候选为$\boldsymbol z$，连续位置更新为
+\begin{equation}
+\boldsymbol D_h=
+\left|\boldsymbol C_h\odot\boldsymbol z_h-\boldsymbol z\right|,
+\qquad
+\widetilde{\boldsymbol z}
+=\frac{1}{3}\sum_{h\in\{\alpha,\beta,\delta\}}
+\left(\boldsymbol z_h-\boldsymbol A_h\odot\boldsymbol D_h\right),
+\label{eq:ch3-gwo-update}
+\end{equation}
+其中$\odot$表示逐分量乘法，$\boldsymbol A_h$、$\boldsymbol C_h$为搜索系数。连续候选随后投影回分量非负、总和为$s_c$的整数可行集：先对各分量取整，再按残差大小补足或削减，保证路径总数不变。完整流程见算法\ref{alg:ch3-gwo}。
+
+\begin{algorithm}[htbp]
+\caption{基于灰狼搜索的路径数选择}
+\label{alg:ch3-gwo}
+\begin{algorithmic}[1]
+\Require 节点状态、最大路径数$S_c^{\max}$、种群规模$W$、迭代数$\tau$
+\Ensure 各终端的路径数$\boldsymbol s$
+\For{每个终端$c\in\mathcal C$}
+  \State $L_c^{\min}\gets+\infty$
+  \For{$s=1,\ldots,S_c^{\max}$}
+    \State 初始化满足$\sum_i x_{c,i}=s$的$W$个候选
+    \For{$t=1,\ldots,\tau$}
+      \State 评价候选时延并选出$\alpha,\beta,\delta$领导者
+      \State 根据式\eqref{eq:ch3-gwo-update}更新候选位置
+      \State 将各候选投影至非负整数可行集合
+    \EndFor
+    \State 记录最优候选的时延估计$\widehat L_c(s)$
+    \If{$\widehat L_c(s)<L_c^{\min}$}
+      \State $s_c\gets s$；$L_c^{\min}\gets\widehat L_c(s)$
+    \EndIf
+  \EndFor
+\EndFor
+\State \Return $\boldsymbol s$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{PPO顺序卸载与负载反馈}
+
+路径数确定后，将$\sum_cs_c$条路径组成任务队列，按计算需求从大到小依次处理。每次只决定一条路径的执行节点，动作集合为本地节点与$E$台服务器，大小为$E+1$，与一次输出整个卸载矩阵相比，动作维度不随路径总数增长。状态包含当前路径的计算量、通信量以及各节点已分配的负载：
+\begin{equation}
+S_p=[\boldsymbol v_p^{\rm task},\boldsymbol v_{p-1}^{\rm load}],
+\qquad a_p\in\{0,1,\ldots,E\}.
+\label{eq:ch3-mdp}
+\end{equation}
+策略网络依据该状态选择节点，任务分配后更新负载并构造下一条路径的状态。实时负载反馈使后续决策能够感知先前分配的影响，避免仅按静态算力排序而忽视累积负载。奖励函数同时考虑时延变化与当前时延水平：
+\begin{equation}
+r_p=\lambda\left(T^{(p-1)}-T^{(p)}\right)
+-(1-\lambda)T^{(p)},\qquad 0\le\lambda\le1,
+\label{eq:ch3-reward}
+\end{equation}
+其中$T^{(p)}$为第$p$次分配后（未分配路径按初始均匀分配计）的epoch时延估计。增量项为逐路径决策提供即时反馈，第二项持续惩罚较大的时延。
+
+PPO采用限制策略变化幅度的剪切代理目标\cite{schulman2017}。令$\rho_t(\vartheta)=\pi_\vartheta(a_t\mid S_t)/\pi_{\vartheta_{\rm old}}(a_t\mid S_t)$，优势估计为$\widehat A_t$，则
+\begin{equation}
+L^{\rm clip}(\vartheta)=
+\mathbb E_t\left[
+\min\left\{
+\rho_t(\vartheta)\widehat A_t,\,
+\operatorname{clip}(\rho_t(\vartheta),1-\epsilon,1+\epsilon)
+\widehat A_t\right\}\right].
+\label{eq:ch3-ppo}
+\end{equation}
+每个训练回合生成一套完整卸载方案并按时延模型评价，算法保留回合中的最优方案，训练好的策略可直接用于在线逐路径决策，流程见算法\ref{alg:ch3-ppo}。
+
+\begin{algorithm}[htbp]
+\caption{基于PPO的逐路径卸载}
+\label{alg:ch3-ppo}
+\begin{algorithmic}[1]
+\Require 路径数$\boldsymbol s$、任务与节点状态、策略$\pi_\vartheta$
+\Ensure 卸载映射$\boldsymbol X^\ast$
+\State 构造路径队列$\mathcal Q$，计算量大的路径优先
+\State 初始化最优时延$T^{\min}\gets+\infty$
+\For{每个策略训练回合}
+  \State 重置节点负载与轨迹缓冲
+  \For{每条路径$p\in\mathcal Q$}
+    \State 观察$S_p$并选择$a_p\sim\pi_\vartheta(\cdot\mid S_p)$
+    \State 将路径分配至$a_p$并更新负载
+    \State 按式\eqref{eq:ch3-reward}计算奖励并保存转移
+  \EndFor
+  \State 利用轨迹更新PPO策略
+  \State 生成完整分配$\boldsymbol X$并评价其时延$T$
+  \If{$T<T^{\min}$}
+    \State $T^{\min}\gets T$；$\boldsymbol X^\ast\gets\boldsymbol X$
+  \EndIf
+\EndFor
+\State \Return $\boldsymbol X^\ast$
+\end{algorithmic}
+\end{algorithm}
+
+从计算开销看，设第一阶段最大路径数为$S^{\max}$，灰狼搜索的时延评价次数约为$O(CS^{\max}W\tau)$；第二阶段生成一次配置需要$O(\sum_cs_c)$次策略推断，每次推断的代价与网络规模有关而与服务器数近似无关。策略训练可在离线阶段完成，在线决策只包含灰狼搜索与策略推断两部分。GWPPO的优势在于两个阶段各有清晰的输入：结构选择处理划分粒度，逐路径分配处理负载均衡，且策略的动作维度固定，便于在不同规模的系统间复用。
+
+\section{实验结果与分析}
+\label{sec:ch3-exp}
+
+\subsection{实验设置}
+
+实验从四个方面评价FedFlas：单轮训练时延、收敛过程与最终准确率、调度算法质量、真实设备部署效果，并在标准网络上验证梯度重构的数值正确性。数据集为MNIST、FashionMNIST、CIFAR10和CIFAR100，图像统一缩放至$60\times60$，采用参数为$0.5$的Dirichlet分布划分终端数据以模拟非独立同分布。场景1包含3个终端与5台服务器，代表服务器资源相对充裕的低负载情形；场景2包含10个终端与5台服务器，代表资源竞争激烈的高负载情形。
+
+主干网络为六层卷积加三层全连接的SplitLeNet：切分层位于输入之后，六层卷积及三个最大池化构成可空间划分的中间段，全连接层作为终端后缀。训练批大小为64，各方法统一使用动量为0.9、权重衰减为$5\times10^{-4}$的SGD优化器，初始学习率0.01并采用余弦退火，随机种子固定为443。其余参数见表\ref{tab:ch3-settings}。
+
+\begin{table}[htbp]
+\centering
+\caption{FedFlas实验配置}
+\label{tab:ch3-settings}
+\small
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+配置项 & 配置值 \\
+\midrule
+数据集 & MNIST、FashionMNIST、CIFAR10、CIFAR100 \\
+图像输入尺寸 & $60\times60$ \\
+数据划分 & Dirichlet分布，$\alpha=0.5$ \\
+场景1 / 场景2 & 3个终端、5台服务器 / 10个终端、5台服务器 \\
+终端处理能力 & 31--45 GFLOPS \\
+服务器处理能力 & 400--800 GFLOPS \\
+端边传输带宽 & 10--60 MB/s \\
+服务器间链路 & 1 Gbps \\
+本地训练 & 批大小64，SGD（动量0.9），学习率0.01，余弦退火 \\
+GWPPO学习率 & 0.001 \\
+实机设备 & 3台Raspberry Pi 5、2台Jetson Nano与1台PC \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+框架对比方法包括FedAvg、SFL、MergeSFL及GAS。FedAvg在终端执行完整模型；SFL采用单路径模型分割；MergeSFL在服务器侧合并多终端特征并调节批大小\cite{mergesfl2024}；GAS利用缓存特征生成激活以缓解更新偏差\cite{gas2025}。FedFlasNS保留空间路径与梯度重构、移除跨终端梯度共享。调度对比方法包括随机划分加均匀卸载、随机划分加贪心卸载，以及端到端学习卸载矩阵的DQN和SAC。
+
+\subsection{梯度重构的数值验证}
+\label{sec:ch3-exp-numerics}
+
+为验证定理3.1在实际网络上的成立情况，本文在LeNet和AlexNet两种标准网络上比较未划分参考计算与消息断开后的空间路径计算。LeNet采用含稠密C3层、Tanh激活、平均池化和线性分类头的变体\cite{lecun1998}，中段输出为$16\times5\times5$，按输出行划分为1至5条路径；AlexNet采用无分组卷积、10类分类头的变体\cite{krizhevsky2012}，切分层张量为$N\times192\times13\times13$，中段包含三层卷积，每条路径保留3行重叠。比较对象包括前向输出、损失、参数梯度、切分层与输入梯度以及更新后参数，并检查两终端由$(2,3)$路径切换为$(5,1)$路径时的两步共享更新。
+
+\begin{table}[htbp]
+ \centering
+ \caption{空间路径划分与共享更新的数值验证}
+ \label{tab:ch3-numerics}
+ \small
+ \begin{tabular}{>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}}
+  \toprule
+  模型与平台 & 验证范围 & 容差或最大绝对误差\\
+  \midrule
+  LeNet CPU/GPU & 1至5条路径，前向及全部梯度；两终端两步 & float64：绝对$10^{-11}$、相对$10^{-9}$；float32：绝对$2\!\times\!10^{-6}$、相对$2\!\times\!10^{-4}$，全部通过\\
+  AlexNet CPU float64 & 1、2、3、5条路径；两终端两步 & 梯度最大差$5.21\times10^{-18}$，共享更新$6.94\times10^{-18}$\\
+  AlexNet GPU float32 & 同上 & 梯度最大差$5.57\times10^{-7}$，共享更新$5.59\times10^{-9}$\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+结果如表\ref{tab:ch3-numerics}所示。双精度下最大误差处于$10^{-18}$量级，单精度下处于$10^{-7}$量级，均为浮点舍入误差水平，且路径数在两步之间变化时共享更新仍保持一致。这说明只要满足输出划分与完整感受野条件，空间路径训练在任意路径数下都与未划分训练给出相同的参数更新，也为第\ref{chap:04-mobile-training}章在训练过程中动态调整路径数提供了正确性基础。
+
+\subsection{训练时延与收敛性能}
+
+图\ref{fig:ch3-epoch}给出四个数据集上平均epoch时延及其计算、通信构成。FedFlas在所有数据集上都取得最低的总时延。多路径卸载相比SFL略微增加了传输量，但多台服务器并行分担重计算段后，计算时间降至SFL的10\%--20\%，计算节省远大于通信增量。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[page=9,trim=45bp 618bp 434bp 50bp,clip,width=0.48\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}\hfill
+\includegraphics[page=9,trim=178bp 618bp 302bp 50bp,clip,width=0.48\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}
+\par\smallskip
+\includegraphics[page=9,trim=307bp 618bp 181bp 50bp,clip,width=0.48\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}\hfill
+\includegraphics[page=9,trim=431bp 618bp 39bp 50bp,clip,width=0.48\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}
+\caption{四个数据集上的平均epoch时延及计算、通信构成}
+\label{fig:ch3-epoch}
+\end{figure}
+
+以CIFAR100为例（表\ref{tab:ch3-cifar100-latency}），场景1中FedFlas的epoch时延为161.36秒，相对FedAvg的2592.26秒和SFL的1193.61秒分别加速16.07倍和7.40倍；场景2中FedFlas为176.87秒，相对FedAvg和SFL分别加速4.52倍和2.01倍。场景1服务器资源充裕，单个终端可以同时利用更多服务器，空间路径的收益更大；场景2中10个终端竞争5台服务器，并发负载限制了每个终端可获得的并行度，加速比随之减小，但FedFlas仍保持明显优势。这一对比说明空间路径并行的收益取决于可用资源与并发工作量之间的关系，这也是调度算法需要联合考虑路径数和卸载位置的原因。
+
+\begin{table}[htbp]
+\centering
+\caption{CIFAR100平均epoch时延与加速比}
+\label{tab:ch3-cifar100-latency}
+\small
+\begin{tabular}{lrr}
+\toprule
+方法或指标 & 场景1 & 场景2 \\
+\midrule
+FedAvg时延 / s & 2592.26 & 799.69 \\
+SFL时延 / s & 1193.61 & 354.66 \\
+FedFlas时延 / s & 161.36 & 176.87 \\
+相对FedAvg加速比 & 16.07 & 4.52 \\
+相对SFL加速比 & 7.40 & 2.01 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+单轮时延的降低最终要体现为更快的收敛。图\ref{fig:ch3-convergence}给出场景2中训练损失随累计训练时间的变化。FedFlas与FedFlasNS的曲线都显著左移：仅凭空间路径并行，FedFlasNS在MNIST上达到稳定的时间为231.64秒，而FedAvg和SFL分别为691.30秒和710.85秒；CIFAR100上三者分别为7605.51秒、35986.26秒和15959.54秒。完整FedFlas在此基础上进一步降低了稳定损失，FashionMNIST上为0.108，低于MergeSFL的0.1389和GAS的0.1875；CIFAR100上为0.4523，低于MergeSFL的1.2528和GAS的1.0896。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[page=10,trim=45bp 602bp 434bp 50bp,clip,width=0.48\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}\hfill
+\includegraphics[page=10,trim=178bp 602bp 306bp 50bp,clip,width=0.48\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}
+\par\smallskip
+\includegraphics[page=10,trim=306bp 602bp 177bp 50bp,clip,width=0.48\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}\hfill
+\includegraphics[page=10,trim=435bp 602bp 39bp 50bp,clip,width=0.48\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}
+\caption{场景2中各方法训练损失随累计时间的变化}
+\label{fig:ch3-convergence}
+\end{figure}
+
+图\ref{fig:ch3-acc-curves}按训练轮次给出两个场景下的测试准确率曲线。FedFlasNS与FedAvg、SFL的曲线基本重合，这与定理3.1一致：空间路径改变的是执行方式而非训练语义，因此在相同轮次下与单路径分割训练具有相近的学习行为。完整FedFlas的曲线在简单数据集上与其他方法接近，在数据更复杂、终端更多的设置中优势明显：场景2的CIFAR100上，FedFlas在第20轮即超过其他方法第50轮的准确率。跨终端梯度共享使服务器侧参数每一步都沿多个终端的共同方向更新，有效缓解了非独立同分布数据导致的客户端漂移。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{content/figures/ch03/ch3_accuracy_curves.pdf}
+\caption{两个场景下各方法测试准确率随训练轮次的变化}
+\label{fig:ch3-acc-curves}
+\end{figure}
+
+最终测试准确率进一步印证了上述分析。表\ref{tab:ch3-accuracy}汇总八个数据集与场景组合下的结果，FedFlas在全部组合中取得最高准确率。场景2的CIFAR10上，FedFlas为73.55\%，FedAvg和SFL分别为67.99\%和67.51\%；CIFAR100上FedFlas为55.14\%，高出FedAvg和SFL约11个百分点，也高出同样针对非独立同分布设计的MergeSFL和GAS约5.6个百分点。FedFlasNS与FedAvg、SFL的准确率处于同一水平，说明空间划分本身不损害模型精度，精度提升来自梯度共享机制。
+
+\begin{table}[htbp]
+\centering
+\caption{四数据集、两场景的最终测试准确率（\%）}
+\label{tab:ch3-accuracy}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{MNIST} & \multicolumn{2}{c}{FashionMNIST}
+ & \multicolumn{2}{c}{CIFAR10} & \multicolumn{2}{c}{CIFAR100} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+方法 & 场景1 & 场景2 & 场景1 & 场景2 & 场景1 & 场景2 & 场景1 & 场景2 \\
+\midrule
+FedAvg & 97.70 & 96.98 & 91.33 & 88.79 & 70.59 & 67.99 & 56.54 & 44.21 \\
+SFL & 97.83 & 97.23 & 91.36 & 88.80 & 71.10 & 67.51 & 56.35 & 44.19 \\
+MergeSFL & 97.27 & 96.87 & 90.37 & 90.31 & 69.54 & 70.64 & 55.53 & 49.32 \\
+GAS & 97.62 & 96.89 & 90.79 & 90.97 & 72.23 & 72.03 & 53.53 & 49.51 \\
+FedFlasNS & 97.71 & 97.10 & 90.43 & 89.11 & 70.59 & 69.18 & 55.60 & 45.09 \\
+FedFlas & \textbf{98.21} & \textbf{98.17} & \textbf{91.48} & \textbf{90.99}
+ & \textbf{73.82} & \textbf{73.55} & \textbf{58.41} & \textbf{55.14} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{调度算法比较与真实设备部署}
+
+图\ref{fig:ch3-schedule}比较不同调度方法在10--60 MB/s端边带宽下的epoch时延。随机划分加均匀卸载忽略了节点能力与负载，容易产生关键慢路径；贪心卸载考虑了当前负载，但随机选取的路径数往往不合适；DQN和SAC直接学习完整卸载矩阵，动作空间随路径数快速膨胀，训练难以充分收敛。GWPPO先选择路径结构、再逐路径分配，在两个场景和全部带宽条件下都取得最低时延。场景1带宽为60 MB/s时，GWPPO的epoch时延为233.03秒，DQN为281.06秒，SAC为307.88秒，GWPPO分别降低17.09\%和24.31\%。端到端方法的不稳定性在SAC上表现明显：带宽由20 MB/s增至25 MB/s时，其时延反而由260.75秒升至271.58秒，说明大动作空间下学到的策略未能利用通信条件的改善。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[page=11,trim=45bp 480bp 305bp 185bp,clip,width=0.92\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}
+\caption{不同端边带宽下各调度方法的epoch时延（左：场景1；右：场景2）}
+\label{fig:ch3-schedule}
+\end{figure}
+
+为检验仿真结论在实际系统中的表现，本文搭建了真实设备平台：3台Raspberry Pi 5作为终端，2台NVIDIA Jetson Nano和1台PC作为边缘服务器，在CIFAR10上比较FedAvg、SFL和FedFlas。图\ref{fig:ch3-real}给出墙钟epoch时延与准确率随时间的变化，表\ref{tab:ch3-real}列出具体数值。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[page=12,trim=45bp 434bp 308bp 235bp,clip,width=0.92\textwidth]{content/figures/draft-ch03/fedflas-source.pdf}
+\caption{真实设备部署的epoch墙钟时延与准确率随时间变化}
+\label{fig:ch3-real}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{CIFAR10真实设备部署结果}
+\label{tab:ch3-real}
+\small
+\begin{tabular}{lrrr}
+\toprule
+方法 & epoch时延 / s & 相对FedFlas时延比 & 最终准确率 / \% \\
+\midrule
+FedAvg & 424.44 & 4.30 & 71.15 \\
+SFL & 242.16 & 2.45 & 71.12 \\
+FedFlas & 98.77 & 1.00 & 73.69 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+FedFlas的epoch时延为98.77秒，相对SFL降低59.21\%，相对FedAvg降低76.73\%，最终准确率分别高出2.57和2.54个百分点。真实部署包含了实际的框架调度、序列化和网络协议开销，结果表明空间路径并行的收益在异构硬件上同样成立，FedFlas能够把多台性能各异的边缘设备组织为同一训练计算的并行执行单元。
+
+\section{本章小结}
+
+本章针对分割训练无法利用多台边缘服务器的问题，提出了空间路径并行训练框架FedFlas。通过输出归属划分与完整感受野追溯，FedFlas将切分层与融合层之间的卷积计算组织为可独立执行的空间路径；本章证明了在共享参数与完整依赖条件下路径参数梯度之和等于未划分梯度，并给出重叠输入梯度的累加规则，在LeNet和AlexNet上以浮点舍入级误差验证了这一结论。在此基础上，本章区分了路径重构与跨终端梯度共享两个聚合层次，建立了包含计算、通信和同步屏障的时延模型，设计了灰狼搜索选择路径数、PPO逐路径卸载的两阶段调度方法GWPPO。实验表明，FedFlas在CIFAR100上相对SFL最多加速7.40倍，在八个数据集与场景组合中均取得最高准确率，真实设备上的epoch时延相对SFL降低59.21\%。
+
+FedFlas的调度以决策时刻的资源快照为依据，隐含假设终端与服务器之间的接入关系在训练过程中保持不变。当终端移动时，其接入点、到各服务器的通信路径以及可持续参与训练的时间都会随之变化，按快照选出的路径配置会逐渐失去最优性。下一章将以本章的空间路径机制为基础，研究考虑终端移动性的任务分割与并行调度。
+
+\chapter{考虑终端移动性的任务分割与并行调度方法}
+\label{chap:04-mobile-training}
+
+\section{引言}
+\label{sec:ch04-motivation}
+
+上一章提出的FedFlas通过空间路径划分与梯度重构，使多台异构边缘服务器能够并行承担同一次训练计算，并以GWPPO联合决定路径数与卸载位置。GWPPO依据决策时刻的资源快照求解，所得配置在一个训练轮次内保持不变，这隐含了终端接入关系稳定的假设。车载终端、移动机器人和随身设备等移动终端在训练过程中不断改变接入点，其上传数据进入边缘网络的位置也随之改变：原先与终端同处一个站点的服务器可能变为需要经过跨站回传才能到达，原先较远的服务器则可能成为就近节点。路径卸载的通信代价因此随时间变化，按快照选出的配置会逐渐失去最优性；与此同时，终端可能在训练进行中离开服务区域，多个终端还会在服务器和回传链路上相互竞争。
+
+移动性对路径卸载的影响首先体现在通信路由上。在实际的移动边缘计算部署中，边缘服务器通常与基站或汇聚站点共址，每个站点下辖若干接入点\cite{mao2017}。终端经接入点接入后，访问本站点服务器只经过站内高速链路，访问其他站点的服务器则需要经过带宽有限、时延更高的站间回传。FedFlas中一条远端路径包含切分层输入上传、融合层输出返回、融合层梯度上传和切分层梯度返回四次传输，每次传输都要经过“终端—接入点—所在站点—目标服务器”的路由。终端移动改变的正是这条路由的起点：当终端从站点A移动到站点B时，原本分配在A站服务器上的路径需要经过回传才能交换数据，而B站服务器反而成为代价最低的执行位置。除路由变化外，移动性还通过另外两种方式影响训练：无线速率随终端与接入点的距离变化，越区切换期间无线传输暂停，这改变了不同路径数下上传数据量与计算量之间的权衡；终端离开服务区域后不再参与训练，同步训练步中尚未完成的部分随之作废。前者要求调度随时间调整，后者要求调度避免在终端即将离开时启动无法完成的工作。
+
+应对上述变化最直接的方式是频繁地按当前状态重新运行快照调度。然而，改变路径配置并非没有代价：新的执行服务器需要获得最新的中段参数，各节点需要更新路由与缓冲，协调服务器需要分发新方案，这些操作都会占用训练时间。如果每一步都追随瞬时最优，配置会在相近方案之间频繁抖动，重配置开销抵消甚至超过所获收益。另一方面，快照只描述当前时刻的位置，而一次重配置的收益要在随后若干个训练步中才能兑现；终端正以每秒数米到十余米的速度移动时，当前最优的配置在几秒后可能已不再最优。
+
+据此，本章的基本思路是：调度决策在同步训练步的边界进行，此时各节点没有进行中的路径计算，改变配置不需要迁移中间激活；决策依据的不是当前位置，而是对未来一段时间轨迹的预测；是否切换配置由预测收益与重配置代价共同决定。按照这一思路，本章以FedFlas的空间路径机制为基础，提出移动感知的滚动重划分方法M-FedFlas。第\ref{sec:ch04-model}节建立站点化边缘部署下的移动接入模型与多终端同步训练步的时延模型，并把调度目标定义为服务期间完成的有效训练步数；第\ref{sec:ch04-method}节给出步边界重划分、轨迹前瞻评价和切换判据三个组成部分及其算法流程；第\ref{sec:ch04-exp}节介绍基于带交通方式标注的GeoLife真实轨迹构造的实验场景，随后一节在步行、骑行、公交和汽车四类移动模式下评价方法性能并分析各组成部分的作用。
+
+\section{系统模型与问题形式化}
+\label{sec:ch04-model}
+
+\subsection{站点化边缘部署与移动接入}
+
+服务区域由$M$个站点组成，站点集合记为$\mathcal S$，每个站点$m$部署一台边缘服务器，服务器集合与站点一一对应，记服务器$e$的处理能力为$f_e$。接入点按蜂窝网格覆盖服务区域，每个接入点隶属于其所在的站点。接入点到本站服务器经站内链路连接，带宽为$W_0$、时延为$\ell_0$；站点之间经回传链路连接，每条有向站间链路带宽为$W_1$，每跨越一个站点增加时延$\ell_1$，站间跳数记为$h(m,m')$。数据量为$D$的消息从站点$m$送达服务器$e$的传输时间为
+\begin{equation}
+ \omega(m,e,D)=
+ \begin{cases}
+  \ell_0+D/W_0, & m=e,\\
+  h(m,e)\,\ell_1+D/W_1+q_{m,e}, & m\neq e,
+ \end{cases}
+ \label{eq:ch04-wired}
+\end{equation}
+其中$q_{m,e}$为站间链路上的排队等待时间。所有终端共享站间链路，链路按先到先服务处理消息。
+
+终端$c$在时刻$t$的位置为$\boldsymbol r_c(t)$，服务接入点为$a_c(t)$，所在站点为$\sigma_c(t)$。无线速率随终端到接入点中心的归一化距离$\rho_c(t)\in[0,1]$线性下降：
+\begin{equation}
+ R_c(t)=\big[R_{\max}-(R_{\max}-R_{\min})\rho_c(t)\big]\cdot\boldsymbol 1\{t\notin\mathcal H_c\},
+ \label{eq:ch04-radio}
+\end{equation}
+其中$\mathcal H_c$为切换中断区间的并集，每次越区切换中断$\Delta_{\rm ho}$。终端的上行与下行传输分别在各自的无线队列中先到先服务。记累计无线容量为$\Phi_c(t)=\int_0^tR_c(u)\,\mathrm du$，则在时刻$t_s$开始传输、数据量为$D$的消息完成于
+\begin{equation}
+ t^{\rm end}=\Phi_c^{-1}\big(\Phi_c(t_s)+D\big).
+ \label{eq:ch04-cumulative}
+\end{equation}
+该表达自然包含了切换中断：中断期间$\Phi_c$不增长，传输在恢复接入后继续累计。令$\tau_c$为终端首次离开服务区域的时刻，此后终端不再参与本次训练会话。
+
+\subsection{多终端同步训练步与优化目标}
+
+一组终端$\mathcal C$在服务区域内进行FedFlas训练。训练按同步步推进，第$k$步在时刻$t_k$开始，配置为$\boldsymbol a_k=\{(s_c,\boldsymbol x_c)\}_{c\in\mathcal C}$，其中$s_c\in\mathcal P$为终端$c$的路径数，$\boldsymbol x_c=(x_{c,0},x_{c,1},\ldots,x_{c,M})$为本地及各服务器承担的路径条数，$\sum_ix_{c,i}=s_c$。第\ref{sec:ch3-exp-numerics}节的数值验证表明，路径数在训练步之间变化不影响梯度重构的正确性，因此相邻训练步可以采用不同配置。
+
+一个训练步沿第\ref{chap:03-fedflas}章的依赖关系执行：
+\begin{enumerate}
+ \item 终端依次上传远端路径的切分层输入，消息在发送时刻经终端所在站点路由至目标服务器；
+ \item 服务器按到达顺序执行各终端路径的前向计算，结果路由回终端当前所在站点并经无线下行返回；
+ \item 终端收齐全部路径输出后完成融合、后缀前向与反向计算，再上传各路径的融合层梯度；
+ \item 服务器执行路径反向计算，同一服务器先对同一终端的路径梯度求和，再将贡献发送至协调服务器；
+ \item 协调服务器按式\eqref{eq:ch3-global-sharing}归约所有终端的贡献，并将共享梯度广播给参与计算的服务器及持有本地路径的终端，全部节点完成更新后本步结束。
+\end{enumerate}
+每条消息的路由由其发送时刻终端所在的站点决定，因此终端在一步内跨越站点时，后续消息自动改走新路由。服务器计算按到达顺序排队，前向任务先于反向任务，体现了多个终端对同一服务器的竞争。记第$k$步的结束时刻为
+\begin{equation}
+ t_{k+1}=\Psi(\boldsymbol a_k,t_k;\{\boldsymbol r_c\}),
+ \label{eq:ch04-step}
+\end{equation}
+$\Psi$由上述依赖关系与各资源的排队过程确定。若终端$c$在自己的部分完成之前离开服务区域，其本步贡献作废，并退出后续训练；令$Y_{c,k}=1$表示终端$c$完整完成了第$k$步。
+
+在上述训练步模型中，调度器的决策变量是每一步的配置$\boldsymbol a_k$。训练会话持续$H$秒。若第$k$步的配置与上一步不同，执行前需要支付重配置时间$\delta$，用于向新增执行节点分发中段参数并更新路由与缓冲。调度目标是最大化会话期间完成的有效终端步数：
+\begin{equation}
+ \begin{aligned}
+ \max_{\{\boldsymbol a_k\}}\quad & N=\sum_{k}\sum_{c\in\mathcal C}Y_{c,k},\\
+ \text{s.t.}\quad & t_{k+1}=\Psi\big(\boldsymbol a_k,\,t_k+\delta\cdot\boldsymbol 1\{\boldsymbol a_k\neq\boldsymbol a_{k-1}\};\{\boldsymbol r_c\}\big),\quad t_{k+1}\le H,\\
+ & s_c\in\mathcal P,\quad \textstyle\sum_{i}x_{c,i}=s_c,\quad x_{c,i}\in\mathbb Z_{\ge0}.
+ \end{aligned}
+ \label{eq:ch04-objective}
+\end{equation}
+有效终端步数直接对应参与梯度共享的样本批次数，是训练进度的度量。为比较服务时长不同的会话，实验中报告有效训练吞吐$\eta=N/\sum_c\min(\tau_c,H)$，单位为“终端步/分钟”。
+
+问题\eqref{eq:ch04-objective}有三个难点。第一，$\Psi$依赖未来轨迹，而调度器在决策时只能观察到历史位置；第二，各训练步的配置通过重配置开销和共享资源相互耦合，构成序贯决策问题；第三，单步配置空间本身就很大，本章实验中每个终端有1635个候选配置，多终端联合空间随终端数指数增长。
+
+\section{移动感知的滚动重划分方法}
+\label{sec:ch04-method}
+
+M-FedFlas由轨迹预测、前瞻评价、逐终端配置搜索和切换判据四部分组成，在每个训练步边界执行一次，整体流程见图\ref{fig:ch04-framework}与算法\ref{alg:ch04-mfed}。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,
+ box/.style={draw,rounded corners,align=center,minimum height=1.0cm,text width=2.6cm,fill=gray!6},
+ io/.style={draw,align=center,minimum height=0.8cm,text width=2.4cm}]
+\node[io] (hist) at (0,0) {终端历史轨迹\\（最近30 s）};
+\node[box] (pred) at (3.4,0) {轨迹预测\\未来位置情景};
+\node[box] (eval) at (6.8,0) {前瞻评价\\预测吞吐$\hat\eta(\boldsymbol a)$};
+\node[box] (search) at (10.2,0) {逐终端配置搜索\\候选筛选与最优响应};
+\node[box] (gate) at (10.2,-2.2) {切换判据\\收益与重配置代价};
+\node[box] (exec) at (6.8,-2.2) {下一训练步执行\\路径计算与梯度共享};
+\node[io] (state) at (3.4,-2.2) {资源状态\\服务器、链路、站点};
+\draw[->] (hist) -- (pred);
+\draw[->] (pred) -- (eval);
+\draw[->] (eval) -- (search);
+\draw[->] (search) -- (gate);
+\draw[->] (gate) -- node[above]{$\boldsymbol a_{k}$} (exec);
+\draw[->] (state) -- (exec);
+\draw[->] (state.north) -- (eval.south west);
+\draw[->,dashed] (exec.south) -- ++(0,-0.6) -| node[pos=0.25,below]{步边界触发下一次决策} (hist.south);
+\end{tikzpicture}
+\caption{M-FedFlas的决策流程}
+\label{fig:ch04-framework}
+\end{figure}
+
+\subsection{轨迹预测与前瞻评价}
+
+调度器在时刻$t$只使用终端在$t$之前的位置，本章考虑两种轨迹预测器。第一种是恒速外推：以最近10秒位置的最小二乘斜率估计速度$\boldsymbol v_c$，预测轨迹为$\hat{\boldsymbol r}_c(t+u)=\boldsymbol r_c(t)+\boldsymbol v_cu$。它只给出一个情景，计算开销最低，但无法表达转弯、加减速和停靠。
+
+第二种是历史情景近邻预测，用于弥补恒速外推的上述不足。该方法从训练用户的轨迹中构建运动片段库：每个锚点记录其最近10秒速度大小、在航向坐标系中表示的最近30秒速度以及最近3秒平均速率作为特征，并保存其后90秒相对于自身恒速运动的位移残差（同样在航向坐标系中表示）。查询时按标准化特征距离$d_j$选取$k$个近邻，赋予权重$q_j\propto(1+d_j)^{-1}$，第$j$个情景为
+\begin{equation}
+ \hat{\boldsymbol r}^{(j)}_c(t+u)=\boldsymbol r_c(t)+\boldsymbol\Theta_c^{\mathsf T}\Big(\big[\|\boldsymbol v_c\|u,\,0\big]^{\mathsf T}+\lambda\,\boldsymbol\epsilon_j(u)\Big),
+ \label{eq:ch04-scenario}
+\end{equation}
+其中$\boldsymbol\Theta_c$为由终端当前航向确定的旋转矩阵，$\boldsymbol\epsilon_j(u)$为近邻在$u$秒时的残差位移。航向坐标系使得“前方路口右转”这类运动模式可以在不同朝向的轨迹之间复用。最后按权重分层抽取$S$个等权情景供前瞻评价使用。
+
+预测情景的作用是为配置评价提供未来时刻的系统状态。给定预测情景$\omega$，把各终端的预测轨迹代入式\eqref{eq:ch04-radio}--\eqref{eq:ch04-step}，即可计算任意配置在未来某时刻开始执行时的步时长与完成情况。考虑到配置的收益要在随后若干步中兑现，M-FedFlas在前瞻时域$T$内选取若干评价时刻$\mathcal U=\{0,T/2\}$，定义配置$\boldsymbol a$的预测有效训练吞吐为
+\begin{equation}
+ \hat\eta(\boldsymbol a)=\frac{1}{S|\mathcal U|}\sum_{\omega}\sum_{u\in\mathcal U}
+ \frac{\sum_{c}Y_c(\boldsymbol a,t+u;\omega)}{\Psi(\boldsymbol a,t+u;\omega)-(t+u)}.
+ \label{eq:ch04-lookahead}
+\end{equation}
+分子统计在该情景中能够完成本步的终端数，因此预测会提前离开服务区域的终端不再为配置贡献收益；分母为步时长。评价时刻$u=T/2$使配置的选择兼顾终端在半个时域后的位置，例如即将跨入相邻站点的终端会倾向于提前把路径放到目的站点的服务器上，或在过渡期间更多地保留本地路径。
+
+\subsection{逐终端配置搜索与切换判据}
+
+多终端联合配置空间无法穷举。M-FedFlas采用逐终端最优响应：依次固定其他终端的配置，对终端$j$的全部候选配置评价式\eqref{eq:ch04-lookahead}并取最优，循环至配置不再变化或达到轮数上限。由于共享服务器与回传链路的排队过程完整体现在$\Psi$中，终端$j$在选择时会避开已被其他终端占满的服务器。为进一步降低开销，搜索采用两级筛选：先在单一情景、单一评价时刻上对全部候选做向量化评价，保留得分最高的64个及当前配置，再在全部情景与评价时刻上精确评价。训练步之间的配置变化通常较小，因此除首次决策外，搜索以上一步配置为初值且只进行一轮。
+
+搜索给出的只是候选的新配置，是否采用还要权衡重配置代价。设当前配置为$\boldsymbol a$，搜索得到的新配置为$\boldsymbol a'$。切换的收益是在前瞻时域内以更高吞吐运行，代价是重配置时间$\delta$内无法训练。按新配置的吞吐折算，切换有利的条件为
+\begin{equation}
+ \big(\hat\eta(\boldsymbol a')-\hat\eta(\boldsymbol a)\big)\,T>\delta\,\hat\eta(\boldsymbol a').
+ \label{eq:ch04-switch}
+\end{equation}
+不满足该条件时保持原配置。该判据过滤掉了收益不足以覆盖重配置开销的微小改进，从而抑制配置抖动；当终端跨越站点、原配置的通信代价显著上升时，收益项迅速增大，判据允许及时切换。前瞻时域$T$控制判据的保守程度：$T$越大，单次切换的收益摊销越充分，切换越积极，但预测误差也随之增大。本章在验证集上选择$T$。
+
+\subsection{算法流程与复杂度}
+
+算法\ref{alg:ch04-mfed}给出M-FedFlas的完整流程。决策在训练步边界触发，不阻塞训练：调度器使用触发时刻之前的信息计算新配置，计算期间训练按原配置继续，新配置在计算完成后的第一个步边界生效。这样，决策耗时只延迟配置生效的时间，而不直接占用训练时间。
+
+设每个终端的候选配置数为$K$，筛选保留$K'$个，情景数为$S$，评价时刻数为$|\mathcal U|$，一次步时长评价的代价为$O(CP\log(CP))$（$P$为单终端最大远端路径数，对数项来自服务器排队排序），则一次决策的代价为$O\big(C\,(K+K'S|\mathcal U|)\,CP\log(CP)\big)$。所有候选的评价都以向量形式批量计算。
+
+\begin{algorithm}[htbp]
+ \caption{M-FedFlas移动感知滚动重划分}
+ \label{alg:ch04-mfed}
+ \begin{algorithmic}[1]
+  \Require 初始配置$\boldsymbol a_0$，候选集$\mathcal A$，前瞻时域$T$，重配置时间$\delta$
+  \State $\boldsymbol a\gets\boldsymbol a_0$，$t\gets0$
+  \While{仍有终端在服务区域内且$t<H$}
+   \If{没有进行中的决策}
+    \State 依据$t$之前的轨迹为各终端生成预测情景$\Omega$，启动决策
+    \State \quad$\boldsymbol a'\gets\boldsymbol a$
+    \State \quad\textbf{for} 每个在线终端$j$ \textbf{do}
+    \State \quad\quad 在单一情景上评价$\mathcal A$，保留前$K'$个候选
+    \State \quad\quad 在$\Omega\times\mathcal U$上按式\eqref{eq:ch04-lookahead}评价并更新$\boldsymbol a'_j$
+    \State \quad\textbf{end for}
+    \State \quad\textbf{if} 式\eqref{eq:ch04-switch}不成立 \textbf{then} $\boldsymbol a'\gets\boldsymbol a$
+   \EndIf
+   \If{决策已完成且$\boldsymbol a'\neq\boldsymbol a$}
+    \State $\boldsymbol a\gets\boldsymbol a'$，$t\gets t+\delta$
+   \EndIf
+   \State 以配置$\boldsymbol a$执行一个同步训练步，$t\gets\Psi(\boldsymbol a,t)$
+   \State 移除已离开服务区域的终端
+  \EndWhile
+ \end{algorithmic}
+\end{algorithm}
+
+\section{实验设置}
+\label{sec:ch04-exp}
+
+本章的实验场景由真实移动轨迹、站点化边缘部署和SplitLeNet训练负载三部分构成。移动轨迹采用Microsoft GeoLife GPS轨迹数据集1.3版\cite{zheng2009}中带交通方式标注的部分。根据标注时间区间为每个GPS点赋予交通方式，取步行、骑行、公交、汽车（含出租车）四类地面交通方式的连续片段，在采样间隔超过10秒或隐含速度超过45 m/s处断开，保留长度不少于120秒的片段，并以1秒间隔线性重采样到局部米制坐标。按用户标识哈希将用户划分为训练、验证和测试三部分（比例约为6:2:2），同一用户只出现在一个部分中，最终训练、验证、测试分别包含20、5、12名用户。训练部分用于构建历史情景库（约41万个锚点），验证部分用于选择前瞻时域，全部结果在测试用户上报告。
+
+四类方式在测试部分的速度中位数分别约为1.2、2.9、5.5和9.0 m/s。训练会话按如下方式构造：在服务区域内随机选取同一交通方式下的6条不同测试轨迹片段，以各自的一个时刻对齐为会话起点，构成一个6终端训练组，各终端保留原始轨迹的坐标、速度与采样间隔。共构造201个训练组，其中步行60组、骑行21组（受该方式测试数据量限制）、公交60组、汽车60组，每个会话持续300秒。
+
+这些训练组运行在$2\times2$个边长1200米的站点构成的服务区域中，共4台服务器，接入点边长200米。设备与链路参数沿用第\ref{chap:03-fedflas}章的实验设置并补充移动接入参数，见表\ref{tab:ch04-setting}。训练负载为第\ref{chap:03-fedflas}章的SplitLeNet在CIFAR10上的批次计算，路径数取$\mathcal P=\{4,9,16\}$，各路径的计算量与四类消息数据量取自FedFlas调度器的实测负载表。每个终端的配置限定为本地加至多两台服务器，候选配置共1635个。6个终端的处理能力在31--45 GFLOPS间均匀分布。
+
+\begin{table}[htbp]
+ \centering
+ \caption{移动场景实验参数}
+ \label{tab:ch04-setting}
+ \small
+ \setlength{\tabcolsep}{8pt}
+ \begin{tabular}{ll}
+  \toprule
+  参数 & 取值\\
+  \midrule
+  站点布局、站点边长 & $2\times2$，1200 m\\
+  服务器处理能力 & 800、500、600、400 GFLOPS\\
+  终端处理能力 & 31--45 GFLOPS\\
+  接入点边长、无线速率 & 200 m，10--60 MB/s（随距离线性下降）\\
+  越区切换中断 & 0.1 s\\
+  站内链路 & 1 Gbps，1 ms\\
+  站间回传链路 & 100 Mbps，每跳5 ms，共享排队\\
+  重配置时间$\delta$ & 0.5 s\\
+  训练会话时长$H$、终端数 & 300 s，6\\
+  负载 & SplitLeNet/CIFAR10，批大小64，$\mathcal P=\{4,9,16\}$\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+对比方法的设计目的是逐一分离调度时机、切换判据和轨迹预测的作用。所有方法使用相同的候选配置集、相同的步时长模型和相同的初始配置（会话开始时按快照求得的最优配置），区别只在于何时、依据什么信息改变配置：
+\begin{itemize}
+ \item \textbf{FedFlas-Once}：会话开始时按快照求解一次并保持不变，对应第\ref{chap:03-fedflas}章按轮次决策的使用方式。快照求解采用与M-FedFlas相同的配置搜索过程，以排除求解器差异对比较的影响。
+ \item \textbf{FedFlas-Periodic}：每30秒按当前快照重新求解一次。
+ \item \textbf{Reactive}：每个训练步边界按当前快照重新求解，只要结果不同即切换。
+ \item \textbf{Nearest-ES}：借鉴移动服务跟随的思想\cite{ouyang2018}，每步把全部路径放在终端当前所在站点的服务器上，只优化路径数。
+ \item \textbf{Reactive-Gain}：每步按快照求解，并使用切换判据\eqref{eq:ch04-switch}，用于分离切换判据与轨迹预测各自的作用。
+ \item \textbf{M-FedFlas}：本章方法，使用恒速外推预测；\textbf{M-FedFlas-HS}为使用历史情景近邻预测（$k=9$，$S=5$）的变体。
+ \item \textbf{Oracle}：以真实未来轨迹代替预测，其余与M-FedFlas相同，作为预测完全准确时的参考。
+\end{itemize}
+前瞻时域在验证用户上选择：M-FedFlas与M-FedFlas-HS取$T=10$秒，Reactive-Gain取$T=5$秒。所有方法的决策均按第\ref{sec:ch04-method}节的非阻塞方式执行，决策耗时以实测CPU时间计入配置生效时刻。主要指标为有效训练吞吐，并报告重配置次数与决策耗时。组间比较采用配对差值，95\%置信区间由2000次自助重采样得到。
+
+\section{实验结果与分析}
+
+\subsection{整体性能}
+
+表\ref{tab:ch04-main}给出各方法在四类移动模式下的有效训练吞吐，图\ref{fig:ch04-bars}为其直观对比。M-FedFlas在全部201个训练组上的平均吞吐为43.73终端步/分钟，相对FedFlas-Once提高31.9\%（95\%置信区间[27.9\%, 36.1\%]），达到Oracle的99.6\%。
+
+\begin{table}[htbp]
+ \centering
+ \caption{不同移动模式下的有效训练吞吐（终端步/分钟）}
+ \label{tab:ch04-main}
+ \small
+ \setlength{\tabcolsep}{5pt}
+ \begin{tabular}{lrrrrrrr}
+  \toprule
+  方法 & 步行 & 骑行 & 公交 & 汽车 & 全部 & 相对Oracle & 重配置次数\\
+  \midrule
+  FedFlas-Once & 37.12 & 36.46 & 30.44 & 30.72 & 33.15 & 0.754 & 0.0\\
+  FedFlas-Periodic & 40.38 & 43.05 & 39.73 & 37.37 & 39.57 & 0.899 & 5.7\\
+  Reactive & 40.30 & 43.46 & 40.60 & 39.51 & 40.48 & 0.920 & 32.6\\
+  Nearest-ES & 40.36 & 43.98 & 43.19 & 42.67 & 42.27 & 0.961 & 6.7\\
+  Reactive-Gain & 41.43 & 45.12 & 43.09 & 42.03 & 42.49 & 0.967 & 6.1\\
+  M-FedFlas-HS & 42.23 & 45.85 & 44.18 & 43.50 & 43.57 & 0.992 & 7.6\\
+  \textbf{M-FedFlas} & \textbf{42.22} & \textbf{46.10} & \textbf{44.18} & \textbf{43.95} & \textbf{43.73} & \textbf{0.996} & 8.9\\
+  \midrule
+  Oracle & 42.43 & 46.12 & 44.56 & 43.99 & 43.92 & 1.000 & 8.4\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.92\textwidth]{content/figures/ch04/ch4_main_bars.pdf}
+ \caption{不同移动模式下各方法的有效训练吞吐}
+ \label{fig:ch04-bars}
+\end{figure}
+
+FedFlas-Once的性能随移动速度增加而明显下降：步行时为37.12，公交和汽车时降至约30.5。终端以公交或汽车速度移动时，300秒内会穿越多个站点，会话开始时选定的服务器很快变为远端节点，路径数据被迫经过回传链路，多个终端还在同一回传链路上排队。M-FedFlas在公交和汽车模式下相对FedFlas-Once分别提高45.1\%和43.1\%，在步行模式下也提高13.7\%。即使终端只在少数站点之间移动，随时间调整路径数与卸载位置依然有效。
+
+图\ref{fig:ch04-cdf}给出各方法相对Oracle的吞吐比在训练组上的分布。M-FedFlas在201个训练组中的200个上达到Oracle的95\%以上，分布最为集中；FedFlas-Once的分布拖有很长的左尾，约22\%的训练组不足Oracle的60\%，这些训练组中的终端基本在会话开始后不久就离开了初始站点。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.62\textwidth]{content/figures/ch04/ch4_cdf.pdf}
+ \caption{各方法相对Oracle有效训练吞吐比的累计分布}
+ \label{fig:ch04-cdf}
+\end{figure}
+
+\subsection{滚动重划分、切换判据与轨迹预测的作用}
+
+对比各基线可以分离M-FedFlas各组成部分的贡献。FedFlas-Periodic每30秒重新求解一次，吞吐比FedFlas-Once提高19.4\%，说明随时间更新配置是应对移动性的第一要素；但30秒的间隔对公交和汽车来说过长，终端在两次决策之间已经越过站点边界。Reactive把决策频率提高到每步一次，吞吐却只比FedFlas-Periodic略高，原因在于它平均每个会话重配置32.6次，大量切换发生在吞吐相近的配置之间，0.5秒的重配置开销累积起来抵消了频繁调整的收益。
+
+加入切换判据后，Reactive-Gain的重配置次数降至6.1次，吞吐提高到42.49，配对差值为2.01终端步/分钟（95\%置信区间[1.80, 2.22]），在90\%的训练组上优于Reactive。同样的结论在使用预测的变体上也成立：去掉切换判据后，M-FedFlas-HS的吞吐由43.57降至40.66，重配置次数由7.6次升至31.0次。切换判据是把频繁决策转化为实际收益的关键。
+
+Nearest-ES每步把全部路径放到所在站点的服务器上，避免了回传开销，在公交和汽车模式下表现较好。但它放弃了多服务器并行：当本站服务器算力较弱或被其他终端占用时，把部分路径放到相邻站点的高性能服务器，即使付出回传代价也更有利。M-FedFlas保留了跨站点并行的能力并根据负载权衡，相对Nearest-ES提高3.4\%，且在79\%的训练组上更优。
+
+在滚动重划分与切换判据之外，轨迹预测带来了进一步的增益。Reactive-Gain与M-FedFlas都使用切换判据，区别在于前者依据当前位置评价配置，后者依据预测轨迹在前瞻时域内的多个时刻评价配置。M-FedFlas的吞吐比Reactive-Gain高2.9\%（95\%置信区间[2.5\%, 3.3\%]），在88\%的训练组上更优；差距随移动速度增大，步行时为1.9\%，汽车时为4.6\%。快照调度只能在终端已经进入新站点之后才作出反应，而前瞻评价使调度器在终端即将跨越站点边界时就提前把路径迁往目的站点的服务器，同时把预计即将离开服务区域的终端的工作量降到最低。
+
+两种预测器的效果非常接近：恒速外推的M-FedFlas为43.73，历史情景近邻的M-FedFlas-HS为43.57，二者都在Oracle的1\%以内。表\ref{tab:ch04-pred}给出两种预测器在测试轨迹上的位置误差。在10秒时域上，恒速外推的误差中位数在步行时约为6米，在汽车时约为20米，远小于200米的接入点尺度和1200米的站点尺度，因此在本章选用的10秒前瞻时域内，恒速外推已能准确判断终端即将进入的站点。
+
+历史情景近邻的加权均值在公交和汽车的10秒时域上误差略低于恒速外推，而其5个情景中最接近真实轨迹者的误差只有恒速外推的40\%左右，说明情景集合覆盖了转弯、减速等恒速外推无法表达的运动；这种多情景表达在需要更长前瞻时域或更细粒度接入网格的场景中更有价值。考虑到恒速外推的决策开销更低（见第\ref{sec:ch04-overhead}节），M-FedFlas默认采用恒速外推。
+
+\begin{table}[htbp]
+ \centering
+ \caption{测试轨迹上的位置预测误差中位数（m）}
+ \label{tab:ch04-pred}
+ \small
+ \setlength{\tabcolsep}{4.5pt}
+ \begin{tabular}{lrrrrrrrr}
+  \toprule
+  & \multicolumn{2}{c}{步行} & \multicolumn{2}{c}{骑行} & \multicolumn{2}{c}{公交} & \multicolumn{2}{c}{汽车}\\
+  \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+  预测方法 & 10 s & 30 s & 10 s & 30 s & 10 s & 30 s & 10 s & 30 s\\
+  \midrule
+  静止（当前位置） & 11.2 & 32.2 & 30.3 & 87.2 & 38.8 & 123.7 & 108.0 & 293.6 \\
+  恒速外推 & 5.9 & 17.7 & 8.1 & 28.1 & 13.3 & 56.7 & 18.3 & 83.7 \\
+  历史情景近邻（加权均值） & 6.5 & 21.2 & 8.9 & 32.3 & 12.8 & 60.1 & 17.3 & 88.4 \\
+  历史情景近邻（最优情景） & 2.7 & 8.0 & 4.0 & 13.2 & 5.4 & 22.0 & 7.2 & 35.8 \\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+\subsection{调度过程示例}
+
+图\ref{fig:ch04-case}给出一个汽车训练组的调度过程。终端1沿站点1与站点3的边界道路行驶，300秒内在两个站点之间往返切换5次，其余终端则陆续驶离服务区域。FedFlas-Once始终把终端1的远端路径放在会话开始时所在站点的ES1上，终端进入站点3后这些路径的数据都要经过站间回传，且与其他终端的回传流量相互排队，全组步时长长时间维持在2.5秒左右。Reactive能够跟随站点变化，但在站点边界附近出现了多次短暂的配置抖动（图中第25秒、第80秒和第95--145秒处的短时配置），每次都要支付重配置开销。M-FedFlas的配置变化与终端所在站点的变化基本同步，其余时间保持稳定，全组步时长在大部分时间内低于两种基线。该训练组中，FedFlas-Once、Reactive和M-FedFlas完成的有效终端步数分别为323、429和467。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\textwidth]{content/figures/ch04/ch4_case.pdf}
+ \caption{汽车训练组的调度过程示例。左：6个终端的轨迹与站点划分；右：终端1的远端路径所在服务器及全组步时长随时间的变化}
+ \label{fig:ch04-case}
+\end{figure}
+
+\subsection{参数敏感性与决策开销}
+\label{sec:ch04-sens}
+\label{sec:ch04-overhead}
+
+为考察结论在不同系统条件下的稳定性，本节在每种交通方式下选取25个训练组（骑行为21个），分别改变重配置时间、站间回传带宽、训练组终端数和站点边长，其余参数保持表\ref{tab:ch04-setting}的取值，结果如图\ref{fig:ch04-sens}所示。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\textwidth]{content/figures/ch04/ch4_sens.pdf}
+ \caption{不同系统参数下各方法的有效训练吞吐}
+ \label{fig:ch04-sens}
+\end{figure}
+
+首先考察重配置时间的影响。重配置时间由0.1秒增至2.0秒时，Reactive的吞吐由43.72急剧降至32.90，在2.0秒时甚至低于从不调整的FedFlas-Once（33.61）：频繁切换的开销完全吞噬了调整收益。Reactive-Gain借助切换判据缓解了这一问题，但仍由44.02降至38.37。M-FedFlas的吞吐由45.39平缓降至41.18，在各取值下均与Oracle相差不到0.5\%，且相对Reactive-Gain的优势随重配置时间增大而扩大（0.1秒时3.1\%，2.0秒时7.3\%）。重配置代价越高，越需要依据预测提前、一次到位地完成调整。
+
+站间回传带宽决定了位置相关通信代价差异的大小。回传带宽为50 Mbps时，跨站传输代价很高，FedFlas-Once的吞吐仅为29.24，M-FedFlas为39.97，提高36.7\%；带宽增至1 Gbps后，跨站访问与站内访问的代价差异基本消失，终端在哪个站点已不影响路径的最优放置，各方法的吞吐都接近51，M-FedFlas相对FedFlas-Once的提升缩小到1.7\%。这说明移动感知调度的收益来源正是位置相关的通信代价差异，回传资源越紧张，其价值越大。值得注意的是，Reactive在1 Gbps时明显低于其他方法：此时大量配置的吞吐非常接近，按瞬时最优切换会在它们之间频繁抖动。
+
+训练组规模和站点尺度的影响同样符合上述解释。终端数由3增至10时，各方法的吞吐都因服务器与回传链路的竞争加剧而下降，但M-FedFlas相对FedFlas-Once的提升由20.4\%增至44.0\%：终端越多，固定配置下多个终端在同一条回传链路上排队的情况越严重，随移动调整配置以分散负载的收益越大。10个终端时M-FedFlas的吞吐略高于Oracle，这是因为二者使用相同的逐终端近似搜索，在联合配置空间更大时搜索结果的差异超过了预测误差的影响。站点边长为800米时，终端穿越站点边界更为频繁，FedFlas-Once的吞吐降至31.30，M-FedFlas仍保持在44.04，提升40.7\%；站点边长增至2000米时，M-FedFlas的提升为28.7\%。M-FedFlas在三种站点尺度下的吞吐基本不变，表明滚动重划分能够有效抵消站点边界穿越带来的影响。
+
+除系统参数外，决策本身的开销决定了方法能否在线运行。M-FedFlas单次决策的CPU时间中位数为0.74秒、95分位数为1.92秒，M-FedFlas-HS分别为1.22秒和3.09秒（Python实现，单核）；Reactive与Reactive-Gain同样需要搜索候选配置，中位数约为0.7秒。由于决策以非阻塞方式执行，这一时间只推迟新配置的生效，不占用训练时间；实验中所有方法的结果都已计入这一延迟。与站点穿越的时间尺度（汽车约100秒、步行数分钟）相比，秒级的决策延迟足够及时。若需要进一步降低延迟，候选评价可以直接移植到编译型实现，或利用相邻决策之间候选排名的稳定性减少精确评价的候选数。
+
+\section{本章小结}
+
+本章研究终端移动条件下空间路径训练的任务分割与并行调度。针对移动导致的接入站点变化、无线速率波动和终端离开服务区域，建立了站点化边缘部署下的多终端同步训练步模型，把调度目标定义为服务期间完成的有效终端步数，并提出移动感知的滚动重划分方法M-FedFlas。该方法在训练步边界依据预测轨迹进行前瞻评价，以逐终端最优响应搜索路径数与卸载位置，并通过兼顾重配置开销的切换判据抑制配置抖动。基于GeoLife四类交通方式真实轨迹的实验表明，M-FedFlas相对按快照一次决策的FedFlas提高有效训练吞吐31.9\%，在公交和汽车模式下提高超过43\%，并达到真实轨迹参考的99.6\%；切换判据与轨迹前瞻分别贡献了主要的增益，在10秒前瞻时域下恒速外推即可满足预测需求。
+
+本章与上一章共同处理训练任务：其中每条空间路径都是一次模型更新的必需组成部分，调度的目标是让这些必需计算在动态环境中尽快且完整地完成。下一章转向生成式推理，其中草稿token是可被拒绝的候选计算，调度不仅要决定计算在哪里执行，还要决定在有限预算内生成哪些候选。
+
+\chapter{系统与语义状态协同的边端推测解码优化方法}
+\label{chap:statespec}
+
+\section{引言}
+前两章研究协同训练中必须完整执行的工作：空间路径的贡献需要重构为完整梯度，移动服务窗口内还需要完成同步和参数更新。生成式推理提供了另一种有效性结构。推测解码先生成尚未确认的候选 token，再由目标模型决定哪些候选能够推进输出，不同候选计算具有不同的接受价值，增加并行设备或候选数量并不必然增加有效输出。本章将协同执行的分析从“必需任务能否完整完成”扩展到“有限候选预算如何产生更多有效进展”。
+
+标准推测解码利用较小的草稿模型预测多个未来 token，再由较大的目标模型一次性验证，从而减少逐 token 调用目标模型的次数\cite{leviathan2023,chen2023}。端侧运行草稿模型、边缘服务器运行目标模型，使该机制能够利用端边异构资源。然而，草稿生成、上传与批量验证共同决定每轮耗时：一台低速设备可能拖延其他设备，一棵包含大量低接受概率分支的树则可能占用验证容量而没有带来输出推进。因此，单独提高生成吞吐量或单独提高候选接受率，都不足以保证系统有效吞吐量提高。已有树形推测方法通过多分支候选和动态树结构改善接受深度\cite{specinfer2024,eagle22024,sequoia2024}，分布式推测方法则通过设备协作、流水线和候选长度控制改善执行效率\cite{dssd,goodspeed}。本章关注的是两类决策之间的耦合：服务器分给某台设备多少验证预算，决定其能够搜索的树空间；设备如何构造树，又决定该预算产生多少有效候选以及需要多少准备时间。服务器在分配预算时尚未看到当前轮的候选，设备在建树时也不掌握完整的跨设备状态，因而需要依据分阶段可观察的信息组织在线决策。
+
+为此，本章提出 StateSpec，通过系统感知预算调度器和语义感知草稿树构建器共同优化被接受候选的有效吞吐量。前者结合设备单位准备成本与历史接受收益分配预算，后者根据本地解码状态和验证反馈选择节点扩展顺序；两个模块以同一个有效产出目标相联系，但分别在各自的信息边界内决策。本章其余部分安排如下：第\ref{sec:ss-model}节建立时延模型与草稿树效用模型，给出轮级联合优化问题；第\ref{sec:ss-budget}节推导预算分配的代理问题与整数分配方法；第\ref{sec:ss-tree}节设计在线草稿树构建与反馈学习过程；第\ref{sec:ss-setup}节和第\ref{sec:ss-results}节通过实际模型运行与系统轨迹回放评价整体性能、模块作用与鲁棒性。
+
+\section{系统模型与联合优化问题}
+\label{sec:ss-model}
+
+\subsection{系统组成与时延模型}
+考虑一个目标服务器和 $K$ 个异构草稿设备。每个设备 $i$ 服务一个独立生成请求，维护其已经提交的上下文前缀 $h_{i,t}$。所有设备运行同一种较小的草稿模型，服务器运行目标模型。不同请求之间不共享候选 token，它们共享的是目标端批量验证容量和轮次同步过程，系统目标因此是多个请求有效进展之和。服务器在轮次 $t$ 开始时分配整数预算
+\begin{equation}
+ \mathcal{N}_t=\{N_{i,t}\}_{i=1}^{K},\qquad
+ N_{i,t}\geq 0,\qquad \sum_{i=1}^{K}N_{i,t}\leq N^{\max},
+ \label{eq:ss-budget}
+\end{equation}
+其中 $N^{\max}$ 为目标端本轮最多可以验证的候选节点数。设备在预算内构造草稿树 $\tau_{i,t}$，上传后由服务器将各棵树组织到同一验证批次。目标验证沿合法路径提交被接受的连续前缀，并处理拒绝位置。令 $A_{i,t}$ 表示该轮被接受的草稿 token 数，验证结果同时用于下一轮预算收益估计和本地节点评分器更新。
+
+需要区分的是，预算是节点数量上限，树深度则是单条分支可以推进的长度，两者不能互换：具有 $N$ 个节点的宽树不一定能接受 $N$ 个 token，具有较长深度的链也可能在早期拒绝后失去后续效用。每个非根候选的祖先都必须包含在树中，即树满足前缀闭合约束；根表示已经提交的上下文，不占用本轮候选预算。如图\ref{fig:ss-method}所示，系统状态在预算分配前可观测，当前轮候选的语义信号则在本地生成过程中逐步出现。本文中的语义状态指草稿置信度、路径置信度、深度等解码过程的局部特征，无需额外构造语义标签。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.96\textwidth]{content/figures/draft-ch05/method.pdf}
+ \caption{StateSpec 的两阶段决策与验证反馈流程}
+ \label{fig:ss-method}
+\end{figure}
+
+每轮耗时由设备端的候选准备与服务器端的批量验证两部分组成。令 $F_{i,t}$ 和 $B_{i,t}$ 分别表示设备有效计算能力与上行带宽，$\delta_{i,t}$ 表示一次上传的固定传播时延，草稿模型生成一个候选的计算量用 $\alpha$ 表示，平均传输负载用 $s$ 表示。按候选数量建立线性成本近似：
+\begin{align}
+ T_{i,t}^{\mathrm{draft}}&=\frac{\alpha|\tau_{i,t}|}{F_{i,t}},\\
+ T_{i,t}^{\mathrm{tx}}&=\delta_{i,t}+\frac{s|\tau_{i,t}|}{B_{i,t}},\\
+ T_{i,t}^{\mathrm{ready}}&=\delta_{i,t}+\kappa_{i,t}|\tau_{i,t}|,\qquad
+ \kappa_{i,t}=\frac{\alpha}{F_{i,t}}+\frac{s}{B_{i,t}}.
+ \label{eq:ss-ready}
+\end{align}
+$\kappa_{i,t}$ 概括每增加一个候选所需的计算和上传时间。当带宽采用 bit/s 时，$s$ 应统一换算为 bit；采用 byte/s 时则使用字节负载，保证 $\kappa_{i,t}$ 的单位是秒/候选。令 $\beta$ 表示目标端验证一个候选的计算量，$F_T$ 表示目标服务器的有效计算能力，则
+\begin{equation}
+ T_t^{\mathrm{verify}}=\frac{\beta}{F_T}\sum_{i=1}^{K}|\tau_{i,t}|,
+ \qquad
+ T_t^{\mathrm{round}}=
+ \max_{i\in\mathcal{I}_t}T_{i,t}^{\mathrm{ready}}+T_t^{\mathrm{verify}},
+ \label{eq:ss-round}
+\end{equation}
+其中 $\mathcal{I}_t$ 为本轮实际上传非空树的设备集合。该模型对应同步批量验证：服务器等待参与设备准备完毕后执行目标验证，因此轮次成本包含最慢设备的准备时间，而未获得预算的设备不参与等待。模型以候选数量为单位刻画计算与传输成本，便于在统一口径下比较不同的预算与树结构；上下文长度、注意力掩码和缓存等因素对验证成本的影响可以通过标定$\beta$与$F_T$纳入。
+
+\subsection{草稿树接受效用与联合目标}
+时延模型刻画了候选的代价，候选的价值则由其被目标验证接受的概率决定。对设备 $i$ 的节点 $v$，令 $E_v$ 表示“从当前前缀到 $v$ 的路径被目标验证接受”的事件。若其父节点为 $\operatorname{pa}(v)$，定义
+\begin{equation}
+ p_{i,t}(v)=\Pr(E_v\mid E_{\operatorname{pa}(v)}),\qquad
+ P_{i,t}(v)=P_{i,t}(\operatorname{pa}(v))p_{i,t}(v),
+ \label{eq:ss-pathprob}
+\end{equation}
+且上下文根的路径接受概率为 1。这里的 $p_{i,t}(v)$ 是理想化的目标验证条件概率，与草稿模型输出的局部 token 概率不同；祖先被拒绝后，其后代无法形成该轮有效输出，因此路径概率需要包含祖先接受条件。一次验证只提交一条连续路径，同一深度上的不同候选接受事件互斥，因此接受深度达到 $d$ 的概率为
+\begin{equation}
+ \Pr(A_{i,t}\geq d)
+ =\sum_{\substack{v\in\tau_{i,t}\\\operatorname{depth}(v)=d}}P_{i,t}(v).
+ \label{eq:ss-depth}
+\end{equation}
+利用非负整数变量的尾和公式，最大树深度记为 $D(\tau_{i,t})$，得到
+\begin{align}
+ U_{i,t}(\tau_{i,t})
+ &=\mathbb{E}[A_{i,t}]
+ =\sum_{d=1}^{D(\tau_{i,t})}\Pr(A_{i,t}\geq d) \notag\\
+ &=\sum_{v\in\tau_{i,t}}P_{i,t}(v).
+ \label{eq:ss-utility}
+\end{align}
+该表达式将树的效用分解为各节点路径接受概率之和：扩展兄弟节点增加对下一位置的覆盖，扩展较深节点增加可能的接受长度，两者竞争有限预算。式\eqref{eq:ss-utility}同时给出了学习标签的含义：若节点在实际接受路径上，则它贡献一个单位的接受深度，否则贡献为零。因此，“是否位于接受路径”可以直接作为在线评分的监督信号，验证结果在每轮结束时免费提供这些标签。
+
+本章以每秒被接受草稿 token 数为有效吞吐量，建立轮级联合问题：
+\begin{equation}
+ \begin{aligned}
+ \max_{\mathcal{N}_t,\{\tau_{i,t}\}}\quad&
+ \frac{\sum_{i=1}^{K}U_{i,t}(\tau_{i,t})}{T_t^{\mathrm{round}}}\\
+ \mathrm{s.t.}\quad&
+ N_{i,t}\in\mathbb{Z}_{\geq0},\quad
+ \sum_iN_{i,t}\leq N^{\max},\\
+ &|\tau_{i,t}|\leq N_{i,t},\quad \tau_{i,t}\text{ 满足前缀闭合},\\
+ &\sum_i|\tau_{i,t}|\geq1.
+ \end{aligned}
+ \label{eq:ss-joint}
+\end{equation}
+正常解码轮至少包含一个候选，全部请求已经结束时不启动验证轮，因此非空上传集合及比值均有定义。目标的分子描述有效进展，分母描述为该进展支付的准备与验证时间。候选树同时影响两者，跨设备预算又通过可行树空间影响目标，因而不能把预算调度和树构建完全割裂。若一次可行扩展将总效用由 $U$ 增加为 $U+\Delta U$，将总时间由 $T$ 增加为 $T+\Delta T$，且 $\Delta T>0$，则该扩展提高比值的充要条件是
+\begin{equation}
+ \frac{\Delta U}{\Delta T}>\frac{U}{T}.
+ \label{eq:ss-marginal}
+\end{equation}
+这说明增加候选只有在边际接受收益超过当前平均有效吞吐时才有利。对于没有改变最慢准备设备的扩展，新增的主要是验证成本；对于增加当前慢设备工作的扩展，轮次等待会明显上升。预算分配因此必须同时考虑设备成本与候选价值。
+
+直接求解问题\eqref{eq:ss-joint}还面临两个障碍。第一，预算内可行树形和候选内容数量迅速增长，完整枚举需要草稿模型对大量未选分支进行计算。第二，预算在当前轮树生成之前分配，服务器不能提前获得所有候选的目标接受价值，本地设备又只能看到自身生成状态。因此，StateSpec 将问题分解为服务器端的预算分配与设备端的树构建两个阶段，并通过验证反馈把跨设备收益估计和设备内节点排序连接起来，下面两节分别给出这两个阶段的设计。
+
+\section{系统感知预算调度}
+\label{sec:ss-budget}
+预算调度在每轮开始时执行，此时服务器只能观察设备的系统状态与历史验证结果。服务器使用上一轮接受结果估计设备的单位预算收益：
+\begin{equation}
+ \rho_{i,t}=(1-\mu)\rho_{i,t-1}
+ +\mu\frac{A_{i,t-1}}{N_{i,t-1}},\qquad 0<\mu<1.
+ \label{eq:ss-yield}
+\end{equation}
+分母是分配预算而非实际生成节点数，因此该量同时反映接受能力与预算利用程度：某设备即使生成的少量节点接受率较高，若长期没有利用其分配预算，也不会自动获得较高的单位预算收益。指数平滑在保留历史稳定性的同时响应上下文变化。结合当前成本，构造
+\begin{equation}
+ u_{i,t}=\frac{\rho_{i,t}}{\kappa_{i,t}}.
+ \label{eq:ss-score}
+\end{equation}
+该分数表示单位准备时间的期望有效产出，能够同时压低慢设备与低收益设备的预算，是式\eqref{eq:ss-marginal}中边际收益与边际成本之比的可观测估计。无历史反馈时采用均分作为冷启动；若某设备上一轮未获预算，则保留其已有估计。实现中为每个活动设备保留至少一个预算单位，以便持续获得反馈。
+
+有了设备分数后，预算分配需要在偏向高效设备与避免预算过度集中之间取得平衡。在正收益设备集合上，考虑连续代理问题
+\begin{equation}
+ \max_{\widetilde N_{i,t}>0}\ \sum_i u_{i,t}\log \widetilde N_{i,t},
+ \qquad \sum_i\widetilde N_{i,t}\leq N^{\max}.
+ \label{eq:ss-surrogate}
+\end{equation}
+对数函数的边际收益随预算增加而下降，从而缓和根据瞬时反馈过度集中预算的问题。当 $u_{i,t}>0$ 时目标严格凹，其拉格朗日函数为
+\begin{equation}
+ \mathcal{L}=\sum_i u_{i,t}\log\widetilde N_{i,t}
+ -\lambda\left(\sum_i\widetilde N_{i,t}-N^{\max}\right).
+\end{equation}
+驻点条件给出 $u_{i,t}/\widetilde N_{i,t}=\lambda$；正收益下总预算约束取等号，因此
+\begin{equation}
+ \lambda=\frac{\sum_j u_{j,t}}{N^{\max}},\qquad
+ \widetilde N_{i,t}=N^{\max}\frac{u_{i,t}}{\sum_j u_{j,t}}.
+ \label{eq:ss-proportional}
+\end{equation}
+比例分配是代理问题的闭式最优解，计算开销仅为$O(K)$，适合在每轮开始时快速执行。实际预算先向下取整，再将剩余单位分给小数部分最大的设备：
+\begin{equation}
+ N_{i,t}=\lfloor\widetilde N_{i,t}\rfloor,\qquad
+ R=N^{\max}-\sum_iN_{i,t}.
+\end{equation}
+由于连续份额总和为整数总预算，$R<K$，最多分配 $R$ 个额外单位后整数预算即满足总量约束。计算分数需要 $O(K)$，排序余数需要 $O(K\log K)$。设备状态与历史收益的低维表示使调度器不需要读取完整的本轮候选树，完整过程见算法\ref{alg:ss-budget}。
+
+\begin{algorithm}[htbp]
+ \caption{系统感知验证预算分配}
+ \label{alg:ss-budget}
+ \begin{algorithmic}[1]
+ \Require 总预算 $N^{\max}$，活动设备状态 $(F_{i,t},B_{i,t})$，历史收益 $\rho_{i,t}$
+ \Ensure 满足总量约束的整数预算 $\{N_{i,t}\}$
+ \If{历史收益不可用或全部分数为零}
+ \State 均分预算并按固定顺序分配余数；返回预算
+ \EndIf
+ \For{每个活动设备 $i$}
+ \State 计算 $\kappa_{i,t}$ 和 $u_{i,t}$，见式\eqref{eq:ss-ready}与\eqref{eq:ss-score}
+ \EndFor
+ \State 按式\eqref{eq:ss-proportional}计算连续份额并向下取整
+ \State 按份额的小数部分降序分配剩余 $R$ 个预算单位
+ \State 收到验证反馈后，对具有有效预算观测的设备更新 $\rho_{i,t+1}$
+ \end{algorithmic}
+\end{algorithm}
+
+\section{语义感知草稿树构建}
+\label{sec:ss-tree}
+在预算 $N_{i,t}$ 给定后，设备需要判断哪个可扩展节点更值得使用下一个预算单位。设备在建树时无法获得目标模型的接受概率，但可以获得草稿置信度等局部信号，因此本节用一个轻量评分器学习这些信号与目标验证结果之间的关系，并以其输出作为节点扩展的优先级。对候选 $v$，构造特征
+\begin{equation}
+ \mathbf{z}(v)=
+ \left[q_v,\ Q_v^{D},\ d_v,\ \frac{n_v}{N_{i,t}}\right],\qquad
+ Q_v^{D}=\prod_{u\in\operatorname{path}(v)}q_u,
+ \label{eq:ss-feature}
+\end{equation}
+其中 $q_v$ 为草稿模型的局部置信度，$Q_v^{D}$ 为草稿路径置信度，$d_v$ 为深度，$n_v$ 为节点被评分时已经使用的预算。局部置信度描述该位置的草稿偏好，路径置信度反映到达该节点所依赖的连续草稿选择，深度描述潜在推进位置，预算使用比例则提供当前扩展阶段的信息。轻量多层感知机 $f_{\theta_i}$ 包含两个 ReLU 隐藏层并输出标量优先级：
+\begin{equation}
+ r_{i,t}(v)=f_{\theta_i}(\mathbf{z}(v)).
+ \label{eq:ss-node-score}
+\end{equation}
+
+基于该评分，构建器维护候选前沿的最大优先队列 $\mathcal{Q}$，过程见算法\ref{alg:ss-tree}。首先从已提交前缀生成 top-$k$ 候选，计算分数并入队；之后反复取出最大分数节点加入树，仅在节点被加入后生成其子节点，并将子节点评分入队；达到预算、候选队列为空或有效分支终止时结束。
+
+\begin{algorithm}[htbp]
+ \caption{节点评分驱动的在线草稿树构建}
+ \label{alg:ss-tree}
+ \begin{algorithmic}[1]
+ \Require 已提交前缀 $h_{i,t}$，预算 $N_{i,t}$，草稿模型，评分器 $f_{\theta_i}$，分支数 $k$
+ \Ensure 前缀闭合树 $\tau_{i,t}$
+ \State 初始化 $\tau_{i,t}=\varnothing$，$\mathcal{Q}=\varnothing$
+ \If{$N_{i,t}=0$}
+ \State 返回空树
+ \EndIf
+ \State 生成前缀的 top-$k$ 子节点，评分并加入 $\mathcal{Q}$
+ \While{$|\tau_{i,t}|<N_{i,t}$ 且 $\mathcal{Q}$ 非空}
+ \State $v\leftarrow\operatorname{PopMax}(\mathcal{Q})$；将 $v$ 加入树
+ \If{$v$ 不是 EOS 且预算尚未用完}
+ \State 生成 $v$ 的 top-$k$ 子节点，按式\eqref{eq:ss-node-score}评分并入队
+ \EndIf
+ \EndWhile
+ \State 上传树并接收验证结果，更新本地评分器
+ \end{algorithmic}
+\end{algorithm}
+
+该过程保持前缀闭合不变量。初始队列的节点以已经提交的根为父节点，每个后续子节点仅在父节点已经加入树后才进入队列，因此任意取出节点的祖先都已在树中；由归纳可知，最终结果满足式\eqref{eq:ss-joint}的前缀闭合约束，且这一性质与评分器的取值无关。若每个选中节点最多生成 $k$ 个子节点，前沿大小为 $O(kN_{i,t})$，优先队列操作的数量级为 $O(kN_{i,t}\log(kN_{i,t}))$，与草稿模型的前向计算相比可以忽略。与先生成大量完整树再比较相比，该方法只扩展被选中节点的子节点，使树的宽度和深度随局部评分自适应变化。
+
+评分器的参数通过每轮验证反馈在线更新。令 $y(v)=1$ 表示节点处于本轮目标接受路径，否则 $y(v)=0$；祖先拒绝导致后代未能推进输出时，该后代也作为零贡献节点标注，而不是仅根据其局部置信度标为正例。令$z_v=r_{i,t}(v)$为评分器输出的logit，$q_{\theta_i}(v)=\sigma(z_v)$为其sigmoid输出，采用带权二元交叉熵：
+\begin{equation}
+ \begin{aligned}
+ \mathcal{L}_{i,t}(\theta_i)
+ &=-\sum_{v\in\tau_{i,t}}\left[
+ w y(v)\log q_{\theta_i}(v)
+ +(1-y(v))\log(1-q_{\theta_i}(v))\right],\\
+ \theta_i&\leftarrow\theta_i-\eta\nabla_{\theta_i}\mathcal{L}_{i,t}.
+ \end{aligned}
+ \label{eq:ss-learning}
+\end{equation}
+其中$w=2$为实验实现的正类权重，以logit直接实现BCE时需使用等价的带权logit损失。sigmoid为单调函数，使用logit或其sigmoid值排序不改变队列顺序。每轮仅更新轻量评分器，草稿模型和目标模型参数保持不变。这样，同一验证反馈在两个粒度上得到使用：收益平滑根据整棵树的接受结果更新预算调度，节点监督则更新下一轮扩展顺序。由于采用正类权重 $w=2$，sigmoid 输出 $q$ 对应加权后验，评价校准时用以下反变换恢复接受概率：
+\begin{equation}
+ \widehat p=\frac{q}{w-(w-1)q},\qquad w=2.
+ \label{eq:ss-correction}
+\end{equation}
+该变换单调递增，不改变节点排序和 AUROC，因此不改变基于相同分数顺序的扩展选择，但会影响概率校准指标，评价中分别报告分类排序能力和概率校准质量。最后，StateSpec 只改变候选的数量与内容，目标验证与拒绝校正沿用标准推测采样协议，因此输出分布与目标模型一致\cite{leviathan2023,chen2023}，生成质量不受影响。
+
+\section{实验设置}
+\label{sec:ss-setup}
+主实验运行实际的草稿模型与目标模型进行生成和验证，并根据候选工作量计算系统时延。两组模型对为 Qwen2.5-0.5B/1.5B 和 Qwen2.5-1.5B/7B\cite{qwen2025}；GSM8K 使用 100 条提示，HumanEval 使用全部 164 个问题，每个请求最多生成 128 个 token\cite{gsm8k2021,humaneval2021}，两者分别代表数学推理与代码生成两类上下文。默认端边系统设置见表\ref{tab:ss-settings}，计算时延以 $2\times$模型参数量$\times$序列长度$\times$候选数量除以有效 FLOPS 估计，传输时延按 6 byte/token 的平均负载计算。
+
+\begin{table}[htbp]
+ \centering
+ \caption{StateSpec 默认端边系统设置}
+ \label{tab:ss-settings}
+ \begin{tabular}{ll}
+ \toprule
+ 参数 & 设置\\
+ \midrule
+ 目标端计算能力、验证预算 & 100 TFLOPS，40 节点/轮\\
+ 草稿设备数、计算能力 & 4，1.3--2.8 TFLOPS\\
+ 上行带宽、单向固定时延 & 0.22--0.55 Gbps，8--24 ms\\
+ 候选平均传输负载 & 6 byte/token\\
+ 每轮高斯扰动 & 算力标准差 5\%，带宽标准差 10\%\\
+ 周期变化 & 算力与带宽 $\pm10\%$\\
+ 带宽突发事件 & 8\% 事件概率，$2.0\times$ 或 $0.2\times$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+对照方法覆盖链式推测、分布式推测与收益反馈分配三类思路。Vanilla SD 为标准链式推测的分布式适配：均分预算，各设备生成固定长度链，服务器同步验证。DSSD 保留单个草稿设备与目标服务器协同、上传 token 和草稿概率并返回拒绝校正的核心机制\cite{dssd}。DSI 以持续生成固定前瞻链和多个验证工作单元体现推测并行流水线思想。GoodSpeed 使用接受收益反馈进行候选长度分配，保留链式候选构造\cite{goodspeed}。所有方法在统一的实验框架中实现并保留各自的核心执行机制，使用相同的提示、模型对、生成上限与系统状态序列，可调推测参数取各自的最佳设置。模块消融进一步提供同系统内控制：移除调度器时采用静态分配，移除构建器时采用既定成本感知静态链；Equal-Budget Tree 保留同类树构建器并均分预算，用于隔离调度的作用。
+
+主指标为累计接受的草稿 token 数除以累计轮次时延：
+\begin{equation}
+ G_{\mathrm{acc}}=\frac{\sum_t\sum_i A_{i,t}}{\sum_t T_t^{\mathrm{round}}}.
+ \label{eq:ss-metric}
+\end{equation}
+接受率为设备任务接受比例的均值，即各任务先计算接受候选数与该任务候选数之比，再对任务平均，它与将全部接受量除以全部候选量的加权比例不同。总生成时间为所报告生成过程的累计时间，相对 goodput 为 $G_{\mathrm{acc}}$ 与同设置 Vanilla SD 的比值。
+
+实验分为两种方式。主结果、消融、预算和评分器评价属于实际模型生成与验证加分析时延；网络压力、慢设备压力和扩展性则采用模型标定的系统轨迹回放：每种方法先在四设备、预算 40、无附加慢设备的标准条件下，以主实验行标定平均轮次时延和有效工作量，再固定标定因子，运行 1200 轮、5 组成对种子的动态轨迹。固定网络传播和通信负载不随标定因子放大，图中区间表示5组成对随机种子间的波动。这种标定回放在保持各方法实际接受行为的同时，使网络、慢设备和规模等系统条件可以独立、成对地变化。
+
+\section{实验结果与分析}
+\label{sec:ss-results}
+
+\subsection{整体有效吞吐量与生成时间}
+表\ref{tab:ss-main-small}和表\ref{tab:ss-main-large}列出两组模型配置的完整主结果。在四个设置中，StateSpec 的 goodput 均最高，相对各设置最强基线提升约 45.2\%--63.3\%，相对 Vanilla SD 为 1.67--2.16 倍；这里采用逐设置最强基线作为参照，避免只选择较弱基线解释收益。
+
+\begin{table}[htbp]
+ \centering
+ \caption{Qwen2.5-0.5B/1.5B 主实验结果}
+ \label{tab:ss-main-small}
+ \small
+ \begin{tabular}{llrrr}
+ \toprule
+ 数据集 & 方法 & Goodput (tok/s) & 接受率 (\%) & 总时间 (s)\\
+ \midrule
+ GSM8K & Vanilla SD & 12.74 & 60.76 & 910.12\\
+ & DSSD & 11.93 & 58.60 & 899.58\\
+ & DSI & 13.94 & 63.72 & 749.51\\
+ & GoodSpeed & 13.54 & 59.98 & 812.93\\
+ & StateSpec & \textbf{22.77} & \textbf{77.55} & \textbf{380.61}\\
+ \midrule
+ HumanEval & Vanilla SD & 7.58 & 61.77 & 2267.57\\
+ & DSSD & 7.39 & 55.37 & 1961.75\\
+ & DSI & 9.20 & 64.82 & 1507.72\\
+ & GoodSpeed & 7.76 & 60.95 & 2090.53\\
+ & StateSpec & \textbf{13.36} & \textbf{82.81} & \textbf{996.33}\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+ \centering
+ \caption{Qwen2.5-1.5B/7B 主实验结果}
+ \label{tab:ss-main-large}
+ \small
+ \begin{tabular}{llrrr}
+ \toprule
+ 数据集 & 方法 & Goodput (tok/s) & 接受率 (\%) & 总时间 (s)\\
+ \midrule
+ GSM8K & Vanilla SD & 4.54 & 69.99 & 2625.33\\
+ & DSSD & 4.26 & 68.14 & 2589.38\\
+ & DSI & 4.84 & 71.35 & 2103.25\\
+ & GoodSpeed & 4.62 & 68.89 & 2440.40\\
+ & StateSpec & \textbf{7.58} & \textbf{83.34} & \textbf{1179.22}\\
+ \midrule
+ HumanEval & Vanilla SD & 2.09 & 64.78 & 8514.72\\
+ & DSSD & 2.43 & 62.09 & 6901.31\\
+ & DSI & 3.08 & 68.10 & 3937.97\\
+ & GoodSpeed & 2.21 & 65.22 & 7656.52\\
+ & StateSpec & \textbf{4.51} & \textbf{84.93} & \textbf{2969.09}\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+从组成上看，StateSpec 的接受率达到 77.55\%--84.93\%，说明更多被验证候选参与了有效路径；总生成时间相对 Vanilla SD 降低约 55.1\%--65.1\%。例如，在较大模型对的 HumanEval 设置中，goodput 从 2.09 提高到 4.51 tok/s，总时间从 8514.72 s 降为 2969.09 s。接受率的提升与总时间的下降分别从有效工作与累计代价两个角度体现了预算分配与树构建的协同作用。在草稿与目标模型规模差距更大的1.5B/7B配置上，StateSpec的优势同样明显，说明方法在不同的成本尺度与接受特性下都能有效工作。
+
+\subsection{模块消融与预算敏感性}
+图\ref{fig:ss-ablation}将各变体归一化到关闭两模块的设置。仅启用预算调度时，goodput 为 1.22 倍、总时延为 0.82 倍、接受率为 1.02 倍，表明系统分配主要降低了等待成本，而链式候选的回滚浪费依然存在。仅启用树构建器时，接受率为 1.16 倍、时延为 0.56 倍，说明预算内选取候选有助于提高语义利用，但静态跨设备分配仍保留慢设备等待。完整方法得到 1.83 倍 goodput、0.41 倍时延和 1.33 倍接受率，超过两模块单独作用之和，表明二者相互增强：预算调度把预算交给效率高的设备，树构建器则把这些预算转化为更多被接受的候选。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.79\textwidth]{content/figures/draft-ch05/ablation.png}
+ \caption{系统预算调度与语义树构建的消融结果（相对关闭两模块归一化）}
+ \label{fig:ss-ablation}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.77\textwidth]{content/figures/draft-ch05/budget.png}
+ \caption{验证预算增加时的有效吞吐量与轮次时延}
+ \label{fig:ss-budget}
+\end{figure}
+
+总预算的选择同样影响有效吞吐。图\ref{fig:ss-budget}中，验证预算从 20 增加到 80，goodput 约由 18.1 增加到 20.4 tok/s，而轮次时延约由 0.31 增加到 1.10 s。四倍预算带来的有效吞吐量增长有限，说明新增候选的边际收益递减：较大预算减少部分目标调用次数，但每轮需要更多生成和验证工作，也可能扩展到低贡献分支。因此，预算应依据吞吐量与交互时延的共同要求选择，本章默认的预算40在二者之间取得了较好的平衡。
+
+\subsection{网络时延与慢设备压力}
+图\ref{fig:ss-network}为固定模型标定因子的网络压力回放。随着固定时延倍数提高，各方法的 goodput 下降；StateSpec 在倍数 12 时为 13.70 tok/s，约比 GoodSpeed 高 20.0\%。在倍数 20 时，两者均为 10.25 tok/s，StateSpec 不再保持严格优势；此时它的轮次时延为 0.75 s，GoodSpeed 为 1.89 s，而 DSSD 为 0.61 s、goodput 为 8.90 tok/s。这体现了短轮次与高有效吞吐量之间的差别：单设备方案等待较短，但无法获得同等的多请求有效进展。该结果也说明，当固定往返时延成为主要成本时，按单位候选成本分配的收益会收窄。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.48\textwidth]{content/figures/draft-ch05/network-goodput.pdf}\hfill
+ \includegraphics[width=0.48\textwidth]{content/figures/draft-ch05/network-latency.pdf}
+ \caption{网络时延压力下的有效吞吐量（左）和轮次时延（右）：模型标定轨迹回放}
+ \label{fig:ss-network}
+\end{figure}
+
+慢设备实验同时降低一台设备的算力与上行能力，并提高其固定时延，图\ref{fig:ss-straggler}在相同树构建器下比较 StateSpec 与 Equal-Budget Tree。压力倍数 8 时，StateSpec 的 goodput 为 6.00 tok/s，均分树为 3.09 tok/s；其最慢与平均准备时间之差为 0.76 s，均分树为 4.29 s。慢设备平均分配量由 6.64 降到 2.35 个候选，与减轻批量等待的机制一致。两组压力实验合起来看，系统感知调度能够及时识别并减少慢设备的预算，避免整批验证被单个设备拖慢；而在固定时延主导的网络条件下，将固定时延和参与设备选择纳入调度是进一步改进的方向。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.48\textwidth]{content/figures/draft-ch05/straggler-goodput.pdf}\hfill
+ \includegraphics[width=0.48\textwidth]{content/figures/draft-ch05/straggler-tail-gap.pdf}
+ \caption{慢设备压力下的有效吞吐量（左）和准备时间尾部差距（右）：模型标定轨迹回放}
+ \label{fig:ss-straggler}
+\end{figure}
+
+\subsection{节点评分器与扩展性分析}
+树构建器的效果取决于节点评分器能否在新上下文上区分高价值节点。评分器在线使用 64 条 GSM8K 提示训练后冻结，在不相交的 32 条提示上评价，留出流包含 281 轮、2789 个节点，其中接受路径节点 2100 个、拒绝或未贡献节点 689 个；评价前后检查冻结参数不变，使结果反映对新上下文的泛化，而不是测试阶段继续适配。图\ref{fig:ss-scorer}中，接受与拒绝组的报告平均概率分别为 0.854 和 0.516，AUROC 为 0.864。按十个等频分位区间分组，实际接受比例由 32.3\% 增至 100\%，ECE 为 5.50\%。分组接受比例随分数单调上升，说明评分器在未见过的上下文上仍能可靠地区分高价值与低价值节点。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.88\textwidth]{content/figures/draft-ch05/scorer.pdf}
+ \caption{留出上下文中的节点评分分布与接受概率校准}
+ \label{fig:ss-scorer}
+\end{figure}
+
+在规模方面，图\ref{fig:ss-scale}把草稿设备从 4 增加到 20，同时按每设备 10 个 token 将总验证预算从 40 扩到 200。StateSpec 的 goodput 从 22.77 增至 55.33 tok/s；20 设备时均分树、GoodSpeed 和静态链分别为 39.72、28.63 和 26.73 tok/s。在相同树构建器下，StateSpec与均分树之间的差距随规模扩大而增加，说明设备越多、异构性越强，系统感知分配的价值越大。设备数量增长五倍时 goodput 增长约 2.43 倍，同步验证与设备异构是限制线性扩展的主要因素。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.78\textwidth]{content/figures/draft-ch05/scalability.pdf}
+ \caption{设备数与验证预算共同增加时的有效吞吐量扩展性：模型标定轨迹回放}
+ \label{fig:ss-scale}
+\end{figure}
+
+\section{本章小结}
+本章面向端边协同推测解码，研究了有限验证预算下资源分配与候选结构的联合优化。本章以预期接受深度与轮次时延之比建立联合目标，揭示了预算分配、树结构和同步等待之间的耦合关系；据此提出StateSpec，由系统感知预算调度器依据历史收益与单位准备成本按比例分配预算，由语义感知树构建器利用轻量评分与优先队列在预算内构造前缀闭合草稿树，二者通过目标验证反馈持续更新。在GSM8K与HumanEval、两组Qwen2.5模型对上的实验表明，StateSpec相对各设置最强基线将接受token goodput提升45.2\%--63.3\%，两个模块相互增强；在慢设备压力和设备规模扩大时StateSpec保持优势，在高固定网络时延下与GoodSpeed持平并具有更短的轮次时延。
+
+与前两章的训练任务相比，推测解码中的候选并非必需工作，有效性由目标验证决定。本章因此把协同执行的优化从“如何让必需计算尽快完整地完成”扩展到“如何让有限预算更多地转化为被接受的输出”，完善了全文关于异构边缘资源如何转化为有效模型计算的研究。
+\chapter{总结与展望}
+\label{chap:06-conclusion}
+
+\section{研究工作总结}
+异构边缘环境中分散着能力各异的计算节点、条件不一的通信链路，终端还可能持续移动。对深度模型而言，这些资源能否形成有效计算，取决于任务依赖、资源状态的变化以及结果有效性的判据。本文围绕“异构边缘资源如何转化为有效模型计算”这一问题，分别研究了协同训练的并行组织、移动场景下的动态调度以及推测推理的候选效用优化，主要工作如下。
+
+（1）提出了基于空间路径并行与梯度重构的协同训练框架FedFlas。针对分割训练只能利用单台服务器、层间依赖导致串行等待的问题，FedFlas按输出区域划分切分层与融合层之间的卷积计算，并依据完整感受野确定路径输入，使多台异构服务器能够并行执行同一批样本的前向与反向计算。本文证明了在共享参数与完整依赖条件下路径参数梯度之和等于未划分梯度，给出了重叠输入梯度的累加规则，并在LeNet和AlexNet上以浮点舍入级误差验证了这一结论；区分了路径重构与跨终端梯度共享两个聚合层次；建立了包含计算、通信与同步屏障的时延模型，设计了灰狼搜索选择路径数、PPO逐路径卸载的两阶段调度方法GWPPO。实验表明，FedFlas在CIFAR100上相对单路径分割训练最多加速7.40倍，在八个数据集与场景组合中均取得最高准确率；在由Raspberry Pi 5、Jetson Nano和PC组成的真实平台上，epoch时延相对SFL降低59.21\%。
+
+（2）提出了考虑终端移动性的任务分割与并行调度方法M-FedFlas。针对终端移动导致接入站点变化、跨站通信代价上升、终端离开服务区域，以及快照调度随之失效的问题，本文建立了站点化边缘部署下包含无线接入、站间回传和服务器竞争的多终端同步训练步模型，以服务期间完成的有效训练步数为优化目标。M-FedFlas在训练步边界依据预测轨迹对候选配置进行前瞻评价，以逐终端最优响应搜索路径数与卸载位置，并通过兼顾重配置开销的切换判据抑制配置抖动。基于GeoLife数据集中步行、骑行、公交和汽车四类真实轨迹的实验表明，M-FedFlas相对按快照一次决策的调度提高有效训练吞吐31.9\%，在公交和汽车模式下提高超过43\%，并达到使用真实未来轨迹的参考方案的99.6\%；切换判据与轨迹前瞻是增益的两个主要来源。
+
+（3）提出了系统与语义状态协同的边端推测解码方法StateSpec。针对端边推测解码中验证预算分配与草稿树结构相互耦合的问题，本文以预期接受深度与轮次时延之比建立联合目标，揭示了预算、树结构与同步等待之间的关系；设计了依据历史收益与单位准备成本按比例分配预算的系统感知调度器，以及利用轻量评分和优先队列构造前缀闭合草稿树的语义感知构建器，二者通过目标验证反馈在线更新。在GSM8K与HumanEval、两组Qwen2.5模型对上，StateSpec相对各设置最强基线将接受token goodput提升45.2\%--63.3\%；在慢设备压力与设备规模扩大时保持优势，在高固定网络时延下与最强基线持平且轮次时延更短。
+
+三项工作之间形成了两层联系。从第三章到第四章是直接的技术延伸：空间路径机制使训练计算可以按路径数与卸载位置灵活组织，梯度重构的正确性又保证了这种组织可以在训练步之间自由调整，第四章正是利用这一性质使划分与卸载随终端移动而持续优化。从训练到推理是研究视角的拓展：训练中的每条路径都是一次更新的必需组成，优化目标是让必需计算尽快、完整地完成；推测解码中的草稿是可被拒绝的候选，优化目标是让有限预算更多地转化为被接受的输出。三项工作共同表明，在异构边缘环境中组织深度模型计算，应当从任务自身的依赖结构与有效性判据出发设计并行方式与调度策略。
+
+\section{不足与展望}
+本文的研究在模型结构、实验环境和任务类型上仍有可以继续深入之处，这些不足也是后续工作的方向。
+
+（1）空间路径机制的模型适用范围。FedFlas针对卷积、激活与池化构成的特征提取段，残差连接、归一化层与注意力模块需要在路径之间交换额外的全局信息。后续可以针对这些结构逐一分析分块后需要同步的统计量或中间结果，把空间路径并行扩展到更现代的网络结构，并研究边界冗余随网络深度增长时的路径划分策略。
+
+（2）移动场景的真实部署验证。第四章的移动实验以真实GPS轨迹驱动、以实测负载表计算计算与通信时延，站点布局与无线信道采用参数化模型，多终端训练组由不同用户的轨迹对齐构造。后续可以结合运营商站点布局与实测无线日志，在真实移动终端上部署M-FedFlas，并考虑终端间的运动相关性（如同车、编队）对联合调度的影响。此外，当前方法在训练步边界调整配置，进一步允许在训练步内部迁移路径状态，有望在高速移动场景下获得更及时的调整。
+
+（3）推测解码的系统开销与服务质量。StateSpec的时延评价基于候选数量的计算与传输模型，后续需要在真实端边平台上测量消息、评分与控制开销，并将固定往返时延和参与设备选择更直接地纳入预算调度；在多请求并发服务中，还需要引入最低服务份额等公平性约束，避免总体吞吐提高的同时长期压低低速设备的服务机会。
+
+（4）训练与推理的统一协同。本文分别研究了训练与推理两类任务。在实际的边缘智能系统中，二者往往共享同一批边缘资源：模型在边缘持续训练的同时还需要响应推理请求。如何在统一的资源调度框架下兼顾训练进度与推理服务质量，是值得进一步研究的问题。

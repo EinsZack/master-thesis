@@ -1,0 +1,14 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/wzv9wu","index":5,"layout":{"id":"ly/50nqdo7a","name":"Blank"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/upkrax8b","kind":"textbox","position":{"left":55,"top":32,"width":1170,"height":62},"text":"LeNet 两路径实例：分割如何改变 FLOP 与消息量","style":{"fontSize":40,"typeface":"Noto Sans CJK SC","color":"#17364A","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/hsbq5srm","kind":"shape","position":{"left":55,"top":110,"width":1170,"height":1.5},"geometry":"rect","fillColor":"#C9D7DF","lineWidth":0},
+{"id":"sh/gr29cnqh","kind":"textbox","position":{"left":55,"top":673,"width":1110,"height":24},"text":"profiling/lenet.py；本页为尺寸推导，N=4、float32、s=2","style":{"fontSize":15,"typeface":"Noto Sans CJK SC","color":"#657784","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/3ut8729s","kind":"textbox","position":{"left":1180,"top":673,"width":50,"height":24},"text":"06","style":{"fontSize":16,"typeface":"Noto Sans CJK SC","color":"#657784","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"im/zyl07qx0","kind":"image","position":{"left":60,"top":133,"width":941.48,"height":60},"fit":"contain","alt":"O_0=[0,2),\\ O_1=[2,5),\\qquad U_p=[2b_p,\\,2b_{p+1}+4)"},
+{"id":"sh/5gvq9cry","kind":"textbox","position":{"left":60,"top":209,"width":560,"height":160},"text":"路径 0 → ES0\nCut 8行：10,752 B\nFusion 2行：2,560 B\nFP 768,000；BP 1,536,000 FLOP","style":{"fontSize":25,"typeface":"Noto Sans CJK SC","color":"#25394A","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/4f29g7qd","kind":"textbox","position":{"left":665,"top":209,"width":555,"height":160},"text":"路径 1 → ES1\nCut 10行：13,440 B\nFusion 3行：3,840 B\nFP 1,152,000；BP 2,304,000 FLOP","style":{"fontSize":25,"typeface":"Noto Sans CJK SC","color":"#25394A","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/rid8bm94","kind":"shape","position":{"left":60,"top":395,"width":1160,"height":1.5},"geometry":"rect","fillColor":"#C9D7DF","lineWidth":0},
+{"id":"im/jup0jux4","kind":"image","position":{"left":60,"top":414,"width":820.97,"height":58},"fit":"contain","alt":"D_p^{\\rm cut}=bNC_{\\rm cut}H_p^{\\rm cut}W_{\\rm cut},\\quad D_p^{\\rm fusion}=bNC_{\\rm out}H_p^{\\rm out}W_{\\rm out}"},
+{"id":"im/7y583uds","kind":"image","position":{"left":60,"top":486,"width":837,"height":62},"fit":"contain","alt":"F_p^{\\rm FP}=2N\\,C_{\\rm out}H_p^{\\rm conv}W^{\\rm conv}C_{\\rm in}k^2,\\qquad F_p^{\\rm BP}=2F_p^{\\rm FP}"},
+{"id":"sh/hkjm54ve","kind":"textbox","position":{"left":60,"top":570,"width":1160,"height":79},"text":"b=4 B/元素；Cut 共24,192 B，比完整输入18,816 B增加28.57%。\n四类路径消息端到端载荷共61,184 B；参数梯度归约/广播另计。","style":{"fontSize":25,"typeface":"Noto Sans CJK SC","color":"#167D8D","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

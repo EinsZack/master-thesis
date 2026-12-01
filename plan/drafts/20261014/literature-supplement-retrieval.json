@@ -1,0 +1,58 @@
+[
+  {
+    "key": "vepakomma2018",
+    "url": "https://arxiv.org/abs/1812.00564",
+    "status": 200,
+    "bytes": 42264,
+    "sha256": "45485e9413eaf8966b92e2bfa71c3fbbef0badc0e6c68d977830f70e9ae34433"
+  },
+  {
+    "key": "pmlr235",
+    "url": "https://proceedings.mlr.press/v235/",
+    "status": 200,
+    "bytes": 2552499,
+    "sha256": "ab9400795dbdd1f63eb42499e69fddf9803ccdc2e055311c6bd8d7a49240beb6"
+  },
+  {
+    "key": "timor2025-iclr",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/b36554b97da741b1c48c9de05c73993e-Paper-Conference.pdf",
+    "status": 200,
+    "bytes": 572704,
+    "sha256": "6cd5047f4e111c321175e607756996fa61126ba4fdd6ffec23a421b0544668bd"
+  },
+  {
+    "key": "goodspeed-crossref",
+    "url": "https://api.crossref.org/works?rows=3&query.title=GoodSpeed%20Optimizing%20Fair%20Goodput%20with%20Adaptive%20Speculative%20Decoding%20in%20Distributed%20Edge%20Inference",
+    "status": 200,
+    "bytes": 23828,
+    "sha256": "6cf91979e715419686daaddcb7e6c96db1c13de0584da1bf27d46e85fd6c3e7a"
+  },
+  {
+    "key": "dssd-dblp",
+    "url": "https://dblp.org/search/publ/api?format=json&q=DSSD%20Efficient%20Edge-Device%20LLM%20Deployment%20Collaborative%20Inference",
+    "status": 202,
+    "bytes": 7439,
+    "sha256": "dcb84733129e8aafcc4844cadf6a3db18ab840a5e85d4e0768d3990c80bb85ff"
+  },
+  {
+    "key": "goodspeed-dblp",
+    "url": "https://dblp.org/search/publ/api?format=json&q=GoodSpeed",
+    "status": 202,
+    "bytes": 7439,
+    "sha256": "d4ff16cf64e746810e9d99374029b7c462a72bc2769cadbc22a715b7904e736c"
+  },
+  {
+    "key": "dssd-arxiv",
+    "url": "https://arxiv.org/search/?query=DSSD&searchtype=title&abstracts=show&order=-announced_date_first&size=50",
+    "status": 200,
+    "bytes": 26668,
+    "sha256": "f04cae3fdd2f49725b022402e8969488c9d0bf469f76d4cb651bc89aa35c0269"
+  },
+  {
+    "key": "goodspeed-arxiv",
+    "url": "https://arxiv.org/search/?query=GoodSpeed&searchtype=title&abstracts=show&order=-announced_date_first&size=50",
+    "status": 200,
+    "bytes": 20892,
+    "sha256": "6f5dc69b915e03e7cddfc38999a0a96bf43fe7c0d9eb0211c8bdce58380db02b"
+  }
+]

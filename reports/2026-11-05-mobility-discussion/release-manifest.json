@@ -1,0 +1,51 @@
+{
+  "created_at_utc": "2026-11-05T07:29:31.136871+00:00",
+  "source_manifest": {
+    "path": "sources/manifest.json",
+    "sha256": "5de3fece4cb6544149519ca737ac6a970c3c0614cc4169a61450ecb84342551b"
+  },
+  "deliverables": [
+    {
+      "name": "移动性扩展技术讨论文档.pdf",
+      "path": "/root/projects/master-thesis/reports/2026-11-05-mobility-discussion/exports/移动性扩展技术讨论文档.pdf",
+      "bytes": 365689,
+      "sha256": "fd0ff2f0d4318f9b50eaed8c6b64fa23b25080900ae43734e1448fd57ba55807"
+    },
+    {
+      "name": "移动性扩展技术讨论.pptx",
+      "path": "/root/projects/master-thesis/reports/2026-11-05-mobility-discussion/exports/移动性扩展技术讨论.pptx",
+      "bytes": 72428,
+      "sha256": "2490128d409a01f464daca2b62952dc390532b7a56ccdce36447410fc962544f"
+    }
+  ],
+  "authoring_sources": [
+    {
+      "path": "report.tex",
+      "sha256": "db9c65c72501a6afd4f6a7e7d0534b173e510275e204d3529d388c4b967aaacc"
+    },
+    {
+      "path": "build_slides.mjs",
+      "sha256": "8fa718401ddaa6d809f71b74d460ab74b2dc571208f7ad01e5359f34d97c7d48"
+    },
+    {
+      "path": "finalize_slides.mjs",
+      "sha256": "2e94dfbfb797478ff44dd89e15b9f5b403f3acd27b99299c71899a6ca5646487"
+    }
+  ],
+  "qa_record": "qa/final-review.json",
+  "plan_updates": [
+    {
+      "path": "/root/projects/master-thesis/plan/写作计划.md",
+      "backup": "/root/projects/master-thesis/reports/2026-11-05-mobility-discussion/sources/plan-backups/20261105T072931Z/thesis-writing-plan.md",
+      "before_sha256": "31c658d195867aa436c5e650791e499398d14b61801dc3488a5909e8ce6e809f",
+      "after_sha256": "168154676aae0007cbc1e712c152f266a0c69a1547d54188dde2d3064efc5442"
+    },
+    {
+      "path": "/root/projects/mfed/code/docs/开发计划.md",
+      "backup": "/root/projects/master-thesis/reports/2026-11-05-mobility-discussion/sources/plan-backups/20261105T072931Z/mfed-development-plan.md",
+      "before_sha256": "9751e068974b224d4dfbcbc28ca5fcb49794d5269ff07927e66b5b35956d07b6",
+      "after_sha256": "7fa373985e403cd46b52d5f6a2bcf8a41c7f7ca7eef1cdadc5a008367965b86b"
+    }
+  ],
+  "main_conclusion": "技术扩展与执行建模已落实，尚未证实稳定优于强静态的净完成率收益。"
+}

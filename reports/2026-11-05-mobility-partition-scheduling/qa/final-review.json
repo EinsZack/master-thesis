@@ -1,0 +1,22 @@
+{
+  "reviewed_at_utc": "2026-11-05T07:55:59.055278+00:00",
+  "pdf_pages": 13,
+  "pptx_slides": 14,
+  "speaker_notes": 14,
+  "minimum_note_characters": 236,
+  "visual_review": "已逐页检查13页文档和14页幻灯片；最后措辞变更涉及的5页文档与5页PPT均重新渲染检查。",
+  "content_review": [
+    "主标题及主线为考虑节点移动性的任务分割与并行调度",
+    "背景动机先于建模、方法与实验",
+    "FedFlas明确为Fused-Layer多节点任务分割与并行加速框架",
+    "明确分割数与节点分配、固定层边界、FIFO执行范围",
+    "校验实际案例候选1及3，并补充s与X",
+    "保留真实GPS与假设资源、配置质量与调度成本的区分"
+  ],
+  "native_powerpoint_verified": false,
+  "experiments_rerun": false,
+  "experiment_code_or_configuration_changed": false,
+  "thesis_main_changed": false,
+  "server_authoring": true,
+  "validation_receipt": "qa/presentation-validation-final.json"
+}
